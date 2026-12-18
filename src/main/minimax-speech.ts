@@ -41,7 +41,7 @@ function configuredRuntime(profile?: string): {
     };
   }
   if (configured)
-    throw new Error("Configure MiniMax speech region as global or cn.");
+    throw new Error("Наладзьце рэгіён MiniMax speech як global або cn.");
   const globalKey = getSecret("MINIMAX_API_KEY", profile);
   if (globalKey) {
     return {
@@ -72,7 +72,7 @@ function configuredFormat(profile?: string): MiniMaxSpeechFormat {
     .toLowerCase() as MiniMaxSpeechFormat;
   if (configured && !AUDIO_FORMATS.has(configured)) {
     throw new Error(
-      "MiniMax playback requires mp3, wav, or flac; raw PCM is unsupported.",
+      "Прайграванне MiniMax патрабуе mp3, wav або flac; сыры PCM не падтрымліваецца.",
     );
   }
   return configured || "mp3";
@@ -91,7 +91,7 @@ function decodeHexAudio(value: unknown): Uint8Array {
     value.length % 2 !== 0 ||
     !/^[0-9a-f]+$/i.test(value)
   ) {
-    throw new Error("MiniMax speech returned invalid audio data.");
+    throw new Error("MiniMax speech вярнуў няправільныя аўдыёданыя.");
   }
   return Uint8Array.from(Buffer.from(value, "hex"));
 }
@@ -105,17 +105,17 @@ export async function synthesizeMiniMaxSpeech(
   fetchImpl: typeof fetch = fetch,
   signal?: AbortSignal,
 ): Promise<SynthesizedSpeech> {
-  if (signal?.aborted) throw new Error("Speech generation was cancelled.");
+  if (signal?.aborted) throw new Error("Генерацыя маўлення была скасавана.");
   const input = typeof text === "string" ? text.trim() : "";
-  if (!input) throw new Error("Speech text is required.");
+  if (!input) throw new Error("Патрабуецца тэкст для маўлення.");
   if (input.length >= 10_000)
     throw new Error(
-      "MiniMax speech text must be shorter than 10,000 characters.",
+      "Тэкст для MiniMax speech павінен быць карацей за 10 000 знакаў.",
     );
 
   const { region, keyName, apiKey } = configuredRuntime(profile);
   if (!apiKey)
-    throw new Error(`Configure ${keyName} before generating speech.`);
+    throw new Error(`Наладзьце ${keyName} перад генерацыяй гуку.`);
   const model = configuredModel(profile);
   const format = configuredFormat(profile);
   const voiceId =
@@ -131,8 +131,8 @@ export async function synthesizeMiniMaxSpeech(
     rejectCancellation(
       new Error(
         timedOut
-          ? "Speech generation timed out; try again."
-          : "Speech generation was cancelled.",
+          ? "Час генерацыі маўлення выйшаў; паспрабуйце зноў."
+          : "Генерацыя маўлення была скасавана.",
       ),
     );
   };
@@ -167,28 +167,28 @@ export async function synthesizeMiniMaxSpeech(
         });
         if (!response.ok)
           throw new Error(
-            `MiniMax speech request failed (${response.status}).`,
+            `Запыт да MiniMax для генерацыі гуку не выкананы (${response.status}).`,
           );
         let result: MiniMaxSpeechResponse;
         try {
           result = (await response.json()) as MiniMaxSpeechResponse;
           if (!result || typeof result !== "object")
-            throw new Error("Invalid JSON result");
+            throw new Error("Няправільны JSON-вынік");
         } catch {
-          throw new Error("MiniMax speech returned an invalid response.");
+          throw new Error("MiniMax speech вярнуў няправільны адказ.");
         }
         if (controller.signal.aborted)
-          throw new Error("Speech generation was cancelled.");
+          throw new Error("Генерацыя маўлення была скасавана.");
         if (result.base_resp?.status_code !== 0) {
           const message = result.base_resp?.status_msg;
           throw new Error(
             typeof message === "string" && message
-              ? `MiniMax speech failed: ${message}`
-              : "MiniMax speech request was rejected.",
+              ? `Памылка генерацыі гуку MiniMax: ${message}`
+              : "Запыт MiniMax speech быў адхілены.",
           );
         }
         if (result.data?.status !== undefined && result.data.status !== 2)
-          throw new Error("MiniMax speech generation did not complete.");
+          throw new Error("Генерацыя маўлення MiniMax не завершылася.");
         return {
           audio: decodeHexAudio(result.data?.audio),
           mimeType: mimeTypeFor(format),

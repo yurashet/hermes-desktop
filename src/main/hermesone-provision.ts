@@ -94,20 +94,20 @@ async function doEnsure(profile?: string): Promise<EnsureHermesOneKeyResult> {
   } catch (err) {
     return {
       status: "error",
-      error: `Couldn't reach the Hermes One backend: ${(err as Error).message}`,
+      error: `Не ўдалося звязацца з бэкендам Hermes One: ${(err as Error).message}`,
     };
   }
   if (!res.ok) {
     return {
       status: "error",
-      error: `Key provisioning failed (HTTP ${res.status}).`,
+      error: `Не ўдалося атрымаць ключ (HTTP ${res.status}).`,
     };
   }
 
   const data = (await res.json().catch(() => ({}))) as { key?: unknown };
   const key = typeof data.key === "string" ? data.key.trim() : "";
   if (!key) {
-    return { status: "error", error: "Backend returned no key." };
+    return { status: "error", error: "Бэкенд не вярнуў ключ." };
   }
 
   try {
@@ -115,7 +115,7 @@ async function doEnsure(profile?: string): Promise<EnsureHermesOneKeyResult> {
   } catch (err) {
     return {
       status: "error",
-      error: `Couldn't save the key: ${(err as Error).message}`,
+      error: `Не ўдалося захаваць ключ: ${(err as Error).message}`,
     };
   }
   return { status: "created" };
@@ -139,7 +139,7 @@ export async function fetchHermesOneCredits(): Promise<HermesOneCreditsResult> {
     const data = (await res.json().catch(() => ({}))) as { balance?: unknown };
     const balance = Number(data.balance);
     if (!Number.isFinite(balance)) {
-      return { balance: null, error: "Malformed balance." };
+      return { balance: null, error: "Няправільны баланс." };
     }
     return { balance };
   } catch (err) {

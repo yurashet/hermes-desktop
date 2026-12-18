@@ -12,7 +12,7 @@ import { HERMES_HOME } from "./installer";
 import { PROFILE_NAME_RE } from "../shared/profile-name";
 
 export const PROFILE_NAME_ERROR =
-  "Profile names may contain lowercase letters, numbers, underscores, and hyphens, and cannot start with a hyphen.";
+  "Назвы профіляў могуць утрымліваць малыя літары, лічбы, падкрэсліванні і дэфісы, і не могуць пачынацца з дэфіса.";
 
 /**
  * Strip ANSI escape codes from terminal output.

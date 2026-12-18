@@ -160,7 +160,7 @@ export function getApiUrl(
   if (conn.mode === "ssh") {
     const sshUrl = getSshTunnelUrl();
     if (sshUrl) return normaliseRemoteUrl(sshUrl);
-    throw new Error("SSH tunnel is not active");
+    throw new Error("SSH-тунэль не актыўны");
   }
   if (conn.mode === "remote" && conn.remoteUrl) {
     return normaliseRemoteUrl(conn.remoteUrl);
@@ -360,7 +360,7 @@ function transcribeAudioViaLocalPython(
 ): Promise<string> {
   if (!existsSync(HERMES_PYTHON) || !existsSync(HERMES_REPO)) {
     throw new Error(
-      "Voice input needs a local Hermes Agent install with speech-to-text support.",
+      "Галасавы ўвод патрабуе лакальнай устаноўкі Hermes Agent з падтрымкай пераўтварэння маўлення ў тэкст.",
     );
   }
 
@@ -438,7 +438,7 @@ function transcribeAudioViaLocalPython(
       } catch {
         reject(
           new Error(
-            `Local transcription returned an invalid response. ${stdout
+            `Лакальная транскрыпцыя вярнула няправільны адказ. ${stdout
               .slice(0, 200)
               .trim()}`,
           ),
@@ -446,7 +446,7 @@ function transcribeAudioViaLocalPython(
         return;
       }
       if (result.success === false) {
-        reject(new Error(result.error || "Local transcription failed."));
+        reject(new Error(result.error || "Лакальная транскрыпцыя не ўдалася."));
         return;
       }
       resolve((result.transcript || result.text || "").trim());
@@ -478,7 +478,7 @@ export async function transcribeAudio(
     setApiCacheFor(resolved, ready);
     if (!ready) {
       throw new Error(
-        "Voice input needs the Hermes API server, but it is not running.",
+        "Галасавы ўвод патрабуе сервер Hermes API, але ён не запушчаны.",
       );
     }
   }
@@ -504,7 +504,7 @@ export async function transcribeAudio(
       return transcribeAudioViaLocalPython(audio, safeMimeType, resolved);
     }
     throw new Error(
-      `Transcription failed (${res.status}). ${bodyText.slice(0, 200)}`.trim(),
+      `Транскрыпцыя не ўдалася (${res.status}). ${bodyText.slice(0, 200)}`.trim(),
     );
   }
   const data = (await res.json().catch(() => null)) as {
@@ -513,7 +513,7 @@ export async function transcribeAudio(
   } | null;
   if (!data) {
     throw new Error(
-      "Transcription failed. The Hermes API returned an invalid response.",
+      "Транскрыпцыя не ўдалася. Hermes API вярнуў няправільны адказ.",
     );
   }
   return (data.transcript || data.text || "").trim();
@@ -565,7 +565,7 @@ async function pickDashboardPort(): Promise<number> {
     if (await isPortAvailable(port)) return port;
   }
   throw new Error(
-    `No free localhost port in ${DASHBOARD_GATEWAY_PORT_FLOOR}-${DASHBOARD_GATEWAY_PORT_CEILING}`,
+    `Няма вольнага порта localhost у дыяпазоне ${DASHBOARD_GATEWAY_PORT_FLOOR}-${DASHBOARD_GATEWAY_PORT_CEILING}`,
   );
 }
 
@@ -694,7 +694,7 @@ class TuiGatewayClient {
       this.declineServerRequest(
         request.id,
         -32000,
-        "Too many pending interactive requests.",
+        "Занадта шмат інтэрактыўных запытаў у чарзе.",
       );
       return;
     }
@@ -718,7 +718,7 @@ class TuiGatewayClient {
         this.declineServerRequest(
           request.id,
           -32603,
-          "The interaction could not be displayed.",
+          "Не ўдалося адлюстраваць узаемадзеянне.",
         );
         return;
       }
@@ -727,7 +727,7 @@ class TuiGatewayClient {
     this.declineServerRequest(
       request.id,
       GATEWAY_WINDOW_REQUESTS.has(request.method) ? 4404 : -32601,
-      "This chat client cannot answer the requested interaction.",
+      "Гэты чат-кліент не можа адказаць на запытанае ўзаемадзеянне.",
     );
   }
 
@@ -769,7 +769,7 @@ class TuiGatewayClient {
     return new Promise<T>((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pending.delete(id);
-        reject(new Error(`Hermes gateway request timed out: ${method}`));
+        reject(new Error(`Тайм-аўт запыту да шлюза Hermes: ${method}`));
       }, timeoutMs);
       timer.unref?.();
       this.pending.set(id, {
@@ -817,10 +817,10 @@ class TuiGatewayClient {
 
   private async startDashboardBackend(): Promise<void> {
     if (!existsSync(HERMES_PYTHON)) {
-      throw new Error(`Python interpreter not found at ${HERMES_PYTHON}`);
+      throw new Error(`Інтэрпрэтатар Python не знойдзены ў ${HERMES_PYTHON}`);
     }
     if (!existsSync(HERMES_REPO)) {
-      throw new Error(`hermes-agent repo not found at ${HERMES_REPO}`);
+      throw new Error(`Рэпазіторый hermes-agent не знойдзены ў ${HERMES_REPO}`);
     }
 
     this.port = await pickDashboardPort();
@@ -856,7 +856,7 @@ class TuiGatewayClient {
       proc.once("exit", (code, signal) => {
         reject(
           new Error(
-            `Hermes dashboard gateway exited before ready (${signal || code})`,
+            `Шлюз панэлі Hermes завершыўся да гатоўнасці (${signal || code})`,
           ),
         );
       });
@@ -886,7 +886,7 @@ class TuiGatewayClient {
     proc.removeAllListeners("exit");
     proc.once("exit", (code, signal) => {
       const error = new Error(
-        `Hermes dashboard gateway exited (${signal || code})`,
+        `Шлюз панэлі Hermes завершыўся (${signal || code})`,
       );
       this.rejectPending(error);
       this.reset();
@@ -946,7 +946,7 @@ class TuiGatewayClient {
         this.declineServerRequest(
           frame.id,
           -32602,
-          "Invalid interactive request.",
+          "Няправільны інтэрактыўны запыт.",
         );
       }
       return;
@@ -1587,7 +1587,7 @@ export function buildUserContent(
     parts.push(`<file name="${name}" mime="${mime}">\n${f.text}\n</file>`);
   }
   if (pathRefs.length > 0) {
-    const lines = pathRefs.map((f) => `[Attached file: ${f.path}]`);
+    const lines = pathRefs.map((f) => `[Далучаны файл: ${f.path}]`);
     parts.push(lines.join("\n"));
   }
   const composedText = parts.join("\n\n");
@@ -1620,7 +1620,7 @@ export function contextFolderSystemMessage(
   return {
     role: "system",
     content:
-      `The working folder for this conversation is ${folder}. ` +
+      `Працоўная папка для гэтай размовы — ${folder}. ` +
       `When the user asks you to read, create, modify, or run project ` +
       `files, use the file, terminal, and code-execution tools with ` +
       `absolute paths under this folder.`,
@@ -1804,11 +1804,11 @@ function sendMessageViaApi(
             finish(
               content ||
                 errMsg ||
-                "No response received from the model. Check your model configuration and API key.",
+                "Адказ ад мадэлі не атрыманы. Праверце канфігурацыю мадэлі і API-ключ.",
             );
           } catch {
             finish(
-              "No response received from the model. Check your model configuration and API key.",
+              "Адказ ад мадэлі не атрыманы. Праверце канфігурацыю мадэлі і API-ключ.",
             );
           }
         });
@@ -1816,7 +1816,7 @@ function sendMessageViaApi(
     );
     probeReq.on("error", () => {
       finish(
-        "No response received from the model. Check your model configuration and API key.",
+        "Адказ ад мадэлі не атрыманы. Праверце канфігурацыю мадэлі і API-ключ.",
       );
     });
     probeReq.write(probeBodyBuf);
@@ -1939,10 +1939,10 @@ function sendMessageViaApi(
         res.on("end", () => {
           try {
             const err = JSON.parse(errBody);
-            finish(err.error?.message || `API error ${res.statusCode}`);
+            finish(err.error?.message || `Памылка API ${res.statusCode}`);
           } catch {
             finish(
-              `API server returned ${res.statusCode}: ${errBody.slice(0, 200)}`,
+              `API-сервер вярнуў ${res.statusCode}: ${errBody.slice(0, 200)}`,
             );
           }
         });
@@ -2001,18 +2001,18 @@ function sendMessageViaApi(
 
       res.on("error", (err) => {
         if (err.message === "aborted" || err.name === "AbortError") return;
-        finish(`Stream error: ${err.message}`);
+        finish(`Памылка патоку: ${err.message}`);
       });
     },
   );
 
   req.on("error", (err) => {
     if (err.name === "AbortError") return;
-    finish(`API request failed: ${err.message}`);
+    finish(`Памылка запыту да API: ${err.message}`);
   });
   req.on("timeout", () => {
     finish(
-      "API request timed out. Check the SSH tunnel and remote Hermes gateway.",
+      "Час чакання API-запыту скончыўся. Праверце SSH-тунэль і аддалены шлюз Hermes.",
     );
     req.destroy();
   });
@@ -2116,7 +2116,7 @@ function sendMessageViaRuns(
     finished = true;
     if (error) {
       cb.onError(
-        approvalInteraction ? `Approval flow failed: ${error}` : error,
+        approvalInteraction ? `Памылка працэсу зацвярджэння: ${error}` : error,
       );
     } else {
       cb.onDone(sessionId || undefined);
@@ -2127,7 +2127,7 @@ function sendMessageViaRuns(
     if (finished || fallbackStarted) return;
     if (approvalInteraction) {
       finish(
-        "Hermes lost the run after requesting approval. The prompt was not replayed.",
+        "Hermes страціў выкананне пасля запыту на зацвярджэнне. Запыт не быў паўторны.",
       );
       return;
     }
@@ -2200,7 +2200,7 @@ function sendMessageViaRuns(
       const err =
         typeof raw.error === "string" && raw.error
           ? raw.error
-          : "Hermes run failed.";
+          : "Выкананне Hermes не ўдалося.";
       if (!hasContent) {
         fallbackToChatCompletions();
         return;
@@ -2210,7 +2210,7 @@ function sendMessageViaRuns(
     }
 
     if (eventName === "run.cancelled") {
-      finish(hasContent ? undefined : "Hermes run was cancelled.");
+      finish(hasContent ? undefined : "Выкананне Hermes было скасавана.");
       return;
     }
 
@@ -2221,7 +2221,7 @@ function sendMessageViaRuns(
       // Keep ordinary Runs streaming, but never approve through that endpoint.
       if (runId) postRunStop(apiUrl, profile, runId, conn);
       finish(
-        "Hermes stopped this run because its approval API cannot safely target a specific command. Use Dashboard chat for manual command approvals.",
+        "Hermes спыніў гэта выкананне, таму што яго API зацвярджэння не можа бяспечна накіраваць канкрэтную каманду. Выкарыстоўвайце чат Dashboard для ручнога зацвярджэння каманд.",
       );
       eventsReq?.destroy();
     }
@@ -2280,7 +2280,7 @@ function sendMessageViaRuns(
           if (!finished && approvalInteraction) {
             if (runId) postRunStop(apiUrl, profile, runId, conn);
             finish(
-              "Run event stream ended while approval was pending. The run was stopped without approving.",
+              "Паток падзей выканання завяршыўся, пакуль чакалася зацвярджэнне. Выкананне было спынена без зацвярджэння.",
             );
           } else if (!finished) {
             finish();
@@ -2294,7 +2294,7 @@ function sendMessageViaRuns(
         stopRunAndFallback();
         return;
       }
-      finish(`Run event stream failed: ${err.message}`);
+      finish(`Памылка патоку падзей выканання: ${err.message}`);
     });
     eventsReq.on("timeout", () => {
       eventsReq?.destroy();
@@ -2302,7 +2302,7 @@ function sendMessageViaRuns(
         stopRunAndFallback();
         return;
       }
-      finish("Run event stream timed out.");
+      finish("Час чакання патоку падзей выканання скончыўся.");
     });
     eventsReq.end();
   }
@@ -2430,7 +2430,7 @@ async function sendMessageViaTuiGateway(
       client.rejectServerRequest(
         id,
         -32000,
-        "The originating chat turn has ended.",
+        "Зыходны ход чата завершаны.",
       );
     }
     for (const [id, card] of interactiveCards) {
@@ -2453,7 +2453,7 @@ async function sendMessageViaTuiGateway(
     cleanup();
     if (error) {
       cb.onError(
-        approvalInteraction ? `Approval flow failed: ${error}` : error,
+        approvalInteraction ? `Памылка працэсу зацвярджэння: ${error}` : error,
       );
     } else {
       cb.onDone(storedSessionId || undefined);
@@ -2476,7 +2476,7 @@ async function sendMessageViaTuiGateway(
     if (finished || fallbackStarted) return;
     if (interactiveRequestSeen || approvalInteraction) {
       finish(
-        `${reason} The prompt was not replayed after the interactive request.`,
+        `${reason} Запыт не быў паўторна выкананы пасля інтэрактыўнага запыту.`,
       );
       return;
     }
@@ -2514,7 +2514,7 @@ async function sendMessageViaTuiGateway(
       (approvalInteraction || interactiveRequestSeen)
     ) {
       finish(
-        "The gateway disconnected after requesting user input. The prompt was not replayed.",
+        "Шлюз адключыўся пасля запыту на ўвод карыстальніка. Запыт не быў паўторны.",
       );
       return;
     }
@@ -2592,7 +2592,7 @@ async function sendMessageViaTuiGateway(
       const error =
         typeof event.payload?.message === "string"
           ? event.payload.message
-          : "Hermes gateway stream reported an error.";
+          : "Паток шлюза Hermes паведаміў пра памылку.";
       if (!hasGatewayOutput) {
         startApiFallback(error);
         return;
@@ -2614,7 +2614,7 @@ async function sendMessageViaTuiGateway(
           .request("session.interrupt", { session_id: activeSessionId }, 5_000)
           .catch(() => undefined);
         finish(
-          "Hermes did not provide an addressable approval request. The turn was stopped without approving.",
+          "Hermes не прадаставіў адрасуемы запыт на зацвярджэнне. Ход быў спынены без зацвярджэння.",
         );
         return;
       }
@@ -2657,7 +2657,7 @@ async function sendMessageViaTuiGateway(
               )
               .catch(() => undefined);
             finish(
-              "Hermes could not confirm the selected approval request. The turn was stopped without replaying the prompt.",
+              "Hermes не змог пацвердзіць абраны запыт на зацвярджэнне. Ход быў спынены без паўтору запыту.",
             );
             return false;
           }
@@ -2682,7 +2682,7 @@ async function sendMessageViaTuiGateway(
           .request("session.interrupt", { session_id: activeSessionId }, 5_000)
           .catch(() => undefined);
         finish(
-          "Hermes requested approval, but no approval listener is available. The turn was stopped without approving.",
+          "Hermes запытаў зацвярджэнне, але слухач зацвярджэння недаступны. Ход быў спынены без зацвярджэння.",
         );
       }
       return;
@@ -2708,7 +2708,7 @@ async function sendMessageViaTuiGateway(
           .request("session.interrupt", { session_id: activeSessionId }, 5_000)
           .catch(() => undefined);
         finish(
-          "Hermes requested clarify input, but the gateway provided no request_id to answer.",
+          "Hermes запытаў увод для ўдакладнення, але шлюз не прадаставіў request_id для адказу.",
         );
         return;
       }
@@ -2783,7 +2783,7 @@ async function sendMessageViaTuiGateway(
           .request("session.interrupt", { session_id: activeSessionId }, 5_000)
           .catch(() => undefined);
         finish(
-          `Hermes requested ${event.type.replace(".request", "")} input, but the gateway provided no request_id to answer.`,
+          `Hermes запытаў увод ${event.type.replace(".request", "")}, але шлюз не даў request_id для адказу.`,
         );
         return;
       }
@@ -2865,14 +2865,14 @@ async function sendMessageViaTuiGateway(
             client.rejectServerRequest(
               request.id,
               -32601,
-              "This sensitive interaction is not supported.",
+              "Гэта канфідэнцыяльнае ўзаемадзеянне не падтрымліваецца.",
             );
         })
         .catch(() => {
           client.rejectServerRequest(
             request.id,
             -32603,
-            "The sensitive interaction could not be completed.",
+            "Не ўдалося завяршыць канфідэнцыяльнае ўзаемадзеянне.",
           );
         })
         .finally(() => {
@@ -2956,7 +2956,7 @@ async function sendMessageViaTuiGateway(
         .request("session.interrupt", { session_id: activeSessionId }, 5_000)
         .catch(() => undefined);
       finish(
-        "The gateway lost the prompt acknowledgment after requesting user input. The prompt was not replayed.",
+        "Шлюз страціў пацвярджэнне запыту пасля запыту на ўвод карыстальніка. Запыт не быў паўторны.",
       );
     } else {
       cleanup();
@@ -3354,8 +3354,8 @@ function sendMessageViaCli(
       const detail = stderrBuffer.trim();
       cb.onError(
         detail
-          ? `Hermes exited with code ${code}: ${detail}`
-          : `Hermes exited with code ${code}. Check your model configuration and API key.`,
+          ? `Hermes завершыўся з кодам ${code}: ${detail}`
+          : `Hermes завершыўся з кодам ${code}. Праверце канфігурацыю мадэлі і API-ключ.`,
       );
     }
   });
@@ -3805,13 +3805,13 @@ function invalidateApiCacheFor(profile?: string): void {
 function getGatewaySpawnError(): string | null {
   if (!existsSync(HERMES_PYTHON)) {
     return (
-      `Cannot start the gateway because the Hermes Python interpreter was not found at ${HERMES_PYTHON}. ` +
+      `Немагчыма запусціць шлюз, таму што інтэрпрэтатар Python для Hermes не знойдзены ў ${HERMES_PYTHON}. ` +
       "Install or repair Hermes Agent, then try again."
     );
   }
   if (!existsSync(HERMES_REPO)) {
     return (
-      `Cannot start the gateway because the hermes-agent repository was not found at ${HERMES_REPO}. ` +
+      `Немагчыма запусціць шлюз, таму што рэпазіторый hermes-agent не знойдзены ў ${HERMES_REPO}. ` +
       "Install or repair Hermes Agent, then try again."
     );
   }
@@ -3926,7 +3926,7 @@ export function startGatewayDetailed(profile?: string): GatewayStartResult {
   // that pops a generic error dialog.  Refuse cleanly here.
   if (isRemoteMode()) {
     const error =
-      "The local gateway can only be started in local mode. Switch to local mode, or start the gateway on the remote Hermes host.";
+      "Лакальны шлюз можна запусціць толькі ў лакальным рэжыме. Пераключыцеся на лакальны рэжым або запусціце шлюз на аддаленым хосце Hermes.";
     console.warn(
       "[gateway] startGateway() called in remote/SSH mode — refusing local spawn",
     );
@@ -3991,7 +3991,7 @@ export function startGatewayDetailed(profile?: string): GatewayStartResult {
       }
     }
     const message = err instanceof Error ? err.message : String(err);
-    const error = `Failed to start the gateway process: ${message}`;
+    const error = `Не ўдалося запусціць працэс шлюза: ${message}`;
     console.error(`[gateway:${key}] ${error}`);
     return { success: false, running: false, error, logPath };
   }
@@ -4019,7 +4019,7 @@ export function startGatewayDetailed(profile?: string): GatewayStartResult {
     if (code !== null && code !== 0) {
       console.error(
         `[gateway:${key}] Process exited with code ${code}${signal ? ` (signal: ${signal})` : ""}. ` +
-          `Check ${logPath} for details.`,
+          `Праверце ${logPath} для дэталяў.`,
       );
     }
     if (gatewayProcesses.get(key) === proc) gatewayProcesses.delete(key);
@@ -4694,7 +4694,7 @@ async function restartGatewayViaCliOnce(
         if (code !== 0) {
           console.error(
             `[gateway:${key}] Restart exited with code ${code}${signal ? ` (signal: ${signal})` : ""}. ` +
-              `Check ${logPath} for details.`,
+              `Праверце ${logPath} для дэталяў.`,
           );
           finish(false);
           return;
@@ -4719,7 +4719,7 @@ async function restartGatewayViaCliOnce(
         if (!settled) {
           console.error(
             `[gateway:${key}] Restart command did not make /health ready within ${healthTimeoutMs}ms. ` +
-              `Check ${logPath} for details.`,
+              `Праверце ${logPath} для дэталяў.`,
           );
           try {
             proc?.kill("SIGTERM");

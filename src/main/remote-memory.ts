@@ -19,7 +19,7 @@ import type { MemoryInfo } from "./memory";
 const ENTRY_DELIMITER = "\n§\n";
 
 export const REMOTE_MEMORY_READ_ONLY_ERROR =
-  "Memory is read-only in remote mode.";
+  "Памяць даступная толькі для чытання ў аддаленым рэжыме.";
 
 function profileName(profile?: string): string {
   return profile?.trim() || "default";
@@ -30,7 +30,7 @@ const authSnapshots = new WeakMap<ConnectionConfig, string>();
 function capture(connection: ConnectionConfig): ConnectionConfig {
   const snapshot = structuredClone(connection);
   if (snapshot.mode !== "remote")
-    throw new Error("Remote Memory requires a direct Remote connection.");
+    throw new Error("Аддаленая памяць патрабуе прамога аддаленага падключэння.");
   authSnapshots.set(snapshot, providerTargetRevision(snapshot));
   return snapshot;
 }
@@ -43,7 +43,7 @@ async function memoryRequest<T>(
   const revision = authSnapshots.get(connection);
   const assertAuth = (): void => {
     if (!revision || revision !== providerTargetRevision(connection))
-      throw new Error("Remote authentication changed; reload before editing.");
+      throw new Error("Аўтэнтыфікацыя аддаленага падключэння змянілася; перазагрузіце перад рэдагаваннем.");
   };
   assertAuth();
   const authMode =
@@ -77,7 +77,7 @@ async function profileConfig(
     !/^(?:\/|[A-Za-z]:[\\/])/.test(result.path) ||
     !/[\\/]config\.yaml$/.test(result.path)
   ) {
-    throw new Error("The remote profile configuration path is unavailable.");
+    throw new Error("Шлях да канфігурацыі аддаленага профілю недаступны.");
   }
   return { yaml: result.yaml, path: result.path };
 }
@@ -92,7 +92,7 @@ async function readRemoteText(
       binary?: boolean;
     }>(conn, `/api/fs/read-text?path=${encodeURIComponent(path)}`);
     if (typeof res?.text !== "string" || res.binary)
-      throw new Error("The remote memory preview is not text.");
+      throw new Error("Папярэдні прагляд аддаленай памяці не з'яўляецца тэкстам.");
     return { content: res.text, exists: true };
   } catch (err) {
     // A missing file is a normal state (no memory written yet); anything else
@@ -207,7 +207,7 @@ export async function remoteDiscoverMemoryProviders(
   ]);
   const options = schema?.fields?.["memory.provider"]?.options;
   if (!Array.isArray(options))
-    throw new Error("The remote memory provider schema is unavailable.");
+    throw new Error("Схема правайдэра аддаленай памяці недаступная.");
   const names = [
     ...new Set([
       ...options.filter(
@@ -235,7 +235,7 @@ export async function remoteReadSoul(
     `/api/profiles/${encodeURIComponent(profileName(profile))}/soul`,
   );
   if (typeof res?.content !== "string")
-    throw new Error("The remote Soul response has no text content.");
+    throw new Error("Адказ аддаленага Soul не змяшчае тэкставага змесціва.");
   return res.content;
 }
 
@@ -251,6 +251,6 @@ export async function remoteWriteSoul(
     { method: "PUT", body: { content } },
   );
   if (result?.ok !== true)
-    throw new Error("The remote Soul save was not confirmed.");
+    throw new Error("Захаванне аддаленага Soul не было пацверджана.");
   return true;
 }

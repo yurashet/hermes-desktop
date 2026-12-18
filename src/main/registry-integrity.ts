@@ -36,7 +36,7 @@ export function verifyRegistryTree(
 ): Map<string, Entry> {
   const json = value as { truncated?: boolean; tree?: Entry[] };
   if (!json || json.truncated !== false || !Array.isArray(json.tree))
-    throw new Error("Registry tree is incomplete");
+    throw new Error("Дрэва рэестра няпоўнае");
   const entries = new Map<string, Entry>();
   const folders = new Map<string, Entry[]>();
   for (const entry of json.tree) {
@@ -51,7 +51,7 @@ export function verifyRegistryTree(
         (entry.type === "blob" && ["100644", "100755"].includes(entry.mode))
       )
     ) {
-      throw new Error("Registry tree contains unsupported or unsafe entries");
+      throw new Error("Дрэва рэестра змяшчае непадтрымліваемыя або небяспечныя запісы");
     }
     entries.set(entry.path, entry);
     const parent =
@@ -61,7 +61,7 @@ export function verifyRegistryTree(
   for (const entry of entries.values()) {
     const parent = posix.dirname(entry.path);
     if (parent !== "." && entries.get(parent)?.type !== "tree")
-      throw new Error("Registry tree has a missing parent");
+      throw new Error("Дрэва рэестра мае адсутны бацькоўскі элемент");
     if (entry.type === "tree" && !folders.has(entry.path))
       folders.set(entry.path, []);
   }
@@ -89,7 +89,7 @@ export function verifyRegistryTree(
       gitObjectHash("tree", bytes) !==
       (folder ? entries.get(folder)?.sha : expectedRoot)
     )
-      throw new Error("Registry tree checksum mismatch");
+      throw new Error("Несупадзенне кантрольнай сумы дрэва рэестра");
   }
   return entries;
 }
@@ -118,7 +118,7 @@ export class VerifiedRegistrySnapshot {
         { headers },
       );
       if (!response.ok)
-        throw new Error(`Registry tree fetch failed (${response.status})`);
+        throw new Error(`Не ўдалося атрымаць дрэва рэестра (${response.status})`);
       const entries = verifyRegistryTree(await response.json(), this.root);
       this.cached = { at: Date.now(), entries };
       return entries;
@@ -137,19 +137,19 @@ export class VerifiedRegistrySnapshot {
     );
     if (!response.ok)
       throw new Error(
-        `Registry file fetch failed (${response.status}): ${path}`,
+        `Не ўдалося атрымаць файл рэестра (${response.status}): ${path}`,
       );
     const bytes = Buffer.from(await response.arrayBuffer());
     if (gitObjectHash("blob", bytes) !== entry.sha)
-      throw new Error(`Registry file checksum mismatch: ${path}`);
+      throw new Error(`Несупадзенне кантрольнай сумы файла рэестра: ${path}`);
     return bytes;
   }
 
   async readOptionalText(path: string): Promise<string | null> {
-    if (!safePath(path)) throw new Error("Unsafe registry path");
+    if (!safePath(path)) throw new Error("Небяспечны шлях рэестра");
     const entry = (await this.tree()).get(path);
     if (!entry) return null;
-    if (entry.type !== "blob") throw new Error("Registry path is not a file");
+    if (entry.type !== "blob") throw new Error("Шлях рэестра не з'яўляецца файлам");
     return (await this.readBlob(path, entry)).toString("utf8");
   }
 
@@ -163,7 +163,7 @@ export class VerifiedRegistrySnapshot {
   async readFolder(
     folder: string,
   ): Promise<{ relativePath: string; bytes: Buffer }[]> {
-    if (!safePath(folder)) throw new Error("Unsafe registry folder");
+    if (!safePath(folder)) throw new Error("Небяспечны каталог рэестра");
     const entries = await this.tree();
     const prefix = `${folder}/`;
     const files = [...entries.values()].filter(

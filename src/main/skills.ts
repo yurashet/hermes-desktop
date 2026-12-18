@@ -375,7 +375,7 @@ export function installSkill(
     const msg = (e.stderr?.toString() || e.message || "").trim();
     return {
       success: false,
-      error: msg || e.stdout?.toString()?.trim() || "Install failed.",
+      error: msg || e.stdout?.toString()?.trim() || "Усталяванне не ўдалося.",
     };
   }
 }
@@ -410,7 +410,7 @@ export function uninstallSkill(name: string, profile?: string): SkillCliResult {
     const msg = (e.stderr?.toString() || e.message || "").trim();
     cliResult = {
       success: false,
-      error: msg || e.stdout?.toString()?.trim() || "Uninstall failed.",
+      error: msg || e.stdout?.toString()?.trim() || "Выдаленне не ўдалося.",
     };
   }
 
@@ -449,5 +449,5 @@ export function uninstallSkill(name: string, profile?: string): SkillCliResult {
     }
   }
 
-  return cliResult ?? { success: false, error: "Uninstall failed." };
+  return cliResult ?? { success: false, error: "Выдаленне не ўдалося." };
 }

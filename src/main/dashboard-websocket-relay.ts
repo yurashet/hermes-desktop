@@ -132,7 +132,7 @@ function bridgeWebSockets(
       answer(request.id, {
         error: {
           code: -32602,
-          message: "Sensitive input requires an owning chat session.",
+          message: "Канфідэнцыяльны ўвод патрабуе ўласнай сесіі чата.",
         },
       });
       return true;
@@ -143,7 +143,7 @@ function bridgeWebSockets(
         error: {
           code: -32601,
           message:
-            "This sensitive interaction is not supported by this desktop.",
+            "Гэтая канфідэнцыяльная ўзаемадзеянне не падтрымліваецца гэтым дэсктопам.",
         },
       });
       return true;
@@ -176,7 +176,7 @@ function bridgeWebSockets(
                 error: {
                   code: -32601,
                   message:
-                    "This sensitive interaction is not supported by this desktop.",
+                    "Гэтая канфідэнцыяльная ўзаемадзеянне не падтрымліваецца гэтым дэсктопам.",
                 },
               },
         );
@@ -185,7 +185,7 @@ function bridgeWebSockets(
           answer(request.id, {
             error: {
               code: -32603,
-              message: "The sensitive interaction could not be completed.",
+              message: "Канфідэнцыяльная ўзаемадзеянне не магла быць завершана.",
             },
           });
         }
@@ -249,7 +249,7 @@ export function createLoopbackWebSocketRelay(
   const target = new URL(targetUrl);
   if (target.protocol !== "ws:" && target.protocol !== "wss:") {
     return Promise.reject(
-      new Error("Dashboard WebSocket relay target must use WS(S)."),
+      new Error("Мэта рэтрансляцыі WebSocket панэлі павінна выкарыстоўваць WS(S)."),
     );
   }
 
@@ -282,7 +282,7 @@ export function createLoopbackWebSocketRelay(
 
     relay.on("upgrade", (request, socket, head) => {
       if (accepted || request.url !== capabilityPath) {
-        rejectUpgrade(socket, "404 Not Found");
+        rejectUpgrade(socket, "404 Не знойдзена");
         return;
       }
       accepted = true;
@@ -299,7 +299,7 @@ export function createLoopbackWebSocketRelay(
       };
       const connectTimer = setTimeout(() => {
         upstream.terminate();
-        failHandshake("504 Gateway Timeout");
+        failHandshake("504 Тайм-аўт шлюза");
       }, connectTimeoutMs);
       connectTimer.unref?.();
 
@@ -313,15 +313,15 @@ export function createLoopbackWebSocketRelay(
         });
       });
       upstream.once("error", () => {
-        failHandshake("502 Bad Gateway");
+        failHandshake("502 Дрэнны шлюз");
       });
       upstream.once("close", () => {
-        failHandshake("502 Bad Gateway");
+        failHandshake("502 Дрэнны шлюз");
       });
       socket.once("close", () => {
         if (upstream.readyState !== WebSocket.OPEN) {
           upstream.terminate();
-          failHandshake("502 Bad Gateway");
+          failHandshake("502 Дрэнны шлюз");
         }
       });
     });

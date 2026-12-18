@@ -164,7 +164,7 @@ export default function AboutPane({
           {engineHasUpdate && (
             <div className="settings-hermes-update-badge">
               {parsedVersion?.updateInfo ||
-                `Desktop API v${agentCapabilities?.desktopContract ?? 0} is behind recommended v${agentCapabilities?.recommendedDesktopContract}.`}
+                `Desktop API v${agentCapabilities?.desktopContract ?? 0} адстае ад рэкамендаванай v${agentCapabilities?.recommendedDesktopContract}.`}
             </div>
           )}
 

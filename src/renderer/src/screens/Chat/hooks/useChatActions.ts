@@ -156,7 +156,7 @@ export function useChatActions({
   const requireSendAuthority = useCallback(async (): Promise<void> => {
     if (authorizeSend && !(await authorizeSend()))
       throw new Error(
-        "Connection settings changed before this message could be sent. Try again on the current connection.",
+        "Налады падключэння змяніліся да таго, як гэта паведамленне было адпраўлена. Паспрабуйце яшчэ раз з бягучым падключэннем.",
       );
   }, [authorizeSend]);
 
@@ -291,7 +291,7 @@ export function useChatActions({
       }
       if (isLoadingRef.current)
         throw new Error(
-          "Wait for the current turn before sending this side question with attachments.",
+          "Пачакайце завяршэння бягучага хода перад адпраўкай гэтага дадатковага пытання з укладаннямі.",
         );
       await runQuickAsk(question, attachments, onDisplayed);
     },
@@ -316,7 +316,7 @@ export function useChatActions({
       await requireSendAuthority();
       if (!skipLoadingCheck && isLoadingRef.current)
         throw new Error(
-          "The chat is still busy. Queue this message or try again.",
+          "Чат яшчэ заняты. Паставіце гэта паведамленне ў чаргу або паспрабуйце яшчэ раз.",
         );
 
       const cmdName = text.startsWith("/")
@@ -390,7 +390,7 @@ export function useChatActions({
             (async () => ({
               kind: "error",
               message:
-                "This command requires the Hermes Agent gateway. Switch chat transport to Auto or Dashboard and try again.",
+                "Гэтая каманда патрабуе шлюз Hermes Agent. Пераключыце транспарт чата на Аўта або Панэль і паспрабуйце яшчэ раз.",
             })),
           submitPrompt: async (submission: PreparedModelSubmission) => {
             removePending();

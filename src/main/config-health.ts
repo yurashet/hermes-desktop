@@ -193,11 +193,9 @@ function checkApiServerKeyPlacement(profile?: string): ConfigHealthIssue[] {
       code: "API_SERVER_KEY_MULTIPLE_VALUES",
       severity: "error",
       message:
-        "API_SERVER_KEY is set in multiple places with different values.",
+        "API_SERVER_KEY усталяваны ў некалькіх месцах з рознымі значэннямі.",
       detail:
-        "The desktop and the gateway pick different values depending on " +
-        "the source. Resolve to a single canonical entry in .env and " +
-        "remove the others.",
+        "Дэсктоп і шлюз выбіраюць розныя значэнні ў залежнасці ад крыніцы. Звядзіце ўсё да аднаго кананічнага запісу ў .env і прыбярыце астатнія.",
       locations: [envFile, configFile].filter(existsSync),
       autoFixable: false,
       fixLocation: ".env",
@@ -214,15 +212,12 @@ function checkApiServerKeyPlacement(profile?: string): ConfigHealthIssue[] {
       code: "API_SERVER_KEY_NON_CANONICAL",
       severity: "warning",
       message:
-        "API_SERVER_KEY is configured in config.yaml only — copy it to .env so the gateway picks it up reliably.",
+        "API_SERVER_KEY наладжаны толькі ў config.yaml — скапіруйце яго ў .env, каб шлюз надзейна яго падбіраў.",
       detail:
-        "The upstream gateway reads API_SERVER_KEY from .env or its " +
-        "spawn environment. Keeping the value in config.yaml works " +
-        "today (the desktop bridges it), but .env is the canonical " +
-        "location and survives upstream changes.",
+        "Шлюз upstream чытае API_SERVER_KEY з .env або свайго асяроддзя запуску. Захаванне значэння ў config.yaml працуе цяпер (дэсктоп перадае яго), але .env — кананічнае месца, якое захоўваецца пры абнаўленнях upstream.",
       locations: [configFile].filter(existsSync),
       autoFixable: true,
-      fixDescription: "Copy the value into .env (config.yaml untouched).",
+      fixDescription: "Скапіраваць значэнне ў .env (config.yaml не зменены).",
       fixLocation: ".env",
       context: { source },
     });
@@ -242,10 +237,9 @@ function checkApiServerKeyPlacement(profile?: string): ConfigHealthIssue[] {
         code: "EMPTY_API_SERVER_KEY",
         severity: "warning",
         message:
-          "No API_SERVER_KEY is set — chat will fail because the Hermes gateway requires auth.",
+          "API_SERVER_KEY не ўсталяваны — чат не будзе працаваць, таму што шлюз Hermes патрабуе аўтэнтыфікацыю.",
         detail:
-          "API_SERVER_KEY is mandatory for Hermes API access. " +
-          "Set it in .env (or under Settings → Providers) to authenticate requests.",
+          "API_SERVER_KEY абавязковы для доступу да API Hermes. Укажыце яго ў .env (або ў «Налады → Правайдэры»), каб запыты праходзілі аўтэнтыфікацыю.",
         locations: [envFile],
         autoFixable: false,
         fixLocation: "setup",
@@ -308,11 +302,9 @@ function checkActiveModelKeyPresence(profile?: string): ConfigHealthIssue[] {
     {
       code: "MODEL_KEY_MISSING",
       severity: "warning",
-      message: `Active model uses ${mc.provider} but ${expectedKey} is not set in .env (and no credentials in auth.json).`,
+      message: `Актыўная мадэль выкарыстоўвае ${mc.provider}, але ${expectedKey} не зададзены ў .env (і няма ўліковых даных у auth.json).`,
       detail:
-        "Chat will fail with an upstream auth error until the key is " +
-        "configured. Add it under Providers, sign in via the OAuth " +
-        "flow, or switch to a model whose credentials are already set.",
+        "Чат будзе падаць з памылкай аўтэнтыфікацыі, пакуль ключ не наладжаны. Дадайце яго ў «Правайдэры», увайдзіце праз OAuth або пераключыцеся на мадэль, уліковыя даныя якой ужо зададзены.",
       locations: [envFile],
       autoFixable: false,
       fixLocation: "providers",
@@ -366,14 +358,14 @@ function checkRuntimeEnvKeyMismatch(profile?: string): ConfigHealthIssue[] {
     {
       code: "UI_RUNTIME_ENVKEY_MISMATCH",
       severity: "warning",
-      message: `${expectedKey} is empty but ${otherKey} has a value — likely saved under the wrong name.`,
+      message: `${expectedKey} пусты, але ${otherKey} мае значэнне — верагодна, захавана пад няправільнай назвай.`,
       detail:
-        `Your active model's base URL (${mc.baseUrl}) expects ${expectedKey}, ` +
-        `but only ${otherKey} is populated. Auto-fix copies the value across ` +
-        "(the original entry is left alone).",
+        `Базавы URL вашай актыўнай мадэлі (${mc.baseUrl}) чакае ${expectedKey}, ` +
+        `але запоўнены толькі ${otherKey}. Аўтаматычнае выпраўленне капіюе значэнне ` +
+        "(арыгінальны запіс застаецца без змен).",
       locations: [envFile],
       autoFixable: true,
-      fixDescription: `Copy ${otherKey} → ${expectedKey} in .env.`,
+      fixDescription: `Капіяваць ${otherKey} → ${expectedKey} у .env.`,
       fixLocation: ".env",
       context: { from: otherKey, to: expectedKey },
     },
@@ -410,13 +402,12 @@ function checkNonAsciiCredentials(profile?: string): ConfigHealthIssue[] {
     {
       code: "NON_ASCII_CREDENTIAL",
       severity: "info",
-      message: `Non-ASCII characters detected in: ${offenders.join(", ")}.`,
+      message: `Выяўлены не-ASCII сімвалы ў: ${offenders.join(", ")}.`,
       detail:
-        "Common cause: a smart-quote or trailing newline from a paste. " +
-        "Auto-fix strips characters outside the printable ASCII range.",
+        "Частая прычына: разумныя двукоссі або лішні перанос радка пры ўстаўцы. Аўтавыпраўленне прыбірае сімвалы па-за друкаваным дыяпазонам ASCII.",
       locations: [envFile],
       autoFixable: true,
-      fixDescription: "Strip non-ASCII characters from the values.",
+      fixDescription: "Выдаліць не-ASCII сімвалы з значэнняў.",
       fixLocation: ".env",
       context: { keys: offenders.join(",") },
     },
@@ -435,11 +426,11 @@ function fixApiServerKeyPlacement(profile?: string): {
   const nested = (getConfigValue("api_server.token", profile) ?? "").trim();
   const value = topLevel || nested;
   if (!value) {
-    return { ok: false, message: "Nothing to migrate." };
+    return { ok: false, message: "Няма чаго мігрыраваць." };
   }
   const env = readEnv(profile);
   if ((env.API_SERVER_KEY ?? "").trim()) {
-    return { ok: true, message: ".env already has API_SERVER_KEY." };
+    return { ok: true, message: ".env ужо мае API_SERVER_KEY." };
   }
   setEnvValue("API_SERVER_KEY", value, profile);
   appendConfigFixLog({
@@ -451,7 +442,7 @@ function fixApiServerKeyPlacement(profile?: string): {
     profile: profile || "default",
     valueMasked: maskKey(value),
   });
-  return { ok: true, message: "Copied API_SERVER_KEY into .env." };
+  return { ok: true, message: "API_SERVER_KEY скапіяваны ў .env." };
 }
 
 function fixRuntimeEnvKeyMismatch(
@@ -459,20 +450,20 @@ function fixRuntimeEnvKeyMismatch(
   context: Record<string, string> | undefined,
 ): { ok: boolean; message?: string } {
   if (!context?.from || !context?.to) {
-    return { ok: false, message: "Missing fix context (from/to env keys)." };
+    return { ok: false, message: "Адсутнічае кантэкст выправы (ключы from/to env)." };
   }
   const env = readEnv(profile);
   const value = (env[context.from] ?? "").trim();
   if (!value) {
     return {
       ok: false,
-      message: `${context.from} is empty — nothing to copy.`,
+      message: `${context.from} пусты — няма чаго капіяваць.`,
     };
   }
   if ((env[context.to] ?? "").trim()) {
     return {
       ok: true,
-      message: `${context.to} already populated — no copy needed.`,
+      message: `${context.to} ужо запоўнены — капіяванне не патрабуецца.`,
     };
   }
   setEnvValue(context.to, value, profile);
@@ -494,7 +485,7 @@ function fixNonAsciiCredential(
 ): { ok: boolean; message?: string } {
   const keys = (context?.keys ?? "").split(",").filter(Boolean);
   if (keys.length === 0) {
-    return { ok: false, message: "No keys to clean." };
+    return { ok: false, message: "Няма ключоў для ачысткі." };
   }
   const env = readEnv(profile);
   const cleaned: string[] = [];
@@ -517,7 +508,7 @@ function fixNonAsciiCredential(
     }
   }
   if (cleaned.length === 0) {
-    return { ok: false, message: "Nothing to clean." };
+    return { ok: false, message: "Няма чаго ачышчаць." };
   }
   return { ok: true, message: `Cleaned: ${cleaned.join(", ")}.` };
 }
@@ -738,14 +729,15 @@ function checkSiblingHermesHomeDrift(profile?: string): ConfigHealthIssue[] {
         issues.push({
           code: "SIBLING_HERMES_HOME_DRIFT",
           severity: "warning",
-          message: `${label} is set on WSL (${sibling.distro}) but not on the Windows side that Hermes One reads.`,
+          message: `${label} усталяваны ў WSL (${sibling.distro}), але не на баку Windows, які чытае Hermes One.`,
           detail:
-            `WSL value (${where}): ${wslMasked}\n` +
+            `Значэнне WSL (${where}): ${wslMasked}
+` +
             `Windows value: (not set)\n\n` +
-            `Hermes One reads only ${current.envFile.replace(/\\\.env$/, "")} — your CLI on WSL works, the desktop doesn't, because the value never made it across. Auto-fix copies the WSL value into the Windows-side file.`,
+            `Hermes One чытае толькі ${current.envFile.replace(/\\\\\\.env$/, "")} — ваш CLI на WSL працуе, настольная версія не працуе, бо значэнне не было перанесена. Аўтаматычнае выпраўленне капіюе значэнне WSL у файл на баку Windows.`,
           locations: [current.configFile, current.envFile, sibling.hermesHome],
           autoFixable: true,
-          fixDescription: `Copy ${label} from WSL (${sibling.distro}) → Windows side.`,
+          fixDescription: `Скапіяваць ${label} з WSL (${sibling.distro}) → на бок Windows.`,
           fixLocation: ".env",
           context: {
             field,
@@ -763,11 +755,14 @@ function checkSiblingHermesHomeDrift(profile?: string): ConfigHealthIssue[] {
         issues.push({
           code: "SIBLING_HERMES_HOME_DRIFT",
           severity: "info",
-          message: `${label} is set on Windows but not on WSL (${sibling.distro}).`,
+          message: `${label} усталяваны ў Windows, але не ў WSL (${sibling.distro}).`,
           detail:
-            `Windows value: ${winMasked}\n` +
-            `WSL value (${where}): (not set)\n\n` +
-            `Hermes One reads the Windows side, so this isn't blocking the desktop. Just a heads-up that your CLI on WSL is missing this value if you also use it there.`,
+            `Значэнне Windows: ${winMasked}
+` +
+            `Значэнне WSL (${where}): (не ўсталявана)
+
+` +
+            `Hermes One чытае толькі бок Windows, таму гэта не блакуе праграму. Проста папярэджанне: у вашага CLI ў WSL няма гэтага значэння, калі вы карыстаецеся ім і там.`,
           locations: [current.envFile, sibling.hermesHome],
           autoFixable: false,
           context: {
@@ -784,11 +779,14 @@ function checkSiblingHermesHomeDrift(profile?: string): ConfigHealthIssue[] {
         issues.push({
           code: "SIBLING_HERMES_HOME_DRIFT",
           severity: "info",
-          message: `${label} has different values on Windows and WSL (${sibling.distro}).`,
+          message: `${label} мае розныя значэнні ў Windows і WSL (${sibling.distro}).`,
           detail:
-            `Windows value: ${winMasked}\n` +
-            `WSL value (${where}): ${wslMasked}\n\n` +
-            `Hermes One reads only the Windows side. If these were supposed to be the same, copy whichever value is current to the other side. If they're intentionally different, this notice is informational.`,
+            `Значэнне Windows: ${winMasked}
+` +
+            `Значэнне WSL (${where}): ${wslMasked}
+
+` +
+            `Hermes One чытае толькі бок Windows. Калі значэнні павінны супадаць, скапіруйце актуальнае значэнне на другі бок. Калі яны адрозніваюцца наўмысна, гэта проста інфармацыйнае паведамленне.`,
           locations: [current.envFile, sibling.hermesHome],
           autoFixable: false,
           context: {
@@ -813,27 +811,27 @@ function fixSiblingHermesHomeDrift(
   const wslHome = context?.wslHome;
   const direction = context?.direction;
   if (!field || !wslHome) {
-    return { ok: false, message: "Missing fix context (field/wslHome)." };
+    return { ok: false, message: "Адсутнічае кантэкст выпраўлення (поле/wslHome)." };
   }
   if (direction !== "wsl-to-windows") {
     return {
       ok: false,
       message:
-        "Only WSL → Windows auto-fix is supported. For the reverse direction, edit the WSL file manually.",
+        "Падтрымліваецца толькі аўтавыпраўленне WSL → Windows. Для адваротнага напрамку адрэдагуйце файл WSL уручную.",
     };
   }
 
   const siblingFields = readSiblingFields(wslHome);
   const value = (siblingFields.values[field] ?? "").trim();
   if (!value) {
-    return { ok: false, message: `WSL value for ${field} is empty.` };
+    return { ok: false, message: `Значэнне WSL для ${field} пустое.` };
   }
 
   // Dispatch by field source — env vars go through setEnvValue,
   // config.yaml fields through setConfigValue.
   const fieldDef = DRIFT_FIELDS.find((f) => f.field === field);
   if (!fieldDef) {
-    return { ok: false, message: `Unknown field ${field}.` };
+    return { ok: false, message: `Невядомае поле ${field}.` };
   }
   try {
     if (fieldDef.source === "env") {
@@ -879,7 +877,7 @@ function fixSiblingHermesHomeDrift(
     });
     return {
       ok: true,
-      message: `Copied ${field} from WSL to the Windows-side ${fieldDef.source === "env" ? ".env" : "config.yaml"}.`,
+      message: `Скапіявана ${field} з WSL у ${fieldDef.source === "env" ? ".env" : "config.yaml"} на баку Windows.`,
     };
   } catch (err) {
     return { ok: false, message: (err as Error).message };
@@ -925,15 +923,12 @@ function checkLegacyToolsetName(profile?: string): ConfigHealthIssue[] {
     code: "LEGACY_TOOLSET_NAME",
     severity: "warning",
     message:
-      'config.yaml references the legacy toolset name "hermes" — the current engine expects "hermes-cli".',
+      'У config.yaml выкарыстоўваецца састарэлае імя набору інструментаў "hermes" — бягучая сістэма чакае "hermes-cli".',
     detail:
-      "The bundled hermes-agent CLI renamed the default toolset alias " +
-      'from "hermes" to "hermes-cli". The agent still runs, but every ' +
-      "invocation prints `Warning: Unknown toolsets: hermes` until the " +
-      "entry is updated. Auto-fix rewrites the line in place.",
+      'Убудаваны CLI hermes-agent перайменаваў стандартны псеўданім набору інструментаў з "hermes" на "hermes-cli". Агент усё яшчэ працуе, але кожны выклік друкуе `Warning: Unknown toolsets: hermes`, пакуль запіс не абноўлены. Аўтавыпраўленне перапісвае радок на месцы.',
     locations: [configFile],
     autoFixable: true,
-    fixDescription: "Rewrite `- hermes` → `- hermes-cli` in config.yaml.",
+    fixDescription: "Перапісаць `- hermes` → `- hermes-cli` у config.yaml.",
     fixLocation: "config.yaml",
   });
   return issues;
@@ -1031,7 +1026,7 @@ function fixLegacyToolsetName(profile?: string): {
       // shouldn't happen, but fail loudly rather than silently no-op.
       return {
         ok: false,
-        message: "Detected legacy entry but rewrite did not match.",
+        message: "Выяўлены састарэлы запіс, але перапіс не супаў.",
       };
     }
     safeWriteFile(configFile, out.join("\n"));
@@ -1042,11 +1037,11 @@ function fixLegacyToolsetName(profile?: string): {
       from: "hermes",
       to: "hermes-cli",
       profile: profile || "default",
-      detail: "toolsets[] entry",
+      detail: "запіс toolsets[]",
     });
     return {
       ok: true,
-      message: "Rewrote `- hermes` → `- hermes-cli` in config.yaml.",
+      message: "Перапісана `- hermes` → `- hermes-cli` у config.yaml.",
     };
   } catch (err) {
     return { ok: false, message: (err as Error).message };

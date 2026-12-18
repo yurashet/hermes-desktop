@@ -32,13 +32,13 @@ export function beginSshTunnelShutdown(): void {
 }
 
 function assertTunnelAdmission(): void {
-  if (shutdownStarted) throw new Error("Hermes Desktop is shutting down.");
+  if (shutdownStarted) throw new Error("Hermes Desktop завяршае працу.");
 }
 
 function assertTunnelStartCurrent(generation: number): void {
   assertTunnelAdmission();
   if (generation !== tunnelGeneration)
-    throw new Error("SSH tunnel start was superseded by another target.");
+    throw new Error("Запуск SSH-тунэля быў замешчаны іншай мэтай.");
 }
 
 export function getSshTunnelUrl(): string | null {
@@ -99,7 +99,7 @@ async function waitForHealth(
     if (healthy) return;
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
-  throw new Error(`SSH tunnel health check failed after ${timeoutMs}ms`);
+  throw new Error(`Праверка здароўя SSH-тунэля не ўдалася праз ${timeoutMs} мс`);
 }
 
 export async function isSshTunnelHealthy(): Promise<boolean> {
@@ -208,7 +208,7 @@ async function startSshTunnelInner(config: SshConfig): Promise<void> {
     if (tunnelProcess === spawnedProcess) tunnelProcess = null;
     if (err && "code" in err && err.code === "ENOENT") {
       spawnError = new Error(
-        "System SSH binary not found on your system PATH. Please ensure an SSH client is installed.",
+        "Сістэмны бінарны файл SSH не знойдзены ў вашым сістэмным PATH. Калі ласка, пераканайцеся, што SSH-кліент усталяваны.",
       );
     } else {
       spawnError = err;

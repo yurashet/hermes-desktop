@@ -495,11 +495,11 @@ export function useSettingsData(profile?: string) {
       connMode === "ssh" ? sshChatTransport : remoteChatTransport;
     if (preference === "legacy") {
       setTransportProbe({
-        label: "Active: Legacy",
+        label: "Актыўны: Legacy",
         detail:
           connMode === "ssh"
-            ? "Dashboard over SSH is disabled."
-            : "Dashboard WebSocket is disabled.",
+            ? "Панэль кіравання праз SSH адключана"
+            : "Dashboard WebSocket адключаны.",
         kind: "muted",
         loading: false,
       });
@@ -507,7 +507,7 @@ export function useSettingsData(profile?: string) {
     }
 
     setTransportProbe((prev) => ({
-      label: prev?.label || "Checking transport…",
+      label: prev?.label || "Праверка транспарту…",
       detail: prev?.detail || "",
       kind: prev?.kind || "muted",
       loading: true,
@@ -519,8 +519,8 @@ export function useSettingsData(profile?: string) {
         setTransportProbe({
           label:
             preference === "dashboard"
-              ? "Active: Dashboard"
-              : "Auto active: Dashboard",
+              ? "Актыўны: Dashboard"
+              : "Аўтаактыўны: Dashboard",
           detail: status.connection.baseUrl,
           kind: "ok",
           loading: false,
@@ -529,8 +529,8 @@ export function useSettingsData(profile?: string) {
       }
       if (status.needsOAuthLogin) {
         setTransportProbe({
-          label: "Sign in required",
-          detail: status.error || "Browser authentication is required.",
+          label: "Патрабуецца ўваход",
+          detail: status.error || "Патрабуецца аўтэнтыфікацыя ў браўзеры.",
           kind: "warn",
           loading: false,
         });
@@ -539,9 +539,9 @@ export function useSettingsData(profile?: string) {
       setTransportProbe({
         label:
           preference === "dashboard"
-            ? "Dashboard unavailable"
-            : "Auto active: Legacy fallback",
-        detail: status.error || "Dashboard transport is not available.",
+            ? "Dashboard недаступны"
+            : "Аўтаактыўны: Legacy fallback",
+        detail: status.error || "Транспарт Dashboard недаступны.",
         kind: "warn",
         loading: false,
       });
@@ -549,8 +549,8 @@ export function useSettingsData(profile?: string) {
       setTransportProbe({
         label:
           preference === "dashboard"
-            ? "Dashboard unavailable"
-            : "Auto active: Legacy fallback",
+            ? "Dashboard недаступны"
+            : "Аўтаактыўны: Legacy fallback",
         detail: err instanceof Error ? err.message : String(err),
         kind: "warn",
         loading: false,
@@ -824,7 +824,7 @@ export function useSettingsData(profile?: string) {
     if (result.success) {
       setBackupResult(`Backup created: ${result.path || "success"}`);
     } else {
-      setBackupResult(result.error || "Backup failed.");
+      setBackupResult(result.error || "Рэзервовае капіраванне не ўдалося.");
     }
   }
 

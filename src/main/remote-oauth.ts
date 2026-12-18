@@ -53,7 +53,7 @@ export interface RemoteOAuthRequestOptions {
 function normalizeRemoteOAuthBaseUrl(rawUrl: string): URL {
   const url = new URL(rawUrl);
   if (url.protocol !== "http:" && url.protocol !== "https:") {
-    throw new Error("Remote OAuth gateway URL must use HTTP(S).");
+    throw new Error("URL шлюза аддаленага OAuth павінен выкарыстоўваць HTTP(S).");
   }
   url.hash = "";
   url.search = "";
@@ -78,7 +78,7 @@ export function connectionConfigAfterRemoteOAuthLogin(
   }
   if (current.mode !== "remote" || currentUrl !== loginUrl) {
     throw new RemoteOAuthError(
-      "The remote connection changed while sign-in was open. Sign in again for the current gateway.",
+      "Аддаленае падключэнне змянілася падчас адкрытага ўваходу. Увайдзіце зноў для бягучага шлюза.",
       "oauth_connection_changed",
     );
   }
@@ -87,7 +87,7 @@ export function connectionConfigAfterRemoteOAuthLogin(
 
 function getRemoteOAuthSession(): Session {
   if (!app.isReady()) {
-    throw new Error("Desktop is not ready for remote OAuth authentication.");
+    throw new Error("Desktop не гатовы да аўтэнтыфікацыі аддаленага OAuth.");
   }
   return session.fromPartition(REMOTE_OAUTH_PARTITION);
 }
@@ -169,14 +169,14 @@ export async function probeRemoteAuthMode(
         return { authMode: "token", version };
       }
       throw new RemoteOAuthError(
-        `Remote gateway health probe failed (${health.status}).`,
+        `Не ўдалася праверка здароўя аддаленага шлюза (${health.status}).`,
         "oauth_request_failed",
         health.status,
       );
     }
     if (!response.ok) {
       throw new RemoteOAuthError(
-        `Remote gateway status probe failed (${response.status}).`,
+        `Не ўдалася праверка статусу аддаленага шлюза (${response.status}).`,
         "oauth_request_failed",
         response.status,
       );
@@ -186,7 +186,7 @@ export async function probeRemoteAuthMode(
       status = (await response.json()) as typeof status;
     } catch (error) {
       throw new RemoteOAuthError(
-        "Remote gateway returned an invalid /api/status response.",
+        "Аддалены шлюз вярнуў няправільны адказ /api/status.",
         "oauth_request_failed",
         response.status,
         { cause: error },
@@ -242,7 +242,7 @@ export function requestRemoteOAuthJson(
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
     return Promise.reject(
       new RemoteOAuthError(
-        "Remote OAuth request URL must use HTTP(S).",
+        "URL запыту аддаленага OAuth павінен выкарыстоўваць HTTP(S).",
         "oauth_request_failed",
       ),
     );
@@ -272,7 +272,7 @@ export function requestRemoteOAuthJson(
       request.abort();
       finish(
         new RemoteOAuthError(
-          `Timed out connecting to remote OAuth gateway after ${timeoutMs}ms.`,
+          `Скончыўся час чакання падключэння да аддаленага OAuth-шлюза пасля ${timeoutMs} мс.`,
           "oauth_request_failed",
         ),
       );
@@ -285,7 +285,7 @@ export function requestRemoteOAuthJson(
       response.on("error", (error) =>
         finish(
           new RemoteOAuthError(
-            `Remote OAuth response failed: ${error.message}`,
+            `Не ўдалося атрымаць адказ аддаленага OAuth: ${error.message}`,
             "oauth_request_failed",
             response.statusCode,
             { cause: error },
@@ -302,7 +302,7 @@ export function requestRemoteOAuthJson(
         if (statusCode === 401) {
           finish(
             new RemoteOAuthError(
-              "Remote OAuth session expired. Sign in again.",
+              "Сесія аддаленага OAuth скончылася. Увайдзіце зноў.",
               "oauth_login_required",
               statusCode,
               { responseIsHtml },
@@ -313,7 +313,7 @@ export function requestRemoteOAuthJson(
         if (statusCode >= 400) {
           finish(
             new RemoteOAuthError(
-              `Remote OAuth request failed (${statusCode}): ${text.slice(0, 200)}`,
+              `Не ўдаўся запыт аддаленага OAuth (${statusCode}): ${text.slice(0, 200)}`,
               "oauth_request_failed",
               statusCode,
               { responseIsHtml },
@@ -324,7 +324,7 @@ export function requestRemoteOAuthJson(
         if (responseIsHtml) {
           finish(
             new RemoteOAuthError(
-              `Expected JSON from ${parsed.toString()} but received HTML.`,
+              `Чакаўся JSON ад ${parsed.toString()}, але атрыманы HTML.`,
               "oauth_request_failed",
               statusCode,
               { responseIsHtml },
@@ -341,7 +341,7 @@ export function requestRemoteOAuthJson(
         } catch (error) {
           finish(
             new RemoteOAuthError(
-              `Invalid JSON from ${parsed.toString()}: ${text.slice(0, 200)}`,
+              `Няправільны JSON ад ${parsed.toString()}: ${text.slice(0, 200)}`,
               "oauth_request_failed",
               statusCode,
               { cause: error },
@@ -353,7 +353,7 @@ export function requestRemoteOAuthJson(
     request.on("error", (error) =>
       finish(
         new RemoteOAuthError(
-          `Remote OAuth request failed: ${error.message}`,
+          `Не ўдаўся запыт аддаленага OAuth: ${error.message}`,
           "oauth_request_failed",
           undefined,
           { cause: error },
@@ -397,7 +397,7 @@ export function openRemoteOAuthLogin(
     const loginWindow = new BrowserWindow({
       width: 520,
       height: 720,
-      title: "Sign in to remote Hermes gateway",
+      title: "Увайсці ў аддалены шлюз Hermes",
       autoHideMenuBar: true,
       ...(parent ? { parent, modal: true } : {}),
       webPreferences: {
@@ -439,7 +439,7 @@ export function openRemoteOAuthLogin(
       if (!settled) {
         finish(
           new RemoteOAuthError(
-            "Remote gateway sign-in was cancelled.",
+            "Уваход у аддалены шлюз быў скасаваны.",
             "oauth_cancelled",
           ),
         );
@@ -452,7 +452,7 @@ export function openRemoteOAuthLogin(
       .catch((error) =>
         finish(
           new RemoteOAuthError(
-            `Could not open remote gateway sign-in: ${error instanceof Error ? error.message : String(error)}`,
+            `Не ўдалося адкрыць уваход у аддалены шлюз: ${error instanceof Error ? error.message : String(error)}`,
             "oauth_request_failed",
             undefined,
             { cause: error },

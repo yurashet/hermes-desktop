@@ -114,7 +114,7 @@ export function validateChatReadiness(
       return {
         ok: false,
         code: "NO_ACTIVE_MODEL",
-        message: "No model selected. Pick one in Models or the Chat picker.",
+        message: "Мадэль не абрана. Абярыце адну ў Мадэлях або ў выбары Чата.",
         fixLocation: "models",
       };
     }
@@ -166,7 +166,7 @@ export function validateChatReadiness(
     return {
       ok: false,
       code: "MISSING_API_KEY",
-      message: `Missing ${expectedKey} for ${provider}. Set it in Providers.`,
+      message: `Адсутнічае ${expectedKey} для ${provider}. Задайце ў Правайдэрах.`,
       fixLocation: "providers",
       expectedEnvKey: expectedKey,
     };

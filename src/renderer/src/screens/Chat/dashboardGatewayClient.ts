@@ -209,7 +209,7 @@ export class DashboardGatewayClient {
         } catch {
           // Best-effort teardown of the stalled socket.
         }
-        reject(new Error("Hermes dashboard WebSocket connection timed out"));
+        reject(new Error("Час чакання падключэння да Hermes dashboard WebSocket скончыўся"));
       }, this.connectTimeoutMs);
 
       const failOpen = (event: Event): void => {
@@ -254,12 +254,12 @@ export class DashboardGatewayClient {
         if (!settled) {
           settled = true;
           window.clearTimeout(timeout);
-          reject(new Error("Hermes dashboard WebSocket closed"));
+          reject(new Error("Hermes dashboard WebSocket закрыты"));
         }
         if (!ownsSocket) return;
         this.socket = null;
         this.clearServerRequests();
-        this.rejectPending("Hermes dashboard WebSocket closed");
+        this.rejectPending("Hermes dashboard WebSocket закрыты");
         this.options.onClose?.(event);
       });
     });
@@ -272,7 +272,7 @@ export class DashboardGatewayClient {
     const socket = this.socket;
     if (!socket || socket.readyState !== WebSocket.OPEN) {
       return Promise.reject(
-        new Error("Hermes dashboard WebSocket is not connected"),
+        new Error("Hermes dashboard WebSocket не падключаны"),
       );
     }
 
@@ -283,7 +283,7 @@ export class DashboardGatewayClient {
     ) {
       const request = this.serverRequests.get(params.request_id);
       if (!request || request.sessionId !== this.activeServerSession) {
-        return Promise.reject(new Error("Hermes request is no longer open"));
+        return Promise.reject(new Error("Запыт Hermes больш не адкрыты"));
       }
       let result: Record<string, unknown> | null = null;
       if (
@@ -309,7 +309,7 @@ export class DashboardGatewayClient {
       }
       if (!result || !this.respondServerRequest(request.id, result)) {
         return Promise.reject(
-          new Error("Hermes request answer could not be delivered"),
+          new Error("Адказ на запыт Hermes не ўдалося даставіць"),
         );
       }
       return Promise.resolve(
@@ -337,7 +337,7 @@ export class DashboardGatewayClient {
       const timeout = window.setTimeout(() => {
         this.pending.delete(id);
         if (sessionHandoff) this.finishFailedSessionHandoff();
-        reject(new Error(`Hermes dashboard request timed out: ${method}`));
+        reject(new Error(`Запыт да панэлі кіравання Hermes скончыўся па тайм-ауце: ${method}`));
       }, this.requestTimeoutMs);
       this.pending.set(id, {
         method,
@@ -355,7 +355,7 @@ export class DashboardGatewayClient {
         reject(
           error instanceof Error
             ? error
-            : new Error("Hermes dashboard send failed"),
+            : new Error("Адпраўка ў Hermes dashboard не ўдалася"),
         );
       }
     });
@@ -367,7 +367,7 @@ export class DashboardGatewayClient {
     this.clearServerRequests();
     this.sharedGateway = false;
     this.processReplayEpoch = null;
-    this.rejectPending("Hermes dashboard WebSocket closed");
+    this.rejectPending("Hermes dashboard WebSocket закрыты");
     if (
       socket &&
       (socket.readyState === WebSocket.CONNECTING ||
@@ -392,7 +392,7 @@ export class DashboardGatewayClient {
         this.rejectServerRequest(
           request.id,
           4404,
-          "This chat does not own the requested interaction.",
+          "Гэты чат не валодае запытанай узаемадзеяннем.",
         );
       } else this.deliverServerRequest(request);
     }
@@ -418,7 +418,7 @@ export class DashboardGatewayClient {
       this.rejectServerRequest(
         request.id,
         4404,
-        "The requested session could not be adopted.",
+        "Запытаная сесія не можа быць прынята.",
       );
     }
   }
@@ -473,7 +473,7 @@ export class DashboardGatewayClient {
     }
     if (method === "session.close") {
       if (!snapshot?.subscription_id)
-        throw new Error("Hermes gateway subscription is unavailable");
+        throw new Error("Падпіска на шлюз Hermes недаступная");
       return [
         "session.detach",
         {
@@ -485,7 +485,7 @@ export class DashboardGatewayClient {
     }
     if (method === "session.interrupt" || method === "session.stop") {
       if (typeof snapshot?.execution_generation !== "number")
-        throw new Error("Hermes gateway execution identity is unavailable");
+        throw new Error("Ідэнтычнасць выканання шлюза Hermes недаступная");
       return [
         "session.interrupt",
         {
@@ -502,7 +502,7 @@ export class DashboardGatewayClient {
       const promptId = String(params.request_id ?? "");
       const prompt = this.canonicalPrompts.get(promptId);
       if (!prompt || (sessionId && sessionId !== prompt.sessionId))
-        throw new Error("Hermes gateway interaction is no longer open");
+        throw new Error("Узаемадзеянне шлюза Hermes больш не адкрыта");
       return [
         method,
         {
@@ -525,7 +525,7 @@ export class DashboardGatewayClient {
         typeof snapshot?.revision !== "number" ||
         typeof snapshot.execution_generation !== "number"
       )
-        throw new Error("Hermes gateway session revision is unavailable");
+        throw new Error("Версія сесіі шлюза Hermes недаступная");
       return [
         "session.mutate",
         {
@@ -626,7 +626,7 @@ export class DashboardGatewayClient {
         this.rejectServerRequest(
           frame.id,
           -32602,
-          "Invalid Hermes server request",
+          "Няправільны запыт сервера Hermes",
         );
       return;
     }
@@ -643,12 +643,12 @@ export class DashboardGatewayClient {
       this.rejectServerRequest(
         request.id,
         GATEWAY_WINDOW_REQUESTS.has(request.method) ? 4404 : -32601,
-        "This Hermes Desktop surface cannot answer this request.",
+        "Гэты інтэрфейс Hermes Desktop не можа адказаць на гэты запыт.",
       );
       return;
     }
     if (!normalizeGatewayServerRequestEvent(request)) {
-      this.rejectServerRequest(request.id, -32602, "Invalid Hermes question");
+      this.rejectServerRequest(request.id, -32602, "Няправільнае пытанне Hermes");
       return;
     }
     if (
@@ -659,7 +659,7 @@ export class DashboardGatewayClient {
       this.rejectServerRequest(
         request.id,
         4404,
-        "This chat does not own the requested interaction.",
+        "Гэты чат не валодае запытанай узаемадзеяннем.",
       );
       return;
     }
@@ -685,7 +685,7 @@ export class DashboardGatewayClient {
         this.rejectServerRequest(
           request.id,
           -32602,
-          "A pending interaction changed its identity.",
+          "Чаканае узаемадзеянне змяніла сваю ідэнтычнасць.",
         );
         return;
       }
@@ -709,7 +709,7 @@ export class DashboardGatewayClient {
       this.rejectServerRequest(
         request.id,
         -32000,
-        "Too many pending Hermes requests",
+        "Занадта шмат чаканых запытаў Hermes",
       );
       return;
     }
@@ -809,7 +809,7 @@ export class DashboardGatewayClient {
       const message =
         typeof response.error === "string"
           ? response.error
-          : response.error.message || "Hermes dashboard request failed";
+          : response.error.message || "Запыт да панэлі Hermes не выкананы";
       const reason =
         typeof response.error === "object"
           ? gatewayRequestRecord(gatewayRequestRecord(response.error)?.data)
@@ -817,9 +817,9 @@ export class DashboardGatewayClient {
           : undefined;
       const description =
         reason === "not_found"
-          ? "Hermes session not found"
+          ? "Сесія Hermes не знойдзена"
           : reason === "session_busy"
-            ? "Hermes session is busy"
+            ? "Сесія Hermes занята"
             : message;
       pending.reject(
         Object.assign(new Error(description), {

@@ -160,7 +160,7 @@ function clearGpuFlag(why: string): boolean {
       rmSync(flagPath(), { force: true });
       console.warn(
         `[GPU] ${why} — cleared persisted disable-gpu.flag; ` +
-          "hardware acceleration re-enabled.",
+          "апаратнае паскарэнне зноў уключана.",
       );
     }
     return true;
@@ -193,8 +193,8 @@ export function applyGpuPreferences(): void {
   }
   if (!isGpuDisabled()) return;
   console.warn(
-    "[GPU] Hardware acceleration disabled (software rendering). " +
-      "Set HERMES_DISABLE_GPU=0 or delete the disable-gpu.flag file to re-enable.",
+    "[GPU] Апаратнае паскарэнне адключана (праграмны рэндэрынг). " +
+      "Усталюйце HERMES_DISABLE_GPU=0 або выдаліце файл disable-gpu.flag, каб зноў уключыць.",
   );
   app.disableHardwareAcceleration();
   app.commandLine.appendSwitch("disable-gpu");
@@ -324,7 +324,7 @@ export function installGpuCrashGuard(): void {
 
     console.error(
       `[GPU] GPU process gone (reason=${details.reason}, exitCode=${details.exitCode}). ` +
-        "Disabling hardware acceleration and relaunching with software rendering.",
+        "Адключэнне апаратнага паскарэння і перазапуск з праграмным рэндэрынгам.",
     );
     // A "force on" preference means the user overrules persistent fallback:
     // the sentinel still rescues this session, but no flag is written, so the

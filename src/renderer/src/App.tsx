@@ -53,14 +53,14 @@ function App(): React.JSX.Element {
     let nextSetupProfile = "default";
 
     try {
-      setSplashStatus("Checking connection…");
+      setSplashStatus("Праверка падключэння…");
       const conn = await window.hermesAPI.getConnectionConfig();
       isRemote = conn.mode === "remote" || conn.mode === "ssh";
       setConnectionMode(conn.mode);
       setConnectionId(conn.connectionId);
 
       if (conn.mode === "ssh" && conn.ssh) {
-        setSplashStatus("Starting SSH tunnel…");
+        setSplashStatus("Запуск SSH-тунэля…");
         try {
           await window.hermesAPI.startSshTunnel();
         } catch (tunnelErr) {
@@ -68,16 +68,16 @@ function App(): React.JSX.Element {
         }
         next = "main";
       } else if (conn.mode === "remote" && conn.remoteUrl) {
-        setSplashStatus("Testing remote connection…");
+        setSplashStatus("Тэставанне аддаленага падключэння…");
         const ok = await window.hermesAPI.testRemoteConnection(conn.remoteUrl);
         if (ok) {
           next = "main";
         } else {
-          console.warn(`Cannot reach remote Hermes at ${conn.remoteUrl}.`);
+          console.warn(`Не ўдалося дасягнуць аддаленага Hermes па адрасе ${conn.remoteUrl}.`);
           next = "main";
         }
       } else {
-        setSplashStatus("Checking local install…");
+        setSplashStatus("Праверка лакальнай усталёўкі…");
         const status = await window.hermesAPI.checkInstall();
         nextSetupProfile = status.activeProfile || "default";
         if (!status.installed) {
@@ -92,7 +92,7 @@ function App(): React.JSX.Element {
         // splash is still visible so the first render is snappy. Cap at 800ms
         // so it never pushes us past the 3s minimum.
         if (next === "main") {
-          setSplashStatus("Checking configuration…");
+          setSplashStatus("Праверка канфігурацыі…");
           await Promise.race([
             Promise.all([
               window.hermesAPI

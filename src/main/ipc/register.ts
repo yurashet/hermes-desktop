@@ -546,7 +546,7 @@ async function getSshDashboardSessionConfig(
   profile?: string,
 ): Promise<RemoteSessionBridgeConfig> {
   if (conn.mode !== "ssh" || !conn.ssh)
-    throw new Error("SSH connection is not configured.");
+    throw new Error("Падключэнне SSH не наладжана.");
   // Start the UNIFIED machine `hermes dashboard` on the remote and tunnel to it.
   // It serves /api/* + the /api/ws chat WS for EVERY profile (scoped via
   // ?profile=, see RemoteSessionConfig.profile), NOT /v1 — chat over /v1 is the
@@ -558,11 +558,11 @@ async function getSshDashboardSessionConfig(
   const dash = await sshEnsureDashboard(conn.ssh, profile);
   if (!dash)
     throw new Error(
-      "Hermes dashboard is unavailable on this SSH remote (needs Node + the dashboard web dist).",
+      "Панэль кіравання Hermes недаступная на гэтым SSH-серверы (патрабуецца Node + web-дыстрыбутыў панэлі).",
     );
   await ensureSshTunnel({ ...conn.ssh, remotePort: dash.port });
   const remoteUrl = getSshTunnelUrl();
-  if (!remoteUrl) throw new Error("SSH tunnel is not active.");
+  if (!remoteUrl) throw new Error("SSH-тунель не актыўны.");
   setSshRemoteApiKey(dash.token);
   // The tunnel + token are the shared machine dashboard's; scope data to the
   // requested profile via `?profile=` (handled in dashboardApiUrl).
@@ -587,7 +587,7 @@ function providerConnection(target?: ProviderRequestTarget): ConnectionConfig {
       (target.mode === "remote" && conn.remoteUrl !== target.remoteUrl) ||
       target.revision !== providerTargetRevision(conn))
   ) {
-    throw new Error("Provider connection changed; reload and retry.");
+    throw new Error("Падключэнне правайдэра змянілася; перазагрузіце і паўтарыце.");
   }
   return { ...conn, ssh: { ...conn.ssh } };
 }
@@ -600,7 +600,7 @@ function sessionConnection(connectionId?: unknown): ConnectionConfig {
     connectionId !== getActiveConnection().connectionId
   ) {
     throw new Error(
-      "Select this SSH connection before reading its sessions; Hermes Desktop uses one SSH tunnel at a time.",
+      "Выберыце гэта SSH-падключэнне перад чытаннем яго сесій; Hermes Desktop выкарыстоўвае адзін SSH-тунель адначасова.",
     );
   }
   return conn;
@@ -684,8 +684,8 @@ async function prepareSshTunnel(
   // hits a confusing connection error later instead of a clear one here.
   if (!apiReady)
     throw new Error(
-      `Remote gateway api_server did not become ready on port ${remotePort} ` +
-        "(/health never answered). Check the gateway logs on the remote and retry.",
+      `API-сервер аддаленага шлюза не стаў гатовым на порце ${remotePort}` +
+        "(/health не адказаў). Праверце логі шлюза на серверы і паўтарыце.",
     );
   await ensureSshTunnel({ ...conn.ssh, remotePort });
   setSshRemoteApiKey(key);
@@ -699,7 +699,7 @@ async function withSshDashboardSessions<T>(
 ): Promise<T> {
   if (conn.sshChatTransport === "legacy") {
     if (legacyOperation) return legacyOperation();
-    throw new Error("This SSH session operation requires dashboard transport.");
+    throw new Error("Гэтая аперацыя SSH-сесіі патрабуе транспарт панэлі кіравання.");
   }
   try {
     return await dashboardOperation(
@@ -719,7 +719,7 @@ async function withSshDashboardModelLibrary<T>(
   profile?: string,
 ): Promise<T> {
   if (conn.mode !== "ssh" || !conn.ssh)
-    throw new Error("SSH connection is not configured.");
+    throw new Error("Падключэнне SSH не наладжана.");
   if (conn.sshChatTransport === "legacy") return legacyOperation();
   try {
     // getSshDashboardSessionConfig starts the remote dashboard (which natively
@@ -753,7 +753,7 @@ async function withRemoteDashboard<T>(
   if (conn.remoteAuthMode === "oauth") {
     if (conn.remoteChatTransport === "legacy") {
       throw new Error(
-        "Legacy remote transport cannot authenticate to an OAuth gateway.",
+        "Устарэлы аддалены транспарт не можа аўтэнтыфікавацца ў OAuth-шлюзе.",
       );
     }
     return dashboardOperation();
@@ -985,34 +985,34 @@ export function registerIpcHandlers(context: IpcContext): void {
         return {
           success: false,
           error:
-            "Update this Hermes Agent on its remote host, then reconnect the desktop.",
+            "Абнавіце гэты Hermes Agent на яго аддаленым хосце, затым перападключыце дэсктоп.",
         };
       }
       if (conn.mode === "ssh" && conn.ssh) {
         phase(
-          "Updating remote Hermes Agent",
-          "Running hermes update over SSH...",
+          "Абнаўленне аддаленага Hermes Agent",
+          "Выкананне hermes update праз SSH...",
         );
         await sshRunUpdate(conn.ssh);
         phase(
-          "Checking dashboard compatibility",
-          "Validating the updated remote Agent...",
+          "Праверка сумяшчальнасці панэлі кіравання",
+          "Праверка абноўленага аддаленага Agent...",
         );
         const compat = await ensureSshDashboardCompatibility(conn.ssh);
         if (!compat.ok)
           phase(
-            "Dashboard compatibility needs attention",
+            "Сумяшчальнасць панэлі кіравання патрабуе ўвагі",
             compat.error ? `${compat.detail}: ${compat.error}` : compat.detail,
           );
-        phase("Restarting gateway", "Starting the updated remote gateway...");
+        phase("Перазапуск шлюза", "Запуск абноўленага аддаленага шлюза...");
         await sshStartGateway(conn.ssh);
-        phase("Reconnecting tunnel", "Restoring the SSH connection...");
+        phase("Перападключэнне тунэля", "Аднаўленне SSH-злучэння...");
         await startSshTunnel(conn.ssh);
         // Authoritative SSH credential is the remote API_SERVER_KEY (see
         // getSshDashboardSessionConfig); conn.apiKey is remote-mode-only.
         phase(
-          "Refreshing connection",
-          "Reading the remote gateway credential...",
+          "Абнаўленне падключэння",
+          "Чытанне ўліковых даных аддаленага шлюза...",
         );
         const key = (await sshReadRemoteApiKey(conn.ssh)).trim();
         setSshRemoteApiKey(key);
@@ -1024,13 +1024,13 @@ export function registerIpcHandlers(context: IpcContext): void {
         sendProgress(progress);
       });
       phase(
-        "Checking dashboard compatibility",
-        "Validating the updated Agent...",
+        "Праверка сумяшчальнасці панэлі кіравання",
+        "Праверка абноўленага агента...",
       );
       const compat = ensureLocalDashboardCompatibility();
       if (!compat.ok)
         phase(
-          "Dashboard compatibility needs attention",
+          "Сумяшчальнасць панэлі кіравання патрабуе ўвагі",
           compat.error ? `${compat.detail}: ${compat.error}` : compat.detail,
         );
       clearAgentCapabilityEvidence(getActiveConnection().connectionId);
@@ -1077,7 +1077,9 @@ export function registerIpcHandlers(context: IpcContext): void {
           clipboard.writeText(device.code);
           event.sender.send(
             "oauth-login-progress",
-            `\n→ Code ${device.code} copied to clipboard — opening browser...\n`,
+            `
+→ Код ${device.code} скапіяваны ў буфер абмену — адкрываецца браўзэр...
+`,
           );
         }
       },
@@ -1187,7 +1189,7 @@ export function registerIpcHandlers(context: IpcContext): void {
   // one there would strand an orphan key on the backend every screen visit.
   ipcMain.handle("hermesone-ensure-key", (_event, profile?: string) => {
     if (getConnectionConfig().mode !== "local") {
-      return { status: "error", error: "Local connections only." };
+      return { status: "error", error: "Толькі лакальныя падключэнні." };
     }
     return ensureHermesOneApiKey(profile?.trim() || getActiveProfileNameSync());
   });
@@ -1203,7 +1205,7 @@ export function registerIpcHandlers(context: IpcContext): void {
         target,
       );
       if (connection.mode !== "local" || !profile) {
-        throw new Error("World profile settings require a local profile.");
+        throw new Error("Налады сусветнага профілю патрабуюць лакальны профіль.");
       }
       return worldProfileSettings(profile, update);
     },
@@ -1230,7 +1232,7 @@ export function registerIpcHandlers(context: IpcContext): void {
       const { connection } = resolveProfileEditorTarget(undefined, target);
       if (connection.mode !== "local")
         throw new Error(
-          "Cloud agent sync is available only for Local connections.",
+          "Сінхранізацыя воблачнага агента даступная толькі для лакальных падключэнняў.",
         );
       const result = await syncAgents();
       if (!event.sender.isDestroyed()) {
@@ -1250,7 +1252,7 @@ export function registerIpcHandlers(context: IpcContext): void {
     "get-provider-request-target",
     (_event, connectionId: string): ProviderRequestTarget => {
       if (typeof connectionId !== "string" || !connectionId.trim()) {
-        throw new Error("An explicit provider connection is required.");
+        throw new Error("Патрабуецца яўнае падключэнне да правайдэра.");
       }
       const conn = getConnectionConfig(connectionId);
       return {
@@ -1352,7 +1354,7 @@ export function registerIpcHandlers(context: IpcContext): void {
       if (conn.mode === "remote") {
         if (!target)
           throw new Error(
-            "Remote credential writes require an explicit connection.",
+            "Запіс аддаленых уліковых даных патрабуе яўнага падключэння.",
           );
         return remoteSetEnv(key, value, profile, conn);
       }
@@ -1402,7 +1404,7 @@ export function registerIpcHandlers(context: IpcContext): void {
       }
       if (target && conn.mode === "remote")
         throw new Error(
-          "This editor configuration is unavailable in remote mode.",
+          "Гэтая канфігурацыя рэдактара недаступная ў аддаленым рэжыме.",
         );
       return getConfigValue(key, profile);
     },
@@ -1790,7 +1792,7 @@ export function registerIpcHandlers(context: IpcContext): void {
     "connect-remote-gateway",
     async (_event, remoteUrl: string, apiKey?: string) => {
       const url = remoteUrl.trim();
-      if (!url) throw new Error("Enter a Remote gateway URL.");
+      if (!url) throw new Error("Увядзіце URL аддаленага шлюза.");
 
       const detected = await probeRemoteAuthMode(url, fetch, apiKey?.trim());
       if (detected.authMode === "oauth") {
@@ -1847,7 +1849,7 @@ export function registerIpcHandlers(context: IpcContext): void {
   ipcMain.handle("remote-oauth-login", async () => {
     const loginConfig = getConnectionConfig();
     if (loginConfig.mode !== "remote" || !loginConfig.remoteUrl.trim()) {
-      throw new Error("Configure a Remote gateway URL before signing in.");
+      throw new Error("Наладзьце URL аддаленага шлюза перад уваходам.");
     }
     beginProviderAuthChange(loginConfig.remoteUrl);
     notifyConnectionConfigChanged();
@@ -1874,7 +1876,7 @@ export function registerIpcHandlers(context: IpcContext): void {
   ipcMain.handle("remote-oauth-logout", async () => {
     const conn = getConnectionConfig();
     if (conn.mode !== "remote" || !conn.remoteUrl.trim()) {
-      throw new Error("Remote gateway is not configured.");
+      throw new Error("Аддалены шлюз не наладжаны.");
     }
     beginProviderAuthChange(conn.remoteUrl);
     notifyConnectionConfigChanged();
@@ -2033,7 +2035,7 @@ export function registerIpcHandlers(context: IpcContext): void {
       const conn = getConnectionConfig(chatConnectionId);
       if (conn.mode === "ssh" && chatConnectionId !== activeConnectionId) {
         throw new Error(
-          "Select this SSH connection before sending; Hermes Desktop uses one SSH tunnel at a time.",
+          "Выберыце гэта SSH-падключэнне перад адпраўкай; Hermes Desktop выкарыстоўвае адзін SSH-тунэль адначасова.",
         );
       }
       const chatRunKey = `${chatConnectionId}:${chatRunId}`;

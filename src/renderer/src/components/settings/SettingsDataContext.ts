@@ -12,7 +12,7 @@ export const SettingsDataContext = createContext<SettingsData | null>(null);
 export function useSettings(): SettingsData {
   const ctx = useContext(SettingsDataContext);
   if (!ctx) {
-    throw new Error("useSettings must be used within the settings modal");
+    throw new Error("useSettings павінен выкарыстоўвацца ўнутры мадальнага акна налад");
   }
   return ctx;
 }

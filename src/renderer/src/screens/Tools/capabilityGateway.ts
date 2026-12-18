@@ -22,13 +22,13 @@ export async function requestCapabilityGateway<T>(
     if (method === "plugins.manage") {
       const status = await api.startDashboard(profile, connectionId);
       if (!status.running) {
-        throw new Error(status.error || "Agent dashboard is unavailable.");
+        throw new Error(status.error || "Панэль кіравання агента недаступная.");
       }
     }
     const url = await api.freshDashboardWsUrl(profile, connectionId);
-    if (changed) throw new Error("The Agent connection changed.");
+    if (changed) throw new Error("Падключэнне да агента змянілася.");
     await client.connect(url);
-    if (changed) throw new Error("The Agent connection changed.");
+    if (changed) throw new Error("Падключэнне да агента змянілася.");
     return await client.request<T>(method, { ...params, profile });
   } finally {
     unsubscribe();

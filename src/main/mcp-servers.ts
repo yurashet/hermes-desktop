@@ -357,12 +357,12 @@ function validateServerInput(input: McpServerInput):
     return {
       ok: false,
       error:
-        "Use a server name that starts with a letter or number and contains only letters, numbers, underscores, or hyphens.",
+        "Выкарыстоўвайце імя сервера, якое пачынаецца з літары або лічбы і змяшчае толькі літары, лічбы, падкрэсліванні або дэфісы.",
     };
   }
 
   if (input.type !== "http" && input.type !== "stdio") {
-    return { ok: false, error: "Choose HTTP or stdio transport." };
+    return { ok: false, error: "Выберыце транспарт HTTP або stdio." };
   }
 
   if (input.type === "http") {
@@ -370,7 +370,7 @@ function validateServerInput(input: McpServerInput):
     if (!/^https?:\/\//i.test(url)) {
       return {
         ok: false,
-        error: "HTTP MCP servers need an http:// or https:// URL.",
+        error: "HTTP MCP серверы патрабуюць URL з http:// або https://.",
       };
     }
     return {
@@ -381,7 +381,7 @@ function validateServerInput(input: McpServerInput):
 
   const command = (input.command || "").trim();
   if (!command)
-    return { ok: false, error: "stdio MCP servers need a command." };
+    return { ok: false, error: "stdio MCP серверы патрабуюць каманду." };
 
   const env: Record<string, string> = {};
   for (const [key, value] of Object.entries(input.env || {})) {
@@ -390,7 +390,7 @@ function validateServerInput(input: McpServerInput):
     if (!ENV_NAME_RE.test(trimmedKey)) {
       return {
         ok: false,
-        error: `Invalid env var name "${trimmedKey}".`,
+        error: `Няправільнае імя зменнай асяроддзя "${trimmedKey}".`,
       };
     }
     env[trimmedKey] = String(value ?? "");
@@ -715,12 +715,12 @@ function unsupportedMcpApiMessage(
   feature: "catalog" | "install" | "test",
 ): string {
   if (feature === "catalog") {
-    return "MCP catalog is not available from this Hermes Agent gateway yet. Add a custom MCP server manually.";
+    return "Каталог MCP яшчэ недаступны з гэтага шлюза Hermes Agent. Дадайце карыстальніцкі сервер MCP уручную.";
   }
   if (feature === "install") {
-    return "MCP catalog install is not available from this Hermes Agent gateway yet. Add a custom MCP server manually.";
+    return "Усталяванне з каталога MCP яшчэ недаступна з гэтага шлюза Hermes Agent. Дадайце карыстальніцкі сервер MCP уручную.";
   }
-  return "MCP server testing is not available from this Hermes Agent gateway yet.";
+  return "Тэставанне сервера MCP яшчэ недаступна з гэтага шлюза Hermes Agent.";
 }
 
 const dashboardMcpWrites = new Map<string, Promise<unknown>>();
@@ -770,7 +770,7 @@ function appendCapturedMcpServer(
 ): string {
   const document = splitSingleYamlDocument(content);
   if (!document)
-    throw new Error("MCP registration requires one YAML document.");
+    throw new Error("Рэгістрацыя MCP патрабуе адзін YAML-дакумент.");
   const parsed = loadYaml(content);
   const emptyDocument = document.body
     .split(/\r?\n/)
@@ -780,7 +780,7 @@ function appendCapturedMcpServer(
     !(parsed === null && emptyDocument) &&
     (parsed === null || typeof parsed !== "object" || Array.isArray(parsed))
   )
-    throw new Error("MCP registration requires a YAML mapping.");
+    throw new Error("Рэгістрацыя MCP патрабуе YAML-адлюстраванне.");
   const existing = (parsed as Record<string, unknown> | undefined)?.mcp_servers;
   const block = findMcpBlock(document.body);
   if (
@@ -790,13 +790,13 @@ function appendCapturedMcpServer(
       typeof existing !== "object" ||
       Array.isArray(existing))
   )
-    throw new Error("MCP servers must use a plain YAML mapping.");
+    throw new Error("Серверы MCP павінны выкарыстоўваць простае YAML-адлюстраванне.");
   if (existing && Object.hasOwn(existing, input.name))
-    throw new Error(`MCP server "${input.name}" already exists.`);
+    throw new Error(`MCP-сервер "${input.name}" ужо існуе.`);
   // Quoted keys, aliases and flow maps need a YAML editor. Do not append a
   // duplicate root key or rewrite an unsupported existing block.
   if (existing !== undefined && !block)
-    throw new Error("MCP servers must use a plain YAML mapping.");
+    throw new Error("Серверы MCP павінны выкарыстоўваць простае YAML-адлюстраванне.");
   const newline = content.includes("\r\n") ? "\r\n" : "\n";
   let insertion = document.body.length;
   if (block) {
@@ -819,7 +819,7 @@ function appendCapturedMcpServer(
   const result = document.prefix + separator + body + document.suffix;
   const saved = loadYaml(result) as { mcp_servers?: Record<string, unknown> };
   if (!saved?.mcp_servers || !Object.hasOwn(saved.mcp_servers, input.name))
-    throw new Error("Could not register the MCP server in this YAML layout.");
+    throw new Error("Не ўдалося зарэгістраваць сервер MCP у гэтым YAML-макеце.");
   return result;
 }
 
@@ -838,7 +838,7 @@ export async function addMcpServer(
         return {
           success: false,
           error:
-            "Captured MCP installation is available only on this local machine.",
+            "Захопленая ўсталёўка MCP даступная толькі на гэтай лакальнай машыне.",
         };
       }
       profile = captured.profile;
@@ -884,7 +884,7 @@ export async function addMcpServer(
     if (existing.some((server) => server.name === validated.value.name)) {
       return {
         success: false,
-        error: `MCP server "${validated.value.name}" already exists.`,
+        error: `MCP-сервер "${validated.value.name}" ужо існуе.`,
       };
     }
     writeConfig(
@@ -931,7 +931,7 @@ export async function updateMcpServer(
     ) {
       return {
         success: false,
-        error: `MCP server "${validated.value.name}" already exists.`,
+        error: `MCP-сервер "${validated.value.name}" ужо існуе.`,
       };
     }
     if (renamed) {
@@ -978,14 +978,14 @@ async function updateDashboardMcpServer(
   const servers = { ...serverConfigRecord(config.mcp_servers) };
   const listed = inventory.servers?.find(({ name }) => name === originalName);
   if (!Object.hasOwn(servers, originalName) || !listed || listed.plugin) {
-    throw new Error(`MCP server "${originalName}" is no longer editable.`);
+    throw new Error(`MCP-сервер "${originalName}" больш не даступны для рэдагавання.`);
   }
   if (
     originalName !== input.name &&
     (Object.hasOwn(servers, input.name) ||
       inventory.servers?.some(({ name }) => name === input.name))
   ) {
-    throw new Error(`MCP server "${input.name}" already exists.`);
+    throw new Error(`MCP-сервер "${input.name}" ужо існуе.`);
   }
 
   const {
@@ -1013,7 +1013,7 @@ async function updateDashboardMcpServer(
     )
   ) {
     throw new Error(
-      "Header authentication needs an existing Authorization header.",
+      "Аўтэнтыфікацыя праз загаловак патрабуе наяўнага загалоўка Authorization.",
     );
   }
   const updated =
@@ -1143,7 +1143,7 @@ export async function testMcpServer(
     }
     return {
       success: false,
-      error: (err as Error).message || "Failed to test MCP server.",
+      error: (err as Error).message || "Не ўдалося пратэставаць сервер MCP.",
     };
   }
 }
@@ -1203,7 +1203,7 @@ export async function listMcpCatalog(profile?: string): Promise<{
     return {
       entries: [],
       diagnostics: [],
-      error: (err as Error).message || "MCP catalog is unavailable.",
+      error: (err as Error).message || "Каталог MCP недаступны.",
     };
   }
 }

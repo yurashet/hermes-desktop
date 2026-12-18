@@ -119,12 +119,12 @@ async function applyValidatedMessagingPlatformUpdate(
   }
   if (update.toolsets) {
     if (!setToolset) {
-      throw new Error("Messaging platform toolsets are not editable here.");
+      throw new Error("Наборы інструментаў платформ абмену паведамленнямі тут не рэдагуюцца.");
     }
     for (const [toolset, nextEnabled] of Object.entries(update.toolsets)) {
       const ok = await setToolset(platformId, toolset, nextEnabled);
       if (ok === false) {
-        throw new Error(`Could not update ${platformId} ${toolset} toolset.`);
+        throw new Error(`Не ўдалося абнавіць набор інструментаў ${toolset} для ${platformId}.`);
       }
     }
   }
@@ -141,8 +141,8 @@ export function testDesktopMessagingPlatform(
       ok: false,
       state: "unknown",
       message: definition
-        ? `${definition.name} is not available in the current messaging catalog.`
-        : `Unknown messaging platform: ${platformId}`,
+        ? `${definition.name} недаступны ў бягучым каталогу месенджэраў.`
+        : `Невядомая платформа месенджэра: ${platformId}`,
     };
   }
   return testMessagingPlatformStatus(platform);

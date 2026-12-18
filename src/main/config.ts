@@ -138,7 +138,7 @@ function readConnectionDesktopConfig(): Record<string, unknown> {
     return parsed as Record<string, unknown>;
   } catch {
     throw new Error(
-      "Hermes Desktop could not read desktop.json; the existing file was left unchanged.",
+      "Hermes Desktop не змог прачытаць desktop.json; існуючы файл застаўся без змен.",
     );
   }
 }
@@ -270,7 +270,7 @@ function connectionRegistryFromDesktopConfig(data: Record<string, unknown>): {
   if (existing) return { registry: existing, migrated: false };
   if ("connectionRegistry" in data) {
     throw new Error(
-      "Hermes Desktop found an unsupported or invalid connection registry; the existing file was left unchanged.",
+      "Hermes Desktop знайшоў непадтрымліваны або няправільны рэестр падключэнняў; існуючы файл застаўся без змен.",
     );
   }
 
@@ -313,14 +313,14 @@ function getConnection(connectionId?: unknown): ConnectionRecord {
     connectionId !== undefined &&
     (typeof connectionId !== "string" || !connectionId)
   ) {
-    throw new Error("Connection not found.");
+    throw new Error("Падключэнне не знойдзена.");
   }
   const targetConnectionId = connectionId ?? registry.activeConnectionId;
   const connection = registry.connections.find(
     (candidate) => candidate.connectionId === targetConnectionId,
   );
   if (!connection) {
-    throw new Error(`Unknown connection: ${targetConnectionId}`);
+    throw new Error(`Невядомае падключэнне: ${targetConnectionId}`);
   }
   return connection;
 }
@@ -371,7 +371,7 @@ export function createConnection(): ConnectionRecord {
   const { registry } = connectionRegistryFromDesktopConfig(data);
   const connection: ConnectionRecord = {
     connectionId: `connection-${randomBytes(12).toString("hex")}`,
-    name: `New connection ${registry.connections.length + 1}`,
+    name: `Новае падключэнне ${registry.connections.length + 1}`,
     config: normalizeConnectionConfig({}),
   };
   registry.connections.push(connection);
@@ -383,24 +383,24 @@ export function createConnection(): ConnectionRecord {
 export function renameConnection(connectionId: unknown, name: unknown): void {
   const nextName = typeof name === "string" ? name.trim() : "";
   if (!nextName || nextName.length > 80) {
-    throw new Error("Connection names must be between 1 and 80 characters.");
+    throw new Error("Назвы падключэнняў павінны быць ад 1 да 80 сімвалаў.");
   }
   if (typeof connectionId !== "string") {
-    throw new Error("Connection not found.");
+    throw new Error("Падключэнне не знойдзена.");
   }
   const data = readConnectionDesktopConfig();
   const { registry } = connectionRegistryFromDesktopConfig(data);
   const connection = registry.connections.find(
     (candidate) => candidate.connectionId === connectionId,
   );
-  if (!connection) throw new Error("Connection not found.");
+  if (!connection) throw new Error("Падключэнне не знойдзена.");
   connection.name = nextName;
   saveConnectionRegistry(data, registry);
 }
 
 export function selectConnection(connectionId: unknown): void {
   if (typeof connectionId !== "string") {
-    throw new Error("Connection not found.");
+    throw new Error("Падключэнне не знойдзена.");
   }
   const data = readConnectionDesktopConfig();
   const { registry } = connectionRegistryFromDesktopConfig(data);
@@ -409,7 +409,7 @@ export function selectConnection(connectionId: unknown): void {
       (connection) => connection.connectionId === connectionId,
     )
   ) {
-    throw new Error("Connection not found.");
+    throw new Error("Падключэнне не знойдзена.");
   }
   registry.activeConnectionId = connectionId;
   saveConnectionRegistry(data, registry);
@@ -417,17 +417,17 @@ export function selectConnection(connectionId: unknown): void {
 
 export function removeConnection(connectionId: unknown): void {
   if (typeof connectionId !== "string") {
-    throw new Error("Connection not found.");
+    throw new Error("Падключэнне не знойдзена.");
   }
   const data = readConnectionDesktopConfig();
   const { registry } = connectionRegistryFromDesktopConfig(data);
   if (registry.connections.length === 1) {
-    throw new Error("The last connection cannot be removed.");
+    throw new Error("Апошняе падключэнне нельга выдаліць.");
   }
   const index = registry.connections.findIndex(
     (connection) => connection.connectionId === connectionId,
   );
-  if (index === -1) throw new Error("Connection not found.");
+  if (index === -1) throw new Error("Падключэнне не знойдзена.");
   registry.connections.splice(index, 1);
   if (registry.activeConnectionId === connectionId) {
     registry.activeConnectionId = registry.connections[0].connectionId;
@@ -590,12 +590,12 @@ export function setEnvValue(
 export function validateEnvEntry(key: string, value: string): void {
   if (!ENV_KEY_RE.test(key)) {
     throw new Error(
-      "Invalid environment variable name. Use letters, numbers, and underscores, and do not start with a number.",
+      "Няправільная назва зменнай асяроддзя. Выкарыстоўвайце літары, лічбы і падкрэсліванні, і не пачынайце з лічбы.",
     );
   }
 
   if (/[\0\r\n]/.test(value)) {
-    throw new Error("Environment variable values must be single-line strings.");
+    throw new Error("Значэнні зменных асяроддзя павінны быць аднарадковымі радкамі.");
   }
 }
 
@@ -631,7 +631,7 @@ function appendDirectNestedYamlValue(
     document != null &&
     (typeof document !== "object" || Array.isArray(document))
   )
-    throw new Error("Cannot edit config.yaml: use a block mapping.");
+    throw new Error("Немагчыма адрэдагаваць config.yaml: выкарыстоўвайце блокавае адлюстраванне.");
   const hasParent =
     document != null && Object.prototype.hasOwnProperty.call(document, parent);
   const parentValue = hasParent
@@ -642,14 +642,14 @@ function appendDirectNestedYamlValue(
     (typeof parentValue !== "object" || Array.isArray(parentValue))
   )
     throw new Error(
-      `Cannot edit ${parent}: use a block mapping in config.yaml.`,
+      `Немагчыма рэдагаваць ${parent}: выкарыстоўвайце блокавае адлюстраванне ў config.yaml.`,
     );
   if (
     parentValue != null &&
     Object.prototype.hasOwnProperty.call(parentValue, child)
   )
     throw new Error(
-      `Cannot edit quoted ${child}: use a plain key in config.yaml.`,
+      `Немагчыма рэдагаваць ${child} у двукоссях: выкарыстоўвайце просты ключ у config.yaml.`,
     );
 
   const newline = content.includes("\r\n") ? "\r\n" : "\n";
@@ -674,11 +674,11 @@ function appendDirectNestedYamlValue(
   if (!parentMatch || parentMatch.index === undefined) {
     if (hasParent)
       throw new Error(
-        `Cannot edit ${parent}: use a block mapping in config.yaml.`,
+        `Немагчыма рэдагаваць ${parent}: выкарыстоўвайце блокавае адлюстраванне ў config.yaml.`,
       );
     const bounds = splitSingleYamlDocument(content);
     if (!bounds)
-      throw new Error("Cannot edit config.yaml: use one block document.");
+      throw new Error("Немагчыма адрэдагаваць config.yaml: выкарыстоўвайце адзін блокавы дакумент.");
     const before = bounds.prefix + bounds.body;
     const sep = before === "" || before.endsWith("\n") ? "" : newline;
     return `${before}${sep}${parent}:${newline}  ${child}: ${quotedValue}${newline}${bounds.suffix}`;
@@ -706,7 +706,7 @@ function appendDirectNestedYamlValue(
           )
         )
           throw new Error(
-            `Cannot edit ${parent}: use a block mapping in config.yaml.`,
+            `Немагчыма рэдагаваць ${parent}: выкарыстоўвайце блокавае адлюстраванне ў config.yaml.`,
           );
         childIndent = line.length - trimmed.length;
       }

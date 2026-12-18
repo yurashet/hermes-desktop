@@ -348,7 +348,7 @@ export function patchDashboardEmbeddedChatSource(
       compatible: true,
       changed: false,
       source,
-      detail: "Dashboard embedded chat is always enabled by this Hermes Agent.",
+      detail: "Убудаваны чат панэлі кіравання заўсёды ўключаны гэтым агентам Hermes.",
     };
   }
 
@@ -357,7 +357,7 @@ export function patchDashboardEmbeddedChatSource(
       compatible: true,
       changed: false,
       source,
-      detail: "Dashboard embedded chat is already enabled by default.",
+      detail: "Убудаваны чат панэлі кіравання ўжо ўключаны па змаўчанні.",
     };
   }
 
@@ -375,7 +375,7 @@ export function patchDashboardEmbeddedChatSource(
     compatible: true,
     changed: true,
     source: source.replace(EMBEDDED_CHAT_FALSE_RE, "$1True"),
-    detail: "Patched Hermes Agent dashboard embedded_chat default to True.",
+    detail: "Змененае значэнне па змаўчанні embedded_chat панэлі кіравання агента Hermes на True.",
   };
 }
 
@@ -402,7 +402,7 @@ export function patchDashboardModelLibrarySource(
       compatible: true,
       changed: false,
       source,
-      detail: "Hermes One model library endpoint is already installed.",
+      detail: "Канечная кропка бібліятэкі мадэляў Hermes One ужо ўсталявана.",
     };
   }
 
@@ -411,8 +411,8 @@ export function patchDashboardModelLibrarySource(
     changed: true,
     source: patched,
     detail: withoutExisting.removed
-      ? "Moved Hermes One model library endpoint before the dashboard catch-all route."
-      : "Installed Hermes One model library endpoint.",
+      ? "Перамешчана канечная кропка бібліятэкі мадэляў Hermes One перад маршрутам catch-all панэлі кіравання."
+      : "Усталявана канечная кропка бібліятэкі мадэляў Hermes One.",
   };
 }
 
@@ -534,7 +534,7 @@ export function ensureLocalDashboardCompatibility(): HermesAgentCompatResult {
       compatible: false,
       applied: false,
       version: HERMES_AGENT_COMPAT_VERSION,
-      detail: "Could not inspect local Hermes Agent dashboard source.",
+      detail: "Не ўдалося праверыць зыходны код лакальнай панэлі кіравання агента Hermes.",
       path,
       error: err instanceof Error ? err.message : String(err),
     };
@@ -699,7 +699,7 @@ print(json.dumps({
       compatible: false,
       applied: false,
       version: HERMES_AGENT_COMPAT_VERSION,
-      detail: "Could not apply Hermes Agent compatibility patch over SSH.",
+      detail: "Не ўдалося прымяніць патч сумяшчальнасці Hermes Agent праз SSH.",
       error: err instanceof Error ? err.message : String(err),
     };
   }
@@ -713,6 +713,6 @@ export function remoteHttpCompatibilityResult(): HermesAgentCompatResult {
     applied: false,
     version: HERMES_AGENT_COMPAT_VERSION,
     detail:
-      "Plain remote HTTP can be probed but not patched by Hermes One. Use SSH mode for deployable compatibility fixes or update the remote Hermes Agent directly.",
+      "Аддалены HTTP можа быць правераны, але не патчыцца Hermes One. Выкарыстоўвайце рэжым SSH для ўстаноўкі выпраўленняў сумяшчальнасці або абнавіце аддалены Hermes Agent непасрэдна.",
   };
 }

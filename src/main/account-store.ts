@@ -204,7 +204,7 @@ export function setChatRoutingConsent(
     (enabled && getChatRoutingConsent()?.accountId !== accountId)
   ) {
     throw new Error(
-      "The signed-in account changed. Refresh settings and try again.",
+      "Уваходны акаўнт змяніўся. Абнавіце налады і паспрабуйце зноў.",
     );
   }
   // Save alongside this login. Sign-out and a fresh login both reset consent.
@@ -220,7 +220,7 @@ export function saveAccount(
   data: { apiUrl: string; accessToken: string; user: AccountUser },
 ): void {
   if (!safeStorage.isEncryptionAvailable()) {
-    throw new Error("Secure storage is not available on this device.");
+    throw new Error("Бяспечнае сховішча недаступнае на гэтай прыладзе.");
   }
   const stored: StoredAccount = {
     version: 1,

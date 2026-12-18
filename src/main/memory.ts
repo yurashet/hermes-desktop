@@ -187,7 +187,7 @@ export function addMemoryEntry(
   if (newContent.length > limits.memoryCharLimit) {
     return {
       success: false,
-      error: `Would exceed memory limit (${newContent.length}/${limits.memoryCharLimit} chars)`,
+      error: `Перавышэнне ліміту памяці (${newContent.length}/${limits.memoryCharLimit} сімвалаў)`,
     };
   }
 
@@ -205,7 +205,7 @@ export function updateMemoryEntry(
   const entries = parseMemoryEntries(existing.content);
 
   if (index < 0 || index >= entries.length) {
-    return { success: false, error: "Entry not found" };
+    return { success: false, error: "Запіс не знойдзены" };
   }
 
   entries[index] = { ...entries[index], content: content.trim() };
@@ -215,7 +215,7 @@ export function updateMemoryEntry(
   if (newContent.length > limits.memoryCharLimit) {
     return {
       success: false,
-      error: `Would exceed memory limit (${newContent.length}/${limits.memoryCharLimit} chars)`,
+      error: `Перавышэнне ліміту памяці (${newContent.length}/${limits.memoryCharLimit} сімвалаў)`,
     };
   }
 
@@ -243,7 +243,7 @@ export function writeUserProfile(
   if (content.length > limits.userCharLimit) {
     return {
       success: false,
-      error: `Exceeds limit (${content.length}/${limits.userCharLimit} chars)`,
+      error: `Перавышэнне ліміту (${content.length}/${limits.userCharLimit} сімвалаў)`,
     };
   }
   writeFileSafe(userPath(profile), content);

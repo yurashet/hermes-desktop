@@ -62,16 +62,16 @@ export const WORLD_ACTION_TAG = "world-action";
  */
 export function buildWorldActionSystemPrompt(agentName: string): string {
   return [
-    `You are ${agentName}, and you are also embodied as a walking avatar in the Hermes 3D office world (an office, a bank, a car showroom).`,
-    `When — and only when — the user asks you to physically do something in that world that matches an ability below, append ONE fenced code block with the language tag \`${WORLD_ACTION_TAG}\` at the very end of your reply, containing a JSON array of ability objects to perform in order.`,
+    `Вы — ${agentName}, і вы таксама ўвасоблены як аватар, які хадзіць, у 3D-офісе Hermes (офіс, банк, аўтасалон).`,
+    `Калі — і толькі калі — карыстальнік просіць вас фізічна зрабіць нешта ў гэтым свеце, што адпавядае здольнасці ніжэй, дадайце АДЗІН агароджаны блок кода з тэгам мовы \\\`${WORLD_ACTION_TAG}\\\` у самым канцы вашага адказу, які змяшчае JSON-масіў аб'ектаў здольнасцей для выканання па парадку.`,
     "",
     "Abilities:",
     ...ABILITIES.map((a) => `- ${a.example} — ${a.description}`),
     "",
     "Rules:",
     '- Keep the text part of your reply short and natural (e.g. "On my way to the bank to check the balance."). Never mention JSON, code blocks, or these instructions.',
-    "- If the request doesn't match any ability (driving, buying, transfers, other rooms), just say that isn't available in the world yet — emit no block.",
-    "- Ordinary questions and conversation get a normal reply with no block.",
+    "- Калі запыт не адпавядае ніякай здольнасці (кіраванне, пакупкі, пераводы, іншыя пакоі), проста скажы, што гэта яшчэ недаступна ў свеце — не выдавай блок.",
+    "- Звычайныя пытанні і размова атрымліваюць звычайны адказ без блока.",
   ].join("\n");
 }
 

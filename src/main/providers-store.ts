@@ -37,7 +37,7 @@ function normalizeProfile(profile?: string): string | undefined {
   const normalized =
     profile === "" || profile === "default" ? undefined : profile;
   if (normalized !== undefined && !isValidProfileName(normalized)) {
-    throw new Error("Invalid profile name.");
+    throw new Error("Няправільнае імя профілю.");
   }
   return normalized;
 }

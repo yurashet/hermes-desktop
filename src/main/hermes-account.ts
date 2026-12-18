@@ -42,9 +42,9 @@ export function apiHeaders(json = true): Record<string, string> {
 /** A human label for this machine, shown on the browser approval page. */
 function deviceName(): string {
   try {
-    return hostname() || "Unknown device";
+    return hostname() || "Невядомая прылада";
   } catch {
-    return "Unknown device";
+    return "Невядомая прылада";
   }
 }
 
@@ -106,15 +106,15 @@ export function interpretTokenResponse(
     case "slow_down":
       return { kind: "slow_down" };
     case "access_denied":
-      return { kind: "error", error: "Sign-in was denied in the browser." };
+      return { kind: "error", error: "Уваход быў адхілены ў браузеры." };
     case "expired_token":
-      return { kind: "error", error: "The code expired. Please try again." };
+      return { kind: "error", error: "Код састарэў. Паспрабуйце яшчэ раз." };
     default:
       return {
         kind: "error",
         error: data.error
-          ? `Sign-in failed: ${data.error}`
-          : `Sign-in failed (HTTP ${status}).`,
+          ? `Памылка ўваходу: ${data.error}`
+          : `Памылка ўваходу (HTTP ${status}).`,
       };
   }
 }
@@ -155,7 +155,7 @@ export async function startDeviceLogin(
   },
 ): Promise<AccountLoginResult> {
   if (activeLogin) {
-    return { success: false, error: "Another sign-in is already in progress." };
+    return { success: false, error: "Іншы ўваход ужо выконваецца." };
   }
   const state = { cancelled: false };
   activeLogin = state;
@@ -172,7 +172,7 @@ export async function startDeviceLogin(
     if (!codeRes.ok) {
       return {
         success: false,
-        error: `Couldn't start sign-in (HTTP ${codeRes.status}).`,
+        error: `Не ўдалося пачаць уваход (HTTP ${codeRes.status}).`,
       };
     }
     const code = (await codeRes.json()) as {
@@ -192,7 +192,8 @@ export async function startDeviceLogin(
       interval: code.interval,
     });
     handlers.emit(
-      `Enter code ${code.user_code} at ${code.verification_uri} to sign in.\n` +
+      `Увядзіце код ${code.user_code} на ${code.verification_uri} для ўваходу.
+` +
         `Opening your browser…\n`,
     );
 
@@ -203,7 +204,7 @@ export async function startDeviceLogin(
       await sleep(intervalMs, state);
       if (state.cancelled) break;
       if (Date.now() > deadline) {
-        return { success: false, error: "The code expired. Please try again." };
+        return { success: false, error: "Код састарэў. Паспрабуйце яшчэ раз." };
       }
 
       let action: PollAction;
@@ -241,11 +242,11 @@ export async function startDeviceLogin(
       // pending → keep polling
     }
 
-    return { success: false, error: "Sign-in cancelled." };
+    return { success: false, error: "Уваход скасаваны." };
   } catch (err) {
     return {
       success: false,
-      error: `Sign-in error: ${(err as Error).message}`,
+      error: `Памылка ўваходу: ${(err as Error).message}`,
     };
   } finally {
     activeLogin = null;

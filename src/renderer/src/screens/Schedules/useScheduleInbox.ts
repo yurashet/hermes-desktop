@@ -58,7 +58,7 @@ function inboxPage(value: unknown): InboxPage {
     !Number.isSafeInteger(page.unread_count) ||
     page.unread_count < 0
   ) {
-    throw new Error("The gateway returned an invalid Inbox page.");
+    throw new Error("Шлюз вярнуў няправільную старонку паштовай скрынкі.");
   }
   return { items: page.items, unread_count: page.unread_count };
 }
@@ -182,7 +182,7 @@ export function useScheduleInbox(
         }>("inbox.read", { profile, session_id: item.session_id, read: true });
         if (!current() || socket !== client || !page) return;
         if (result.session_id !== item.session_id || result.unread !== false) {
-          throw new Error("The gateway did not confirm the Inbox read.");
+          throw new Error("Шлюз не пацвердзіў прачытанне паштовай скрынкі.");
         }
         if (refreshing) confirmedReads.add(item.session_id);
         const wasUnread = page.items.some(

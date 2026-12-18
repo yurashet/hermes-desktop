@@ -64,7 +64,7 @@ async function skillsApi<T>(
     } catch {
       // non-JSON error body — keep statusText
     }
-    throw new Error(`Remote skills API ${response.status}: ${detail}`);
+    throw new Error(`API аддаленых навыкаў ${response.status}: ${detail}`);
   }
   return (await response.json()) as T;
 }
@@ -134,7 +134,7 @@ export async function remoteInstallSkill(
     );
     return result.ok
       ? { success: true }
-      : { success: false, error: "Remote install did not start." };
+      : { success: false, error: "Аддаленая ўсталёўка не пачалася." };
   } catch (err) {
     return {
       success: false,
@@ -155,7 +155,7 @@ export async function remoteUninstallSkill(
     );
     return result.ok
       ? { success: true }
-      : { success: false, error: "Remote uninstall did not start." };
+      : { success: false, error: "Аддаленае выдаленне не пачалося." };
   } catch (err) {
     return {
       success: false,

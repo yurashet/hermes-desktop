@@ -87,7 +87,7 @@ export async function setProfileColor(
   color: string,
 ): Promise<{ success: boolean; error?: string }> {
   if (!HEX_COLOR.test(color)) {
-    return { success: false, error: "Invalid colour" };
+    return { success: false, error: "Няправільны колер" };
   }
   try {
     await writeProfileMeta(name, { color });
@@ -102,10 +102,10 @@ export async function setProfileAvatar(
   dataUrl: string,
 ): Promise<{ success: boolean; error?: string }> {
   if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/")) {
-    return { success: false, error: "Invalid image" };
+    return { success: false, error: "Няправільнае выява" };
   }
   if (dataUrl.length > MAX_AVATAR_BYTES) {
-    return { success: false, error: "Image too large" };
+    return { success: false, error: "Выява занадта вялікая" };
   }
   try {
     await writeProfileMeta(name, { avatar: dataUrl });

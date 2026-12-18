@@ -272,7 +272,7 @@ function AgentsScreen({
     setStartingProfile(remote || alreadyRunning ? null : name);
     try {
       if (!(await window.hermesAPI.setActiveProfile(name, target)))
-        throw new Error("The profile could not be selected.");
+        throw new Error("Не ўдалося выбраць профіль.");
       if (!current()) return;
       if (chat) onChatWith(name);
       else onSelectProfile(name);

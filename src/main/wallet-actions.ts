@@ -46,7 +46,7 @@ export async function getWalletPortfolio(
     if (!res.ok) {
       return {
         status: "error",
-        error: data.error || `Portfolio unavailable (HTTP ${res.status}).`,
+        error: data.error || `Партфоліа недаступнае (HTTP ${res.status}).`,
       };
     }
     const tokens: PortfolioTokenView[] = (data.portfolio?.tokens ?? []).map(
@@ -65,7 +65,7 @@ export async function getWalletPortfolio(
   } catch (err) {
     return {
       status: "error",
-      error: `Couldn't reach ${apiUrl}: ${(err as Error).message}`,
+      error: `Не ўдалося дасягнуць ${apiUrl}: ${(err as Error).message}`,
     };
   }
 }
@@ -101,14 +101,14 @@ export async function provisionAgentWallet(
     if (!res.ok || !data.wallet) {
       return {
         status: "error",
-        error: data.error || `Wallet creation failed (HTTP ${res.status}).`,
+        error: data.error || `Не ўдалося стварыць кашалёк (HTTP ${res.status}).`,
       };
     }
     return { status: "ok", wallet: mapCloudWallet(data.wallet) ?? undefined };
   } catch (err) {
     return {
       status: "error",
-      error: `Couldn't reach ${apiUrl}: ${(err as Error).message}`,
+      error: `Не ўдалося дасягнуць ${apiUrl}: ${(err as Error).message}`,
     };
   }
 }

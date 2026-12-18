@@ -78,7 +78,7 @@ export function sshExec(
   return new Promise((resolve, reject) => {
     const keyPath = config.keyPath?.trim() || join(homedir(), ".ssh", "id_rsa");
     if (!existsSync(keyPath)) {
-      return reject(new Error(`SSH private key file not found at: ${keyPath}`));
+      return reject(new Error(`Файл прыватнага ключа SSH не знойдзены ў: ${keyPath}`));
     }
 
     const child = spawn(
@@ -93,7 +93,7 @@ export function sshExec(
     let stderr = "";
     const timeout = setTimeout(() => {
       child.kill("SIGTERM");
-      reject(new Error("SSH command timed out"));
+      reject(new Error("Тайм-аўт SSH-каманды"));
     }, timeoutMs);
     child.stdout.setEncoding("utf-8");
     child.stderr.setEncoding("utf-8");
@@ -108,7 +108,7 @@ export function sshExec(
       if (err && "code" in err && err.code === "ENOENT") {
         reject(
           new Error(
-            "System SSH binary not found on your system PATH. Please ensure an SSH client is installed.",
+            "Сістэмны бінарны файл SSH не знойдзены ў вашым PATH. Пераканайцеся, што SSH-кліент усталяваны.",
           ),
         );
       } else {
@@ -118,7 +118,7 @@ export function sshExec(
     child.on("close", (code) => {
       clearTimeout(timeout);
       if (code === 0) resolve(stdout);
-      else reject(new Error(sanitizeSshError(stderr) || "SSH command failed"));
+      else reject(new Error(sanitizeSshError(stderr) || "Памылка каманды SSH"));
     });
     if (stdin !== undefined) child.stdin.end(stdin);
     else child.stdin.end();
@@ -150,14 +150,14 @@ function sanitizeSshError(stderr: string): string {
       cleaned,
     )
   ) {
-    return "SSH authentication failed. Configure an SSH key for this host and try again.";
+    return "Памылка аўтэнтыфікацыі SSH. Наладзьце SSH-ключ для гэтага хоста і паспрабуйце зноў.";
   }
   if (
     /Host key verification failed|REMOTE HOST IDENTIFICATION HAS CHANGED/i.test(
       cleaned,
     )
   ) {
-    return "SSH host key verification failed. Check the host key before reconnecting.";
+    return "Памылка праверкі ключа хоста SSH. Праверце ключ хоста перад паўторным падключэннем.";
   }
   return cleaned;
 }
@@ -587,7 +587,7 @@ export async function sshUpdateMemoryEntry(
   ]);
   const entries = parseMemoryEntries(current);
   if (index < 0 || index >= entries.length)
-    return { success: false, error: "Entry not found" };
+    return { success: false, error: "Запіс не знойдзены" };
   entries[index] = { ...entries[index], content: content.trim() };
   const newContent = serializeEntries(entries);
   if (newContent.length > limits.memoryCharLimit) {
@@ -1406,7 +1406,7 @@ export async function sshDeleteSessions(
     result.deleted < 0 ||
     result.deleted > result.requested
   ) {
-    throw new Error("Invalid SSH session deletion response");
+    throw new Error("Няправільны адказ на выдаленне SSH-сесіі");
   }
   return result;
 }
@@ -1979,7 +1979,7 @@ export async function sshCreateProfile(
   cloneFrom: string | null,
 ): Promise<{ success: boolean; error?: string }> {
   const safe = name.replace(/[^a-zA-Z0-9_-]/g, "");
-  if (!safe) return { success: false, error: "Invalid profile name" };
+  if (!safe) return { success: false, error: "Няправільная назва профілю" };
   const quoted = shellQuote(safe);
   try {
     if (cloneFrom) {
@@ -2395,7 +2395,7 @@ else:
     if (port > 0 && port < 65536) return port;
   } catch (err) {
     console.warn(
-      "[ssh] Failed to allocate remote profile API port:",
+      "[ssh] Не ўдалося выдзеліць порт API аддаленага профілю:",
       err instanceof Error ? err.message : String(err),
     );
   }
@@ -2583,7 +2583,7 @@ sock.close()
   const out = await sshPython(config, script);
   const port = Number.parseInt(out.trim(), 10);
   if (!(port > 0 && port < 65536)) {
-    throw new Error("Remote host did not return a valid dashboard port.");
+    throw new Error("Аддалены хост не вярнуў сапраўдны порт панэлі кіравання.");
   }
   return port;
 }
@@ -3036,7 +3036,7 @@ export async function sshRunKanban<T = unknown>(
       } catch (err) {
         return {
           success: false,
-          error: `Failed to parse JSON from remote 'hermes kanban': ${(err as Error).message}`,
+          error: `Не атрымалася разабраць JSON з аддаленага 'hermes kanban': ${(err as Error).message}`,
           stdout,
         };
       }
@@ -3045,7 +3045,7 @@ export async function sshRunKanban<T = unknown>(
   } catch (err) {
     return {
       success: false,
-      error: (err as Error).message || "Remote kanban command failed",
+      error: (err as Error).message || "Не ўдалося выканаць каманду аддаленага канбана",
     };
   }
 }
@@ -3077,7 +3077,7 @@ export async function sshRunCron(
   } catch (err) {
     return {
       success: false,
-      error: (err as Error).message || "Remote cron command failed",
+      error: (err as Error).message || "Не ўдалося выканаць каманду аддаленага cron",
     };
   }
 }
@@ -3420,9 +3420,9 @@ export async function sshRunDoctor(config: SshConfig): Promise<string> {
       config,
       buildRemoteHermesCmd(["doctor"], " 2>&1"),
     );
-    return out.trim() || "No output from doctor.";
+    return out.trim() || "Няма вываду ад doctor.";
   } catch (err) {
-    return `SSH doctor failed: ${(err as Error).message}`;
+    return `Памылка SSH doctor: ${(err as Error).message}`;
   }
 }
 
@@ -3443,9 +3443,9 @@ export async function sshRunDump(config: SshConfig): Promise<string> {
       undefined,
       60000,
     );
-    return out.trim() || "No output from dump.";
+    return out.trim() || "Няма вываду ад dump.";
   } catch (err) {
-    return `SSH dump failed: ${(err as Error).message}`;
+    return `Памылка SSH dump: ${(err as Error).message}`;
   }
 }
 

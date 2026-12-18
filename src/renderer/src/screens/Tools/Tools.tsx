@@ -191,7 +191,7 @@ function parseServerJson(
     return { error: (e as Error).message };
   }
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-    return { error: "Expected a JSON object." };
+    return { error: "Чакаўся JSON-аб'ект." };
   }
   const o = raw as Record<string, unknown>;
   const url = typeof o.url === "string" ? o.url : "";

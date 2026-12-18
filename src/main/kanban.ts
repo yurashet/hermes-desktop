@@ -152,7 +152,7 @@ async function runKanban(
         } catch (parseErr) {
           resolve({
             success: false,
-            error: `Failed to parse JSON from 'hermes kanban': ${(parseErr as Error).message}`,
+            error: `Не ўдалося разабраць JSON з 'hermes kanban': ${(parseErr as Error).message}`,
             stdout: out,
           });
         }
@@ -168,9 +168,9 @@ export function unsupportedInRemote<T>(): KanbanResult<T> {
     success: false,
     unsupportedMode: true,
     error:
-      "Kanban requires either a local Hermes install or SSH tunnel mode. " +
-      "Plain remote (HTTP+API key) mode does not yet expose the kanban API. " +
-      "Switch to SSH tunnel mode in Settings to use the board against a remote Hermes.",
+      "Канбан патрабуе лакальнага ўсталявання Hermes або рэжыму SSH-тунэля. " +
+      "Просты аддалены рэжым (HTTP+API ключ) пакуль не падтрымлівае API канбана. " +
+      "Пераключыцеся на рэжым SSH-тунэля ў Наладах, каб выкарыстоўваць дошку з аддаленым Hermes.",
   };
 }
 
@@ -201,7 +201,7 @@ export async function switchBoard(
   slug: string,
   profile?: string,
 ): Promise<KanbanResult<void>> {
-  if (!slug) return { success: false, error: "Missing board slug" };
+  if (!slug) return { success: false, error: "Адсутнічае ідэнтыфікатар дошкі" };
   if (isRemoteOnlyMode()) return remote.remoteSwitchBoard(slug, profile);
   const res = await runKanban(["boards", "switch", slug], { profile });
   return { success: res.success, error: res.error };
@@ -213,7 +213,7 @@ export async function createBoard(
   switchAfter = false,
   profile?: string,
 ): Promise<KanbanResult<void>> {
-  if (!slug) return { success: false, error: "Missing board slug" };
+  if (!slug) return { success: false, error: "Адсутнічае ідэнтыфікатар дошкі" };
   if (isRemoteOnlyMode()) {
     return remote.remoteCreateBoard(slug, name, switchAfter, profile);
   }
@@ -229,7 +229,7 @@ export async function removeBoard(
   hardDelete = false,
   profile?: string,
 ): Promise<KanbanResult<void>> {
-  if (!slug) return { success: false, error: "Missing board slug" };
+  if (!slug) return { success: false, error: "Адсутнічае ідэнтыфікатар дошкі" };
   if (isRemoteOnlyMode()) {
     return remote.remoteRemoveBoard(slug, hardDelete, profile);
   }
@@ -263,7 +263,7 @@ export async function getTask(
   taskId: string,
   profile?: string,
 ): Promise<KanbanResult<KanbanTaskDetail>> {
-  if (!taskId) return { success: false, error: "Missing task ID" };
+  if (!taskId) return { success: false, error: "Адсутнічае ID задачы" };
   if (isRemoteOnlyMode()) return remote.remoteGetTask(taskId, profile);
   const res = await runKanban(["show", taskId, "--json"], {
     profile,
@@ -290,7 +290,7 @@ export async function createTask(
   profile?: string,
 ): Promise<KanbanResult<{ id: string }>> {
   if (!input.title?.trim()) {
-    return { success: false, error: "Title is required" };
+    return { success: false, error: "Патрабуецца назва" };
   }
   if (isRemoteOnlyMode()) return remote.remoteCreateTask(input, profile);
   const args = ["create", input.title];
@@ -425,7 +425,7 @@ export async function commentTask(
   body: string,
   profile?: string,
 ): Promise<KanbanResult<void>> {
-  if (!body.trim()) return { success: false, error: "Empty comment" };
+  if (!body.trim()) return { success: false, error: "Пусты каментар" };
   if (isRemoteOnlyMode())
     return remote.remoteCommentTask(taskId, body, profile);
   const res = await runKanban(["comment", taskId, body], { profile });
@@ -443,7 +443,7 @@ export async function listClaw3dHqTasks(): Promise<KanbanResult<KanbanTask[]>> {
     return {
       success: false,
       error:
-        "Claw3D HQ board is only available in SSH tunnel mode. Switch the connection mode in Settings to view it.",
+        "Дошка Claw3D HQ даступная толькі ў рэжыме SSH-тунэля. Пераключыце рэжым падключэння ў Наладах, каб прагледзець яе.",
     };
   }
   const res = await sshListClaw3dHqTasks(conn.ssh);

@@ -130,7 +130,7 @@ export async function syncWalletsForProfile(
       return {
         status: "error",
         wallets: [],
-        error: `Cloud wallets unavailable (HTTP ${res.status}).`,
+        error: `Воблачныя кашалькі недаступныя (HTTP ${res.status}).`,
       };
     }
     const data = (await res.json().catch(() => ({}))) as {

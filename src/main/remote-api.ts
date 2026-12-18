@@ -59,7 +59,7 @@ export async function remoteDashboardRequestJson<T>(
   if (connection.mode !== "remote") {
     return Promise.reject(
       new Error(
-        "Remote dashboard API is available only in direct Remote mode.",
+        "API аддаленай панэлі даступны толькі ў рэжыме прамога аддаленага падключэння.",
       ),
     );
   }

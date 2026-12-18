@@ -54,7 +54,7 @@ export default function MiniMaxSpeechSettings({
           setError(
             cause instanceof Error
               ? cause.message
-              : "Could not load speech settings.",
+              : "Не ўдалося загрузіць налады маўлення.",
           );
       }
     };
@@ -89,7 +89,7 @@ export default function MiniMaxSpeechSettings({
         setError(
           cause instanceof Error
             ? cause.message
-            : "Could not save speech settings.",
+            : "Не ўдалося захаваць налады маўлення.",
         );
     } finally {
       if (id === generation.current) setSaving(false);

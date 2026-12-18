@@ -139,7 +139,7 @@ function ProfileSwitcherScreen({
       setError("");
       try {
         if (!(await window.hermesAPI.setActiveProfile(name, target)))
-          throw new Error("The profile could not be selected.");
+          throw new Error("Не ўдалося выбраць профіль.");
         if (live() && actionGeneration.current === generation) onSwitch(name);
       } catch (reason) {
         if (live() && actionGeneration.current === generation)

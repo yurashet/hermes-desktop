@@ -34,23 +34,23 @@ function assertSpeechTarget(
   target: ProviderRequestTarget,
 ): void {
   if (!isValidProfileName(profile))
-    throw new Error("An explicit valid speech profile is required.");
+    throw new Error("Патрабуецца яўны сапраўдны профіль маўлення.");
   if (
     !target ||
     typeof target.connectionId !== "string" ||
     !target.connectionId
   ) {
-    throw new Error("An explicit speech connection is required.");
+    throw new Error("Патрабуецца яўнае падключэнне маўлення.");
   }
   const connection = getConnectionConfig(target.connectionId);
   if (connection.mode !== "local" || target.mode !== "local") {
-    throw new Error("Speech playback is available only on a Local connection.");
+    throw new Error("Прайграванне маўлення даступна толькі пры лакальным падключэнні.");
   }
   if (
     getActiveConnection().connectionId !== target.connectionId ||
     target.revision !== providerTargetRevision(connection)
   ) {
-    throw new Error("Speech connection changed; reload and retry.");
+    throw new Error("Падключэнне маўлення змянілася; перазагрузіце і паўтарыце.");
   }
 }
 
@@ -81,7 +81,7 @@ export function setSpeechConfig(
       ? !MINIMAX_SPEECH_MODELS.includes(value as MiniMaxSpeechModel)
       : setting !== "region" || !["", "global", "cn"].includes(value)
   ) {
-    throw new Error("Invalid MiniMax speech setting.");
+    throw new Error("Няправільная налада маўлення MiniMax.");
   }
   setMiniMaxSpeechConfigValue(setting, value, profile);
   return true;
@@ -97,9 +97,9 @@ export async function runSpeechRequest(
     typeof request.requestId !== "string" ||
     !/^[a-zA-Z0-9_-]{8,128}$/.test(request.requestId)
   ) {
-    throw new Error("A valid speech request ID is required.");
+    throw new Error("Патрабуецца сапраўдны ідэнтыфікатар запыту маўлення.");
   }
-  if (owner.isDestroyed()) throw new Error("Speech window is closed.");
+  if (owner.isDestroyed()) throw new Error("Акно сінтэзу маўлення закрыта.");
   requests.get(owner.id)?.controller.abort();
   const pending = {
     requestId: request.requestId,
@@ -118,7 +118,7 @@ export async function runSpeechRequest(
       pending.controller.signal,
     );
     if (pending.controller.signal.aborted)
-      throw new Error("Speech generation was cancelled.");
+      throw new Error("Генерацыя маўлення была скасавана.");
     assertSpeechTarget(request.profile, request.target);
     return result;
   } finally {

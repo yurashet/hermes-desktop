@@ -61,14 +61,14 @@ export function useLocalCommands({
 
         case "/memory": {
           const mem = await window.hermesAPI.readMemory(profile);
-          const lines: string[] = ["**Agent Memory**\n"];
+          const lines: string[] = ["**Памяць агента**\n"];
           if (mem.memory.exists && mem.memory.content.trim()) {
             lines.push(mem.memory.content.trim());
           } else {
             lines.push(t("memory.noMemoryEntries"));
           }
           lines.push(
-            `\n**Stats:** ${mem.stats.totalSessions} sessions, ${mem.stats.totalMessages} messages`,
+            `\\n**Статыстыка:** ${mem.stats.totalSessions} сесій, ${mem.stats.totalMessages} паведамленняў`,
           );
           addAgentMessage(lines.join("\n"));
           return true;
@@ -85,7 +85,7 @@ export function useLocalCommands({
                   `- **${tool.label}** — ${tool.description} ${tool.enabled ? "*(enabled)*" : "*(disabled)*"}`,
               )
               .join("\n");
-            addAgentMessage(`**Available Toolsets**\n\n${rows}`);
+            addAgentMessage(`**Даступныя наборы інструментаў**\\n\\n${rows}`);
           }
           return true;
         }
@@ -93,12 +93,12 @@ export function useLocalCommands({
         case "/skills": {
           const skills = await window.hermesAPI.listInstalledSkills(profile);
           if (!skills.length) {
-            addAgentMessage("No skills installed.");
+            addAgentMessage("Навыкі не ўсталяваны.");
           } else {
             const rows = skills
               .map((s) => `- **${s.name}** (${s.category}) — ${s.description}`)
               .join("\n");
-            addAgentMessage(`**Installed Skills**\n\n${rows}`);
+            addAgentMessage(`**Усталяваныя навыкі**\\n\\n${rows}`);
           }
           return true;
         }
@@ -107,8 +107,8 @@ export function useLocalCommands({
           const soul = await window.hermesAPI.readSoul(profile);
           addAgentMessage(
             soul.trim()
-              ? `**Current Persona**\n\n${soul.trim()}`
-              : "_No persona configured._",
+              ? `**Бягучая персона**\\n\\n${soul.trim()}`
+              : "_Персона не наладжаная._",
           );
           return true;
         }
@@ -140,9 +140,9 @@ export function useLocalCommands({
           if (u) {
             const lines = [
               `**Token Usage**\n`,
-              `- **Prompt:** ${u.promptTokens.toLocaleString()} tokens`,
-              `- **Completion:** ${u.completionTokens.toLocaleString()} tokens`,
-              `- **Total:** ${u.totalTokens.toLocaleString()} tokens`,
+              `- **Запыт:** ${u.promptTokens.toLocaleString()} токенаў`,
+              `- **Адказ:** ${u.completionTokens.toLocaleString()} токенаў`,
+              `- **Усяго:** ${u.totalTokens.toLocaleString()} токенаў`,
             ];
             if (u.cost != null) lines.push(`- **Cost:** $${u.cost.toFixed(4)}`);
             addAgentMessage(lines.join("\n"));

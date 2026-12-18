@@ -76,7 +76,7 @@ function failure<T>(err: unknown): KanbanResult<T> {
     return {
       success: false,
       error:
-        "The Kanban API was not found on this Hermes server (is the kanban dashboard plugin enabled?).",
+        "API Канбан не знойдзены на гэтым серверы Hermes (ці ўключаны плагін панэлі kanban?).",
     };
   }
   return {
@@ -156,7 +156,7 @@ export function remoteSwitchBoard(
       { profile, board: false },
     );
     if (!(res.boards ?? []).some((b) => b.slug === slug)) {
-      throw new Error(`Unknown board: ${slug}`);
+      throw new Error(`Невядомая дошка: ${slug}`);
     }
     selectedBoards.set(key, slug);
   });
@@ -353,7 +353,7 @@ export function remoteSpecifyTask(
       // A refused specify is a normal outcome (not an HTTP error); surface why.
       return res.ok
         ? { success: true }
-        : { success: false, error: res.reason || "Specify did not run." };
+        : { success: false, error: res.reason || "Specify не выканаўся." };
     } catch (err) {
       return failure<void>(err);
     }

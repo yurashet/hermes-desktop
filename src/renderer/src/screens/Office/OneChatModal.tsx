@@ -380,7 +380,7 @@ export default function OneChatModal({
                   <div className="text-xs text-white/40">
                     {selectedAgent.gatewayRunning
                       ? selectedAgent.status
-                      : "Offline — start gateway to chat"}
+                      : "Афлайн — запусціце шлюз для чату"}
                   </div>
                 </div>
               </>
@@ -499,10 +499,10 @@ export default function OneChatModal({
               }}
               placeholder={
                 !selectedAgent
-                  ? "Select an agent..."
+                  ? "Выберыце агента..."
                   : selectedAgent.gatewayRunning
                     ? `Message ${selectedAgent.name}...`
-                    : "Gateway offline"
+                    : "Шлюз афлайн"
               }
               disabled={
                 !selectedAgent ||

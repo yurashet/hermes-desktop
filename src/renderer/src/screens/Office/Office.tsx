@@ -560,7 +560,7 @@ function Office({ visible, profile }: OfficeProps): React.JSX.Element {
                   return next;
                 })
               }
-              title="Developer: click a building then click the ground to move it (logs coordinates to the console)"
+              title="Распрацоўшчык: націсні на будынак, потым на зямлю, каб перамясціць яго (каардынаты ў кансолі)"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -577,7 +577,7 @@ function Office({ visible, profile }: OfficeProps): React.JSX.Element {
               }}
             >
               <Move size={14} />
-              {devMode ? "Moving buildings" : "Move buildings"}
+              {devMode ? "Перамяшчэнне будынкаў" : "Перамясціць будынкі"}
             </button>
           )}
           <button

@@ -92,14 +92,14 @@ export function runHermesAuthLogin(
     if (!isOAuthLoginProvider(provider)) {
       resolve({
         success: false,
-        error: `Unsupported OAuth provider: ${provider}`,
+        error: `Непадтрыманы OAuth-правайдэр: ${provider}`,
       });
       return;
     }
     if (activeProc) {
       resolve({
         success: false,
-        error: "Another sign-in is already in progress.",
+        error: "Ужо выконваецца іншы ўваход.",
       });
       return;
     }
@@ -146,7 +146,7 @@ export function runHermesAuthLogin(
     proc.on("error", (err) => {
       finish({
         success: false,
-        error: `Failed to start sign-in: ${err.message}`,
+        error: `Не ўдалося пачаць уваход: ${err.message}`,
       });
     });
 
@@ -154,9 +154,9 @@ export function runHermesAuthLogin(
       if (code === 0) {
         finish({ success: true });
       } else if (signal) {
-        finish({ success: false, error: "Sign-in cancelled." });
+        finish({ success: false, error: "Уваход скасаваны." });
       } else {
-        finish({ success: false, error: `Sign-in exited with code ${code}.` });
+        finish({ success: false, error: `Уваход завершыўся з кодам ${code}.` });
       }
     });
   });

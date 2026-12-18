@@ -18,7 +18,7 @@ async function cropIdleFrame(pet: WorldLibraryPet): Promise<HTMLCanvasElement> {
       pet.spritesheetUrl,
     )
   ) {
-    throw new Error("Invalid Petdex sprite URL.");
+    throw new Error("Няправільны URL спрайта Petdex.");
   }
 
   const slug = pet.id.slice("petdex:".length);
@@ -29,13 +29,13 @@ async function cropIdleFrame(pet: WorldLibraryPet): Promise<HTMLCanvasElement> {
   const frameWidth = 192;
   const frameHeight = 208;
   if (image.naturalWidth < frameWidth || image.naturalHeight < frameHeight) {
-    throw new Error("Invalid Petdex sprite dimensions.");
+    throw new Error("Няправільныя памеры спрайта Petdex.");
   }
   const width = Math.round((frameWidth / frameHeight) * frameSize);
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = frameSize;
   const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Cannot draw the World pet.");
+  if (!ctx) throw new Error("Не ўдалося намаляваць пітомца World.");
   ctx.drawImage(
     image,
     0,

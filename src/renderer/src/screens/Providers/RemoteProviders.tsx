@@ -54,7 +54,7 @@ function RemoteProvidersView({
         if (cancelled || !mounted.current) return;
         if (config.mode !== "remote")
           throw new Error(
-            "Select a Remote connection to manage its provider keys.",
+            "Выберыце аддаленае падключэнне для кіравання яго ключамі правайдэраў.",
           );
         const requestTarget = config;
         const [envResult, poolResult] = await Promise.allSettled([

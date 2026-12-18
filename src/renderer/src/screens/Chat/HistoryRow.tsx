@@ -120,7 +120,7 @@ function isToolCall(msg: ToolItem): msg is ToolCallMessage {
 
 export function toolActivityGroupTitle(items: ToolItem[]): string {
   const toolCallCount = items.filter(isToolCall).length;
-  if (toolCallCount > 1) return `${toolCallCount} tools called`;
+  if (toolCallCount > 1) return `${toolCallCount} інструментаў выклікана`;
   const name = items[items.length - 1]?.name;
   return name ? humanizeToolName(name) : "Tool";
 }

@@ -147,7 +147,7 @@ export const PROVIDERS = {
       // is stored/host-derived as HERMESONE_API_KEY (see url-key-map.ts).
       id: "hermesone",
       name: "Hermes One",
-      desc: "Hermes One Inference — pay-per-token with AI Credits",
+      desc: "Hermes One Inference — аплата за токен з AI Credits",
       tag: "Recommended",
       envKey: "HERMESONE_API_KEY",
       url: import.meta.env.DEV
@@ -262,7 +262,7 @@ export const PROVIDERS = {
     {
       id: "xiaomi",
       name: "Xiaomi MiMo",
-      desc: "MiMo models",
+      desc: "Мадэлі MiMo",
       tag: "",
       envKey: "XIAOMI_API_KEY",
       url: "https://platform.xiaomimimo.com",
@@ -286,7 +286,7 @@ export const PROVIDERS = {
     {
       id: "opencode-zen",
       name: "OpenCode Zen",
-      desc: "Curated coding models with usage-based billing",
+      desc: "Адабраныя мадэлі для кадавання з аплатай па выкарыстанні",
       tag: "",
       envKey: "OPENCODE_ZEN_API_KEY",
       url: "https://opencode.ai/auth",
@@ -298,7 +298,7 @@ export const PROVIDERS = {
     {
       id: "opencode-go",
       name: "OpenCode Go",
-      desc: "Subscription access to coding models",
+      desc: "Падпісны доступ да мадэляў для кадавання",
       tag: "",
       envKey: "OPENCODE_GO_API_KEY",
       url: "https://opencode.ai/auth",

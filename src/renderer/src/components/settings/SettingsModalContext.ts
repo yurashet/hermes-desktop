@@ -31,7 +31,7 @@ export function useSettingsModal(): SettingsModalContextValue {
   const ctx = useContext(SettingsModalContext);
   if (!ctx) {
     throw new Error(
-      "useSettingsModal must be used within a SettingsModalProvider",
+      "useSettingsModal павінен выкарыстоўвацца ўнутры SettingsModalProvider",
     );
   }
   return ctx;

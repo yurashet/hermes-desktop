@@ -112,7 +112,7 @@ export function useVoiceInput(
         else if (isFinal) setError(localizeDefinition("No speech detected."));
       } catch (e) {
         // Interim failures are transient — only surface the final one.
-        if (isFinal) setError((e as Error).message || "Transcription failed.");
+        if (isFinal) setError((e as Error).message || "Транскрыпцыя не ўдалася.");
       } finally {
         inFlightRef.current = false;
       }

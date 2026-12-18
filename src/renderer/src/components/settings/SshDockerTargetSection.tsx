@@ -270,7 +270,7 @@ export default function SshDockerTargetSection({
                 </button>
                 <div className="settings-field-hint">
                   {t("settings.sshDockerSetupHint", {
-                    user: draft.username.trim() || "the SSH user",
+                    user: draft.username.trim() || "карыстальнік SSH",
                   })}
                 </div>
               </div>

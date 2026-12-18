@@ -120,7 +120,7 @@ export default function ConnectionPane(): React.JSX.Element {
             disabled={connectionStatusesLoading}
             onClick={() => void refreshConnectionStatuses()}
           >
-            {connectionStatusesLoading ? "Checking…" : "Refresh status"}
+            {connectionStatusesLoading ? "Checking…" : "Абнавіць статус"}
           </button>
         </div>
         <div className="settings-field-hint">

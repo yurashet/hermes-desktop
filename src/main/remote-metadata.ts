@@ -74,7 +74,7 @@ function remoteRecord(
     );
     req.on("error", reject);
     req.setTimeout(30_000, () => {
-      req.destroy(new Error("Timed out connecting to remote Hermes dashboard"));
+      req.destroy(new Error("Скончыўся час чакання падключэння да аддаленай панэлі Hermes"));
     });
     req.end();
   });

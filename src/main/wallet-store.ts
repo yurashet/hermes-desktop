@@ -14,8 +14,8 @@ import { isValidProfileName, profileHome, safeWriteFile } from "./utils";
 
 const WALLET_FILE = "wallets.json";
 const MAX_WALLETS_PER_PROFILE = 10;
-const DEFAULT_WALLET_NAME = "Base wallet";
-const GENERIC_CREATE_ERROR = "Couldn't add wallet for this profile.";
+const DEFAULT_WALLET_NAME = "Базавы кашалёк";
+const GENERIC_CREATE_ERROR = "Не ўдалося дадаць кашалёк для гэтага профілю.";
 
 interface StoredWallet extends ProfileWallet {
   encryptedRecoveryPhrase: string;
@@ -54,7 +54,7 @@ function randomEntropyHex(bytes = 16): string {
 
 function encryptRecoveryPhrase(phrase: string): string {
   if (!safeStorage.isEncryptionAvailable()) {
-    throw new Error("Secure wallet storage is not available on this device.");
+    throw new Error("Бяспечнае захоўванне кашалька недаступна на гэтай прыладзе.");
   }
   return safeStorage.encryptString(phrase).toString("base64");
 }
@@ -94,7 +94,7 @@ function validateProfile(profile?: string): string | undefined {
   const normalized =
     profile === "" || profile === "default" ? undefined : profile;
   if (normalized !== undefined && !isValidProfileName(normalized)) {
-    throw new Error("Invalid profile name.");
+    throw new Error("Няправільная назва профілю.");
   }
   return normalized;
 }
@@ -163,7 +163,7 @@ export function importWallet(input: ImportWalletInput): WalletMutationResult {
   try {
     wallet = Wallet.fromPhrase(recoveryPhrase);
   } catch {
-    return { success: false, error: "Enter a valid recovery phrase." };
+    return { success: false, error: "Увядзіце сапраўдную фразу аднаўлення." };
   }
 
   try {
@@ -177,7 +177,7 @@ export function importWallet(input: ImportWalletInput): WalletMutationResult {
           existing.address.toLowerCase() === wallet.address.toLowerCase(),
       )
     ) {
-      return { success: false, error: "This wallet is already added." };
+      return { success: false, error: "Гэты кашалёк ужо дададзены." };
     }
 
     const stored: StoredWallet = {
@@ -214,7 +214,7 @@ export function renameWallet(
     const normalizedProfile = validateProfile(profile);
     const data = readWalletFile(normalizedProfile);
     const wallet = data.wallets.find((item) => item.id === id);
-    if (!wallet) return { success: false, error: "Wallet not found." };
+    if (!wallet) return { success: false, error: "Кашалёк не знойдзены." };
     wallet.name = normalizeName(name);
     writeWalletFile(normalizedProfile, data);
     return { success: true };
@@ -232,7 +232,7 @@ export function deleteWallet(
     const data = readWalletFile(normalizedProfile);
     const nextWallets = data.wallets.filter((wallet) => wallet.id !== id);
     if (nextWallets.length === data.wallets.length) {
-      return { success: false, error: "Wallet not found." };
+      return { success: false, error: "Кашалёк не знойдзены." };
     }
     writeWalletFile(normalizedProfile, { ...data, wallets: nextWallets });
     return { success: true };

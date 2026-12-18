@@ -18,7 +18,7 @@ export function providerTargetRevision(connection: ConnectionConfig): string {
   const owner = origin(connection.remoteUrl);
   if (connection.mode === "remote" && (authChanges.get(owner) || 0) > 0) {
     throw new Error(
-      "Remote sign-in is changing; wait for it to finish, then reload.",
+      "Аддалены ўваход змяняецца; пачакайце завяршэння, затым перазагрузіце.",
     );
   }
   return createHmac("sha256", revisionSecret)

@@ -32,7 +32,7 @@ export function captureProfileEditorTarget(
 ): ProfileEditorTarget {
   const active = getActiveConnection();
   if (connectionId && connectionId !== active.connectionId)
-    throw new Error("The editor connection is no longer selected.");
+    throw new Error("Падключэнне рэдактара больш не выбрана.");
   const connection = getConnectionConfig(active.connectionId);
   const selectedProfile =
     profile?.trim() ||
@@ -58,19 +58,19 @@ export function resolveProfileEditorTarget(
     !target.profile ||
     typeof target.scopeToken !== "string"
   )
-    throw new Error("Invalid editor target.");
+    throw new Error("Няправільная мэта рэдактара.");
   const active = getActiveConnection();
   if (
     target.connectionId !== active.connectionId ||
     (profile !== undefined && (profile.trim() || "default") !== target.profile)
   )
-    throw new Error("The editor target changed; reload before editing.");
+    throw new Error("Мэта рэдактара змянілася; перазагрузіце перад рэдагаваннем.");
   const connection = structuredClone(getConnectionConfig(target.connectionId));
   if (
     target.mode !== connection.mode ||
     target.scopeToken !==
       scopeToken(target.connectionId, target.profile, connection)
   )
-    throw new Error("The editor configuration changed; reload before editing.");
+    throw new Error("Канфігурацыя рэдактара змянілася; перазагрузіце перад рэдагаваннем.");
   return { connection, profile: target.profile };
 }

@@ -101,7 +101,7 @@ async function readGatewayStatus(
     timeoutMs,
   );
   if (typeof status?.gateway_running !== "boolean") {
-    throw new Error("Remote gateway status did not include gateway_running.");
+    throw new Error("Статус аддаленага шлюза не ўключыў gateway_running.");
   }
   return status;
 }
@@ -122,7 +122,7 @@ async function operationComplete(
   const { connection, profile, action, pid, before } = operation;
   if (pid === undefined)
     throw new Error(
-      `Remote gateway ${action} admission could not be confirmed. Lifecycle controls remain blocked because the accepted action PID is unknown.`,
+      `Не ўдалося пацвердзіць ${action} аддаленага шлюза. Кіраванне жыццёвым цыклам застаецца заблакаваным, бо PID прынятага дзеяння невядомы.`,
     );
   const command = await gatewayJson<ActionStatus>(
     connection,
@@ -132,7 +132,7 @@ async function operationComplete(
   );
   if (command?.pid !== pid) {
     throw new Error(
-      `Remote gateway ${action} action was replaced; completion cannot be confirmed.`,
+      `Дзеянне ${action} аддаленага шлюза было заменена; завяршэнне не можа быць пацверджана.`,
     );
   }
   if (
@@ -140,12 +140,12 @@ async function operationComplete(
     (!command.running && !Number.isInteger(command.exit_code))
   ) {
     throw new Error(
-      `Remote gateway ${action} did not return a completed action result.`,
+      `Аддалены шлюз ${action} не вярнуў завершаны вынік дзеяння.`,
     );
   }
   if (!command.running && command.exit_code !== 0) {
     throw new GatewayCommandFailedError(
-      `Remote gateway ${action} failed (exit ${command.exit_code}).`,
+      `${action} аддаленага шлюза не ўдалося (выхад ${command.exit_code}).`,
     );
   }
   const status = await readGatewayStatus(connection, profile, timeoutMs);
@@ -220,7 +220,7 @@ async function commandStatus(
 
 function serverCommandPending(status: ActionStatus): boolean {
   if (typeof status?.running !== "boolean")
-    throw new Error("Remote gateway action status did not include running.");
+    throw new Error("Статус дзеяння аддаленага шлюза не ўключыў running.");
   if (status.running) return true;
   if (status.pid === null && status.exit_code === null) return false;
   if (
@@ -229,7 +229,7 @@ function serverCommandPending(status: ActionStatus): boolean {
     status.pid <= 0
   )
     throw new Error(
-      "Remote gateway action status did not include a valid PID.",
+      "Статус дзеяння аддаленага шлюза не ўключыў сапраўдны PID.",
     );
   return !Number.isInteger(status.exit_code);
 }
@@ -256,7 +256,7 @@ async function spawnGatewayAction(
   if (pendingActions.has(key))
     return {
       success: false,
-      error: "A gateway command is already pending for this remote profile.",
+      error: "Каманда шлюза ўжо чакае выканання для гэтага аддаленага профілю.",
       failureKind: "unconfirmed",
     };
   // Reserve before the asynchronous preflight so concurrent desktop requests
@@ -268,7 +268,7 @@ async function spawnGatewayAction(
     if (operation) {
       if (!(await operationComplete(operation)))
         throw new Error(
-          "A gateway command is still awaiting completion for this remote profile.",
+          "Каманда шлюза ўсё яшчэ чакае завяршэння для гэтага аддаленага профілю.",
         );
       unconfirmedOperations.delete(key);
     }
@@ -279,7 +279,7 @@ async function spawnGatewayAction(
       );
       if (serverCommandPending(status))
         throw new Error(
-          "A server gateway command is already pending. Refresh status after it completes.",
+          "Каманда шлюза сервера ўжо чакае выканання. Абнавіце статус пасля яе завяршэння.",
         );
     }
     const before = await readGatewayStatus(connection, profile);
@@ -324,7 +324,7 @@ async function spawnGatewayAction(
       (result.pid ?? 0) <= 0
     )
       throw new Error(
-        `Remote gateway ${action} did not return a trackable action.`,
+        `Аддалены шлюз ${action} не вярнуў дзеянне, якое можна адсочваць.`,
       );
     accepted.pid = result.pid;
     const deadline = Date.now() + COMPLETION_TIMEOUT_MS;
@@ -346,7 +346,7 @@ async function spawnGatewayAction(
       );
     }
     throw new Error(
-      `Remote gateway ${action} completion could not be confirmed. The server may still be processing the command. Refresh status to check completion.`,
+      `Не ўдалося пацвердзіць завяршэнне ${action} аддаленага шлюза. Сервер магчыма яшчэ апрацоўвае каманду. Абнавіце статус, каб праверыць завяршэнне.`,
     );
   } catch (err) {
     if (err instanceof GatewayCommandFailedError)

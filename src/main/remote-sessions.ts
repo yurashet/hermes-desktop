@@ -47,7 +47,7 @@ export function remoteRequestJson<T>(
   if ("mode" in config) {
     if (config.mode !== "remote") {
       throw new Error(
-        "Remote dashboard API is available only in direct Remote mode.",
+        "API аддаленай панэлі даступны толькі ў рэжыме прамога аддаленага падключэння.",
       );
     }
     if (config.remoteAuthMode === "oauth") {
@@ -60,7 +60,7 @@ export function remoteRequestJson<T>(
 
   const token = config.apiKey.trim();
   if (!token)
-    throw new Error("Remote Hermes dashboard token is not configured.");
+    throw new Error("Токен аддаленай панэлі Hermes не наладжаны.");
 
   return new Promise((resolve, reject) => {
     const parsed = new URL(dashboardApiUrl(config, path));
@@ -104,7 +104,7 @@ export function remoteRequestJson<T>(
           } catch {
             reject(
               new Error(
-                `Invalid JSON from ${parsed.toString()} (status ${
+                `Няправільны JSON ад ${parsed.toString()} (статус ${
                   res.statusCode
                 }): ${text.slice(0, 200)}`,
               ),
@@ -117,9 +117,9 @@ export function remoteRequestJson<T>(
     req.setTimeout(options.timeoutMs ?? 15_000, () => {
       req.destroy(
         new Error(
-          `Timed out connecting to remote Hermes dashboard after ${
+          `Скончыўся час чакання падключэння да аддаленага дашборда Hermes пасля ${
             options.timeoutMs ?? 15_000
-          }ms`,
+          } мс`,
         ),
       );
     });

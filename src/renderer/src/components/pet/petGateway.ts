@@ -19,7 +19,7 @@ export async function openPetGateway(
   const assertCurrent = (): void => {
     if (changed)
       throw new Error(
-        "Pet connection changed; retry on the current connection",
+        "Падключэнне Pet зменена; паўтарыць на бягучым падключэнні",
       );
   };
   try {
@@ -27,7 +27,7 @@ export async function openPetGateway(
     assertCurrent();
     if (!status.running || !status.connection) {
       throw new Error(
-        status.error || "Pet gateway is unavailable on this connection",
+        status.error || "Шлюз Pet недаступны на гэтым падключэнні",
       );
     }
     // OAuth tickets are single-use; never share the URL with the chat socket.
@@ -35,7 +35,7 @@ export async function openPetGateway(
       ? await window.hermesAPI.freshDashboardWsUrl(profile, connectionId)
       : status.connection.wsUrl;
     assertCurrent();
-    if (!url) throw new Error("Pet gateway WebSocket URL is unavailable");
+    if (!url) throw new Error("URL WebSocket шлюза Pet недаступны");
     await client.connect(url);
     assertCurrent();
     return client;

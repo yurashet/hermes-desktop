@@ -24,7 +24,7 @@ const authSnapshots = new WeakMap<ConnectionConfig, string>();
 function capture(connection?: ConnectionConfig): ConnectionConfig {
   const current = connection ?? getConnectionConfig();
   if (current.mode !== "remote") {
-    throw new Error("Remote providers require a direct Remote connection.");
+    throw new Error("Аддаленыя правайдэры патрабуюць прамога аддаленага падключэння.");
   }
   const captured = { ...current, ssh: { ...current.ssh } };
   authSnapshots.set(captured, providerTargetRevision(captured));
@@ -39,7 +39,7 @@ async function providerRequest<T>(
   const revision = authSnapshots.get(connection);
   const assertAuth = (): void => {
     if (revision !== providerTargetRevision(connection))
-      throw new Error("Remote authentication changed; reload and retry.");
+      throw new Error("Аўтэнтыфікацыя аддаленага падключэння змянілася; перазагрузіце і паўтарыце.");
   };
   assertAuth();
   const authMode =
@@ -77,7 +77,7 @@ function requireDefaultPoolProfile(profile?: string): void {
   // pretend that a named-profile query protects another profile's accounts.
   if (profile && profile !== "default") {
     throw new Error(
-      "Remote credential pools are available only for the default profile; this server API does not support profile-scoped pool operations.",
+      "Аддаленыя пулы ўліковых даных даступныя толькі для прадвызначанага профілю; гэты API сервера не падтрымлівае аперацыі з пуламі ў межах профілю.",
     );
   }
 }
@@ -93,7 +93,7 @@ export async function remoteGetEnv(
     profileQuery("/api/env", profile),
   );
   if (!rows || typeof rows !== "object" || Array.isArray(rows)) {
-    throw new Error("Remote environment response was invalid.");
+    throw new Error("Адказ аддаленага асяроддзя быў няправільным.");
   }
   const env: Record<string, string> = {};
   const previews = new Map<string, string>();
@@ -123,7 +123,7 @@ export async function remoteSetEnv(
     )
   ) {
     throw new Error(
-      "Display-only credential previews cannot be saved as keys.",
+      "Папярэднія прагляды ўліковых даных толькі для адлюстравання нельга захаваць як ключы.",
     );
   }
   if (!value) {
@@ -154,7 +154,7 @@ async function listPool(
     providers: Array<{ provider: string; entries: PoolEntry[] }>;
   }>(conn, profileQuery("/api/credentials/pool", profile));
   if (!Array.isArray(data?.providers)) {
-    throw new Error("Remote credential pool response was invalid.");
+    throw new Error("Адказ аддаленага пула ўліковых даных быў няправільным.");
   }
   return Object.fromEntries(
     data.providers.map((provider) => [
@@ -206,7 +206,7 @@ export async function remoteSetCredentialPool(
   // A fresh ID lookup followed by an index-only DELETE still races another
   // client. The Agent must atomically compare the chosen ID before removing it.
   throw new Error(
-    "Remote credential removal is unavailable in this server API. Remove the selected account in the server dashboard.",
+    "Выдаленне аддаленых уліковых даных недаступнае ў гэтым API сервера. Выдаліце абраны акаўнт у панэлі сервера.",
   );
 }
 

@@ -14,32 +14,32 @@ interface Suggestion {
 const SUGGESTIONS: Suggestion[] = [
   {
     i18nKey: "chat.suggestionSearch",
-    text: "Search the web for today's top tech news",
+    text: "Знайдзі ў інтэрнэце галоўныя тэхнічныя навіны дня",
     Icon: Search,
   },
   {
     i18nKey: "chat.suggestionReminder",
-    text: "Set a reminder to check emails every day at 9 AM",
+    text: "Усталюй нагадванне правяраць пошту кожны дзень у 9 раніцы",
     Icon: Bell,
   },
   {
     i18nKey: "chat.suggestionEmail",
-    text: "Read my latest emails and summarize them",
+    text: "Прачытай мае апошнія лісты і падсумуй іх",
     Icon: Mail,
   },
   {
     i18nKey: "chat.suggestionScript",
-    text: "Write a Python script to rename all files in a folder",
+    text: "Напішы Python-скрыпт для перайменавання ўсіх файлаў у папцы",
     Icon: Code,
   },
   {
     i18nKey: "chat.suggestionSchedule",
-    text: "Schedule a cron job to back up my database every night",
+    text: "Запланіруй cron-заданне для рэзервовага капіравання базы даных кожную ноч",
     Icon: Clock,
   },
   {
     i18nKey: "chat.suggestionAnalyze",
-    text: "Analyze this CSV file and show key insights",
+    text: "Прааналізуй гэты CSV-файл і пакажы ключавыя высновы",
     Icon: ChartLine,
   },
 ];

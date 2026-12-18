@@ -54,7 +54,7 @@ export async function startOfficeStack(
       return {
         success: false,
         error:
-          "Office started but did not become ready in time. Check Office logs and try again.",
+          "Office запусціўся, але не стаў гатовым своечасова. Праверце логі Office і паспрабуйце зноў.",
       };
     }
 

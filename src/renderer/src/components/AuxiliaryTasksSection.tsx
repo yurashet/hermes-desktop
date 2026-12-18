@@ -283,7 +283,7 @@ function AuxiliaryTasksSection({
                         type="text"
                         value={auxFormModel}
                         onChange={(e) => setAuxFormModel(e.target.value)}
-                        placeholder="e.g. gpt-4o-mini"
+                        placeholder="напр. gpt-4o-mini"
                         list={
                           auxDiscovery.models.length > 0
                             ? auxDiscoveryListId

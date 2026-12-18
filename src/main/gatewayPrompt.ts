@@ -76,7 +76,7 @@ export async function promptSecretValue(
     heading: envVar
       ? be()
         ? `Hermes патрабуе значэнне для ${envVar}`
-        : `Hermes needs a value for ${envVar}`
+        : `Hermes патрабуе значэнне для ${envVar}`
       : localizeDefinition("Hermes needs a secret value"),
     signal,
   });

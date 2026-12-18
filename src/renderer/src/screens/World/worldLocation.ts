@@ -70,7 +70,7 @@ export async function readApproximateLocation(
     credentials: "omit",
     signal: AbortSignal.any([signal, AbortSignal.timeout(NETWORK_TIMEOUT_MS)]),
   });
-  if (!response.ok) throw new Error("Approximate location is unavailable.");
+  if (!response.ok) throw new Error("Прыблізнае месцазнаходжанне недаступнае.");
 
   const data = (await response.json()) as Record<string, unknown> | null;
   const longitude =
@@ -87,7 +87,7 @@ export async function readApproximateLocation(
     !Number.isFinite(latitude) ||
     Math.abs(latitude) > 90
   ) {
-    throw new Error("Approximate location coordinates are unavailable.");
+    throw new Error("Каардынаты прыблізнага месцазнаходжання недаступныя.");
   }
 
   const accuracyKm = Number(data?.accuracy);

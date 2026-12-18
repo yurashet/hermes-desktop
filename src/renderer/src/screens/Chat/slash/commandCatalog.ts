@@ -39,11 +39,11 @@ function registerAlias(
   if (!aliasKey) throw new Error("Slash command alias cannot be empty");
   if (!byName.has(targetKey)) {
     throw new Error(
-      `Slash alias /${aliasKey} targets unknown command /${targetKey}`,
+      `Псеўданім слэш-каманды /${aliasKey} спасылаецца на невядомую каманду /${targetKey}`,
     );
   }
   if (byName.has(aliasKey) || aliases.has(aliasKey)) {
-    throw new Error(`Duplicate slash command alias: /${aliasKey}`);
+    throw new Error(`Дубліраваны псеўданім слэш-каманды: /${aliasKey}`);
   }
   aliases.set(aliasKey, targetKey);
 }
@@ -167,7 +167,7 @@ export function reconcileSlashCatalog({
     )
     .map(([alias]) => ({
       name: alias,
-      description: `Hermes Agent command /${alias}`,
+      description: `Каманда Hermes Agent /${alias}`,
       category: "Hermes Agent",
       source: "agent",
       target: "agent",

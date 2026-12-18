@@ -2,8 +2,8 @@ import type { ModelCommandFormatter, SlashCommandDefinition } from "./types";
 
 const formatExplainSelection: ModelCommandFormatter = async (input) => ({
   content: [
-    "Explain the following content clearly.",
-    input.args && `Additional instructions:\n${input.args}`,
+    "Растлумач наступны змест зразумела.",
+    input.args && `Дадатковыя інструкцыі:\\n${input.args}`,
     input.selectedText && `Content:\n${input.selectedText}`,
   ]
     .filter(Boolean)
@@ -123,7 +123,7 @@ export const LOCAL_DESKTOP_SLASH_COMMANDS: SlashCommandDefinition[] =
         ? { type: "handled" as const }
         : {
             type: "error" as const,
-            message: `Desktop command /${input.name} is unavailable`,
+            message: `Каманда Desktop /${input.name} недаступная`,
           };
     },
   }));

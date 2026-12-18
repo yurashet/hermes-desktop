@@ -286,7 +286,7 @@ export function buildOfficeEnv(opts: {
 }): string {
   const adapterPort = opts.adapterPort ?? adapterPortFromWsUrl(opts.url);
   return [
-    "# Auto-configured by Hermes One",
+    "# Аўтаматычна наладжана Hermes One",
     `PORT=${opts.port}`,
     `HOST=127.0.0.1`,
     `NEXT_PUBLIC_GATEWAY_URL=${opts.url}`,
@@ -707,7 +707,7 @@ export async function setupClaw3d(
   const cloned = existsSync(join(HERMES_OFFICE_DIR, "package.json"));
 
   if (!cloned) {
-    emit(1, "Cloning Claw3D repository...", "Cloning from GitHub...\n");
+    emit(1, "Кланаванне рэпазіторыя Claw3D...", "Кланаванне з GitHub...\n");
     await new Promise<void>((resolve, reject) => {
       const gitClone = createCommandInvocation(git, [
         "clone",
@@ -723,15 +723,15 @@ export async function setupClaw3d(
       });
 
       proc.stdout?.on("data", (data: Buffer) => {
-        emit(1, "Cloning Claw3D repository...", stripAnsi(data.toString()));
+        emit(1, "Кланаванне рэпазіторыя Claw3D...", stripAnsi(data.toString()));
       });
       proc.stderr?.on("data", (data: Buffer) => {
-        emit(1, "Cloning Claw3D repository...", stripAnsi(data.toString()));
+        emit(1, "Кланаванне рэпазіторыя Claw3D...", stripAnsi(data.toString()));
       });
 
       proc.on("close", (code) => {
         if (code === 0) {
-          emit(1, "Cloning Claw3D repository...", "Clone complete.\n");
+          emit(1, "Кланаванне рэпазіторыя Claw3D...", "Кланаванне завершана.\n");
           resolve();
         } else {
           reject(new Error(`git clone failed (exit code ${code})`));
@@ -744,8 +744,8 @@ export async function setupClaw3d(
   } else {
     emit(
       1,
-      "Claw3D already cloned",
-      "Repository already exists, pulling latest...\n",
+      "Claw3D ужо скланаваны",
+      "Рэпазіторый ужо існуе, атрыманне апошніх змен...\n",
     );
     await new Promise<void>((resolve) => {
       const gitPull = createCommandInvocation(git, ["pull", "--ff-only"]);
@@ -758,10 +758,10 @@ export async function setupClaw3d(
       });
 
       proc.stdout?.on("data", (data: Buffer) => {
-        emit(1, "Updating Claw3D...", stripAnsi(data.toString()));
+        emit(1, "Абнаўленне Claw3D...", stripAnsi(data.toString()));
       });
       proc.stderr?.on("data", (data: Buffer) => {
-        emit(1, "Updating Claw3D...", stripAnsi(data.toString()));
+        emit(1, "Абнаўленне Claw3D...", stripAnsi(data.toString()));
       });
 
       proc.on("close", (code) => {
@@ -773,7 +773,7 @@ export async function setupClaw3d(
   }
 
   // Step 2: npm install
-  emit(2, "Installing dependencies...", "Running npm install...\n");
+  emit(2, "Усталяванне залежнасцей...", "Выкананне npm install...\n");
   const npm = createNpmCommandInvocation(findNpm(env.PATH), ["install"]);
 
   await new Promise<void>((resolve, reject) => {
@@ -786,18 +786,18 @@ export async function setupClaw3d(
     });
 
     proc.stdout?.on("data", (data: Buffer) => {
-      emit(2, "Installing dependencies...", stripAnsi(data.toString()));
+      emit(2, "Усталяванне залежнасцей...", stripAnsi(data.toString()));
     });
     proc.stderr?.on("data", (data: Buffer) => {
-      emit(2, "Installing dependencies...", stripAnsi(data.toString()));
+      emit(2, "Усталяванне залежнасцей...", stripAnsi(data.toString()));
     });
 
     proc.on("close", (code) => {
       if (code === 0) {
         emit(
           2,
-          "Installing dependencies...",
-          "Dependencies installed successfully.\n",
+          "Усталяванне залежнасцей...",
+          "Залежнасці паспяхова ўсталяваны.\n",
         );
         resolve();
       } else {
@@ -911,7 +911,7 @@ export function startDevServer(): boolean {
 
   proc.on("close", (code) => {
     if (code && code !== 0 && !devServerError) {
-      devServerError = `Dev server exited with code ${code}. Check if port ${port} is available.`;
+      devServerError = `Сервер распрацоўкі завершыўся з кодам ${code}. Праверце, ці даступны порт ${port}.`;
     }
     devServerProcess = null;
     cleanupPid(DEV_PID_FILE);
@@ -1033,7 +1033,7 @@ export function startAll(profile?: string): {
   if (!existsSync(join(HERMES_OFFICE_DIR, "node_modules"))) {
     return {
       success: false,
-      error: "Claw3D is not installed. Please install it first.",
+      error: "Claw3D не ўсталяваны. Калі ласка, спачатку ўсталюйце яго.",
     };
   }
 
@@ -1049,14 +1049,14 @@ export function startAll(profile?: string): {
   if (!devOk) {
     return {
       success: false,
-      error: `Failed to start dev server on port ${port}`,
+      error: `Не ўдалося запусціць сервер распрацоўкі на порце ${port}`,
     };
   }
 
   // Start adapter
   const adapterOk = startAdapter();
   if (!adapterOk) {
-    return { success: false, error: "Failed to start Hermes adapter" };
+    return { success: false, error: "Не ўдалося запусціць адаптар Hermes" };
   }
 
   return { success: true };

@@ -706,7 +706,7 @@ export function runHermesDoctor(): string {
     return stripAnsi(output.toString());
   } catch (err) {
     const stderr = (err as { stderr?: Buffer }).stderr?.toString() || "";
-    return stripAnsi(stderr) || "Doctor check failed.";
+    return stripAnsi(stderr) || "Праверка Doctor не ўдалася.";
   }
 }
 
@@ -799,15 +799,15 @@ export async function runClawMigrate(
 
     proc.on("close", (code) => {
       if (code === 0) {
-        emit("\nMigration complete!\n");
+        emit("\nМіграцыя завершана!\n");
         resolve();
       } else {
-        reject(new Error(`Migration failed (exit code ${code}).`));
+        reject(new Error(`Не ўдалося выканаць міграцыю (код выхаду ${code}).`));
       }
     });
 
     proc.on("error", (err) => {
-      reject(new Error(`Failed to run migration: ${err.message}`));
+      reject(new Error(`Не ўдалося запусціць міграцыю: ${err.message}`));
     });
   });
 }
@@ -832,7 +832,7 @@ export async function runHermesUpdate(
     });
   }
 
-  emit("Running hermes update...\n");
+  emit("Выкананне hermes update...\n");
 
   return new Promise((resolve, reject) => {
     const proc = spawn(HERMES_PYTHON, hermesCliArgs(["update"]), {
@@ -863,20 +863,20 @@ export async function runHermesUpdate(
           reject(
             new Error(
               hermesRuntime.error ||
-                "The updated Hermes runtime is incomplete. Repair Hermes Agent and retry.",
+                "Абноўленае асяроддзе выканання Hermes няпоўнае. Аднавіце Hermes Agent і паўтарыце спробу.",
             ),
           );
           return;
         }
-        emit("\nUpdate command finished.\n");
+        emit("\nКаманда абнаўлення завершана.\n");
         resolve();
       } else {
-        reject(new Error(`Update failed (exit code ${code}).`));
+        reject(new Error(`Не ўдалося выканаць абнаўленне (код выхаду ${code}).`));
       }
     });
 
     proc.on("error", (err) => {
-      reject(new Error(`Failed to run update: ${err.message}`));
+      reject(new Error(`Не ўдалося запусціць абнаўленне: ${err.message}`));
     });
   });
 }
@@ -972,7 +972,7 @@ export async function runInstall(
     });
   }
 
-  emit("Running official Hermes install script...\n");
+  emit("Выкананне афіцыйнага скрыпта ўсталявання Hermes...\n");
 
   if (IS_WINDOWS) {
     return runInstallWindows(emit);
@@ -982,19 +982,19 @@ export async function runInstall(
   // before install.sh runs. Playwright's `install --with-deps` later invokes
   // `sudo apt-get` from a subprocess with no TTY — without a warm cache it
   // hangs forever waiting on stdin. See issues #104 and #109.
-  emit("→ Checking administrator access...\n");
+  emit("→ Праверка доступу адміністратара...\n");
   const sudoPrecache = await precacheSudoCredentials(parentWindow ?? null);
   if (sudoPrecache.cancelled) {
     throw new Error(
-      "Installation cancelled: administrator password is required to install browser libraries.",
+      "Усталяванне скасавана: патрабуецца пароль адміністратара для ўсталявання бібліятэк браўзера.",
     );
   }
   if (!sudoPrecache.ok) {
     emit(
-      "⚠ Administrator password was not accepted. Continuing without — install may stall at the browser dependency step.\n",
+      "⚠ Пароль адміністратара не быў прыняты. Працяг без яго — усталяванне можа спыніцца на этапе залежнасцей браўзера.\n",
     );
   } else {
-    emit("✓ Administrator access granted\n");
+    emit("✓ Доступ адміністратара атрыманы\n");
   }
 
   // Keep the legacy askpass bridge as a fallback for any sudo call that
@@ -1050,7 +1050,7 @@ export async function runInstall(
         if (code === INSTALLER_VERIFICATION_FAILED) {
           reject(
             new Error(
-              "Installer download or checksum verification failed. Installation was not run.",
+              "Не ўдалося спампаваць усталёўшчык або праверыць кантрольную суму. Усталяванне не было запушчана.",
             ),
           );
           return;
@@ -1061,12 +1061,12 @@ export async function runInstall(
             reject(
               new Error(
                 hermesRuntime.error ||
-                  "The installer finished without a usable Hermes runtime. Check the installation log and retry.",
+                  "Усталёўшчык завяршыўся без працуючага асяроддзя Hermes. Праверце журнал усталявання і паўтарыце спробу.",
               ),
             );
             return;
           }
-          emit("\nInstallation complete!\n");
+          emit("\nУсталяванне завершана!\n");
           resolve();
         } else {
           // The install script can exit non-zero due to benign issues
@@ -1074,7 +1074,7 @@ export async function runInstall(
           // If Hermes is actually installed and working, treat as success.
           if (existsSync(HERMES_PYTHON) && existsSync(HERMES_SCRIPT)) {
             emit(
-              "\nInstall script exited with warnings, but Hermes is installed successfully.\n",
+              "\nСкрыпт усталявання завершыўся з папярэджаннямі, але Hermes паспяхова ўсталяваны.\n",
             );
             resolve();
           } else {
@@ -1085,7 +1085,7 @@ export async function runInstall(
       });
 
       proc.on("error", (err) => {
-        reject(new Error(`Failed to start installer: ${err.message}`));
+        reject(new Error(`Не ўдалося запусціць усталёўшчык: ${err.message}`));
       });
     });
   } finally {
@@ -1155,7 +1155,7 @@ async function runInstallWindows(emit: (t: string) => void): Promise<void> {
     writeFileSync(wrapperPath, `\uFEFF${wrapperScript}`, { encoding: "utf8" });
   } catch (err) {
     throw new Error(
-      `Failed to stage Windows installer: ${(err as Error).message}`,
+      `Не ўдалося падрыхтаваць усталёўшчык Windows: ${(err as Error).message}`,
     );
   }
 
@@ -1208,19 +1208,19 @@ async function runInstallWindows(emit: (t: string) => void): Promise<void> {
           reject(
             new Error(
               hermesRuntime.error ||
-                "The installer finished without a usable Hermes runtime. Check the installation log and retry.",
+                "Усталёўшчык завяршыўся без працуючага асяроддзя Hermes. Праверце журнал усталявання і паўтарыце спробу.",
             ),
           );
           return;
         }
-        emit("\nInstallation complete!\n");
+        emit("\nУсталяванне завершана!\n");
         resolve();
         return;
       }
       if (code === INSTALLER_VERIFICATION_FAILED) {
         reject(
           new Error(
-            "Installer download or checksum verification failed. Installation was not run.",
+            "Не ўдалося спампаваць усталёўшчык або праверыць кантрольную суму. Усталяванне не было запушчана.",
           ),
         );
         return;
@@ -1228,7 +1228,7 @@ async function runInstallWindows(emit: (t: string) => void): Promise<void> {
       // Same tolerance as the bash path: if the binary tree exists, count it.
       if (existsSync(HERMES_PYTHON) && existsSync(HERMES_SCRIPT)) {
         emit(
-          "\nInstall script exited with warnings, but Hermes is installed successfully.\n",
+          "\nСкрыпт усталявання завершыўся з папярэджаннямі, але Hermes паспяхова ўсталяваны.\n",
         );
         resolve();
       } else {
@@ -1245,9 +1245,9 @@ async function runInstallWindows(emit: (t: string) => void): Promise<void> {
       // Most common failure: PowerShell is missing or blocked by policy.
       const hint =
         (err as NodeJS.ErrnoException).code === "ENOENT"
-          ? " PowerShell was not found. Reinstall Windows PowerShell or run the installer manually from a terminal."
+          ? " PowerShell не знойдзены. Пераўсталюйце Windows PowerShell або запусціце усталёўшчык уручную з тэрмінала."
           : "";
-      reject(new Error(`Failed to start installer: ${err.message}.${hint}`));
+      reject(new Error(`Не ўдалося запусціць усталёўшчык: ${err.message}.${hint}`));
     });
   });
 }

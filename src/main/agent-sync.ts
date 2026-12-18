@@ -183,7 +183,7 @@ export function buildPushBody(
           body.model = values.config.model;
           body.provider = values.config.provider || "auto";
         } else {
-          skipped.push("model is not configured locally — config not pushed");
+          skipped.push("мадэль не наладжана лакальна — канфігурацыя не адпраўлена");
         }
         break;
     }
@@ -248,11 +248,11 @@ function readSyncState(
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
     if (strict)
       throw new Error(
-        "Could not read this profile's cloud link; profile was not deleted.",
+        "Не ўдалося прачытаць воблачную спасылку гэтага профілю; профіль не быў выдалены.",
       );
     // Normal sync retains its legacy recovery by name.
   }
-  if (strict) throw new Error("Invalid cloud link; profile was not deleted.");
+  if (strict) throw new Error("Няправільная воблачная спасылка; профіль не быў выдалены.");
   return null;
 }
 
@@ -392,13 +392,13 @@ function readDeletedLinks(): DeletedLink[] {
             (typeof link.apiUrl === "string" && link.apiUrl.length > 0)),
       )
     ) {
-      throw new Error("Invalid deletion history");
+      throw new Error("Няправільная гісторыя выдалення");
     }
     return data.links;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
     throw new Error(
-      "Could not read cloud sync deletion history. Repair cloud-sync-deleted.json before syncing or deleting profiles.",
+      "Не ўдалося прачытаць гісторыю выдалення воблачнай сінхранізацыі. Аднавіце cloud-sync-deleted.json перад сінхранізацыяй або выдаленнем профіляў.",
     );
   }
 }
@@ -433,7 +433,7 @@ export async function deleteProfileWithSync(
   if (name === "default" || !isValidNamedProfileName(name)) {
     return {
       success: false,
-      error: "Only a valid named profile can be deleted.",
+      error: "Можна выдаліць толькі правільны названы профіль.",
     };
   }
   return withProfileOperation(() => {
@@ -509,17 +509,17 @@ async function applyPull(
     case "color": {
       const result = await setProfileColor(profileName, remote.color);
       if (!result.success)
-        throw new Error(result.error || "Could not sync profile color.");
+        throw new Error(result.error || "Не ўдалося сінхранізаваць колер профілю.");
       break;
     }
     case "soul":
       if (!writeSoul(remote.soul, profileName))
-        throw new Error("Could not sync profile persona.");
+        throw new Error("Не ўдалося сінхранізаваць персону профілю.");
       break;
     case "memory": {
       const result = writeMemoryRaw(remote.memory, profileName);
       if (!result.success)
-        throw new Error(result.error || "Could not sync profile memory.");
+        throw new Error(result.error || "Не ўдалося сінхранізаваць памяць профілю.");
       break;
     }
     case "config": {
@@ -591,7 +591,7 @@ async function runSyncPass(): Promise<AgentSyncResult> {
     if (!res.ok) {
       return finished({
         status: "error",
-        error: `Cloud agents unavailable (HTTP ${res.status}).`,
+        error: `Воблачныя агенты недаступныя (HTTP ${res.status}).`,
         outcomes: [],
       });
     }
@@ -602,7 +602,7 @@ async function runSyncPass(): Promise<AgentSyncResult> {
       return finished({
         status: "error",
         error:
-          "Cloud agents returned an invalid list; profiles were left untouched.",
+          "Воблачныя агенты вярнулі няправільны спіс; профілі засталіся без змен.",
         outcomes: [],
       });
     }
@@ -610,7 +610,7 @@ async function runSyncPass(): Promise<AgentSyncResult> {
   } catch (err) {
     return finished({
       status: "error",
-      error: `Couldn't reach ${account.apiUrl}: ${(err as Error).message}`,
+      error: `Не ўдалося звязацца з ${account.apiUrl}: ${(err as Error).message}`,
       outcomes: [],
     });
   }
@@ -642,7 +642,7 @@ async function runSyncPass(): Promise<AgentSyncResult> {
           agentId: state.agentId,
           action: "skipped",
           warnings: [
-            "Linked to a different Hermes account; left untouched. It resumes syncing when that account signs back in.",
+            "Звязаны з іншым акаўнтам Hermes; застаўся без змен. Сінхранізацыя аднавіцца, калі гэты акаўнт зноў увойдзе.",
           ],
         });
         continue;
@@ -660,7 +660,7 @@ async function runSyncPass(): Promise<AgentSyncResult> {
           agentId: state.agentId,
           action: "unlinked",
           warnings: [
-            "Cloud agent was deleted in the console; this profile is local-only again.",
+            "Воблачны агент быў выдалены ў кансолі; гэты профіль зноў толькі лакальны.",
           ],
         });
       } else {
@@ -673,7 +673,7 @@ async function runSyncPass(): Promise<AgentSyncResult> {
           agentId: state.agentId,
           action: "skipped",
           warnings: [
-            "Cloud agent not found for this account — the link may belong to a previously signed-in account. Left untouched.",
+            "Воблачны агент не знойдзены для гэтага акаўнта — спасылка можа належаць раней уваходнаму акаўнту. Застаўся без змен.",
           ],
         });
       }
@@ -735,7 +735,7 @@ async function runSyncPass(): Promise<AgentSyncResult> {
 
       if (agent.name !== profile.name) {
         warnings.push(
-          `Cloud agent is named "${agent.name}"; the local profile stays "${profile.name}" (renames don't sync).`,
+          `Воблачны агент называецца "${agent.name}"; лакальны профіль застаецца "${profile.name}" (перайменаванні не сінхранізуюцца).`,
         );
       }
 
@@ -753,7 +753,7 @@ async function runSyncPass(): Promise<AgentSyncResult> {
           );
           if (!res.ok) {
             pushedOk = false;
-            warnings.push(`Push failed (HTTP ${res.status}).`);
+            warnings.push(`Адпраўка не ўдалася (HTTP ${res.status}).`);
           }
         }
       }
@@ -818,7 +818,7 @@ async function runSyncPass(): Promise<AgentSyncResult> {
         outcomes.push({
           profile: profile.id,
           action: "error",
-          warnings: [...warnings, `Create failed (HTTP ${res.status}).`],
+          warnings: [...warnings, `Стварэнне не ўдалося (HTTP ${res.status}).`],
         });
         continue;
       }
@@ -866,7 +866,7 @@ async function runSyncPass(): Promise<AgentSyncResult> {
         profile: agent.name,
         agentId: agent.id,
         action: "error",
-        warnings: [...warnings, createRes.error ?? "Profile creation failed."],
+        warnings: [...warnings, createRes.error ?? "Не ўдалося стварыць профіль."],
       });
       continue;
     }

@@ -39,6 +39,6 @@ export function initializeSystemCertificateTrust(
 export const systemCertificateTrust = initializeSystemCertificateTrust();
 if (systemCertificateTrust === "unavailable") {
   console.warn(
-    "[TLS] System certificate trust could not be loaded; existing certificate verification remains enabled.",
+    "[TLS] Не ўдалося загрузіць сістэмнае даверанне сертыфікатаў; праверка сертыфікатаў застаецца ўключанай.",
   );
 }

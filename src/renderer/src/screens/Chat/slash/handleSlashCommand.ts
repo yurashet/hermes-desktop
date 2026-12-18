@@ -25,7 +25,7 @@ export async function handleSlashCommand(
   if (!commandDef) {
     return {
       type: "error",
-      message: `Unknown command: /${parsed.command.name}`,
+      message: `Невядомая каманда: /${parsed.command.name}`,
     };
   }
 
@@ -37,7 +37,7 @@ export async function handleSlashCommand(
   ) {
     return {
       type: "error",
-      message: `/${parsed.command.name} cannot run while the current turn is active`,
+      message: `/${parsed.command.name} не можа выконвацца падчас актыўнага ходу`,
     };
   }
 
@@ -57,7 +57,7 @@ export async function handleSlashCommand(
   ) {
     return {
       type: "error",
-      message: `/${parsed.command.name} does not accept attachments`,
+      message: `/${parsed.command.name} не прымае ўкладанні`,
     };
   }
 

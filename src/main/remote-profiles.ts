@@ -16,12 +16,12 @@ async function profileRequest<T>(
 ): Promise<T> {
   const conn = structuredClone(connection);
   if (conn.mode !== "remote")
-    throw new Error("Remote profiles require a Remote connection.");
+    throw new Error("Аддаленыя профілі патрабуюць аддаленага падключэння.");
   const revision = providerTargetRevision(conn);
   const assertCurrent = (): void => {
     if (providerTargetRevision(conn) !== revision)
       throw new Error(
-        "Remote authentication changed; reload before continuing.",
+        "Аўтэнтыфікацыя аддаленага падключэння змянілася; перазагрузіце перад працягам.",
       );
   };
   const mode =
@@ -57,7 +57,7 @@ async function profileRequest<T>(
       signal: AbortSignal.timeout(30000),
     });
     if (!response.ok)
-      throw new Error(`Remote profiles HTTP ${response.status}`);
+      throw new Error(`HTTP аддаленых профіляў ${response.status}`);
     result = (await response.json()) as T;
   } else {
     result = await remoteDashboardRequestJson<T>(
@@ -114,7 +114,7 @@ export async function remoteListProfiles(
     !Array.isArray(data?.profiles) ||
     data.profiles.some((p) => !validProfileRow(p))
   )
-    throw new Error("Remote profiles response was invalid.");
+    throw new Error("Адказ аддаленых профіляў быў няправільным.");
   const list = data.profiles.map(
     (p): ProfileInfo => ({
       id: p.name,
@@ -155,7 +155,7 @@ export async function remoteCreateProfile(
       },
     );
     if (result?.ok !== true || result.name !== safe)
-      throw new Error("The server did not confirm profile creation.");
+      throw new Error("Сервер не пацвердзіў стварэнне профілю.");
     return { success: true, id: safe };
   } catch (error) {
     return {

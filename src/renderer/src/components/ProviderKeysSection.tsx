@@ -726,7 +726,7 @@ export function ProviderKeysSection({
               <span className="provider-config-card-sub">
                 {visibleKeys.has(field.key)
                   ? env[field.key]
-                  : "•••••••• key set"}
+                  : "•••••••• ключ усталяваны"}
               </span>
             </span>
             <Pencil

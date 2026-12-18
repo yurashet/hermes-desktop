@@ -278,7 +278,7 @@ const appendStream = (
 const timeoutSummary = (payload: Record<string, unknown>): string => {
   const seconds = num(payload.duration_seconds);
   return str(payload.status) === "timeout"
-    ? `Timed out after ${seconds ?? "?"}s`
+    ? `Тайм-аўт праз ${seconds ?? "?"}с`
     : "";
 };
 

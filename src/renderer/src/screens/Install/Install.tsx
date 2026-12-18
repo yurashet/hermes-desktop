@@ -128,7 +128,7 @@ function Install({
   }, [progress.log]);
 
   function handleCopyLogs(): void {
-    const text = `Installation Error:\n${failed}\n\n--- Full Log ---\n${progress.log}`;
+    const text = `Памылка ўсталявання:\\n${failed}\\n\\n--- Поўны лог ---\\n${progress.log}`;
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);

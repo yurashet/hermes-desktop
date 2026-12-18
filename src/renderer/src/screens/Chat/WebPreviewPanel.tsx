@@ -481,7 +481,7 @@ export const WebPreviewPanel = memo(function WebPreviewPanel({
             type="button"
             className={`web-preview-btn web-preview-annotate-btn ${isInspecting ? "web-preview-btn-active" : ""}`}
             onClick={toggleAnnotation}
-            title={isInspecting ? "Stop annotating" : "Annotate page"}
+            title={isInspecting ? "Спыніць анатаванне" : "Анатаваць старонку"}
             aria-pressed={isInspecting}
           >
             <MousePointerClick size={16} />
@@ -493,7 +493,7 @@ export const WebPreviewPanel = memo(function WebPreviewPanel({
             type="button"
             className="web-preview-btn"
             onClick={handleOpenExternal}
-            title={t("worktree.open") || "Open in system browser"}
+            title={t("worktree.open") || "Адкрыць у сістэмным браўзеры"}
           >
             <ExternalLink size={15} />
           </button>
@@ -564,7 +564,7 @@ export const WebPreviewPanel = memo(function WebPreviewPanel({
                 className="web-preview-annotation-input"
                 value={annotationComment}
                 onChange={(e) => setAnnotationComment(e.target.value)}
-                placeholder="Add a comment…"
+                placeholder="Дадаць каментар…"
                 aria-label={t("common.annotationComment")}
                 maxLength={2_000}
               />

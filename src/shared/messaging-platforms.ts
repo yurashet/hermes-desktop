@@ -1102,7 +1102,7 @@ export function testMessagingPlatformStatus(
     return {
       ok: false,
       state: platform.state,
-      message: `${platform.name} is disabled. Enable it, then restart the gateway.`,
+      message: `${platform.name} адключаны. Уключыце яго, затым перазапусціце шлюз.`,
     };
   }
   if (!platform.configured) {
@@ -1113,7 +1113,7 @@ export function testMessagingPlatformStatus(
       ok: false,
       state: platform.state,
       message: missing.length
-        ? `Missing required setup: ${missing.join(", ")}`
+        ? `Адсутнічае абавязковая наладка: ${missing.join(", ")}`
         : "Platform setup is incomplete.",
     };
   }

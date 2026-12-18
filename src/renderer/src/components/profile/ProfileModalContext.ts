@@ -38,7 +38,7 @@ export function useProfileModal(): ProfileModalContextValue {
   const ctx = useContext(ProfileModalContext);
   if (!ctx) {
     throw new Error(
-      "useProfileModal must be used within a ProfileModalProvider",
+      "useProfileModal павінен выкарыстоўвацца ўнутры ProfileModalProvider",
     );
   }
   return ctx;

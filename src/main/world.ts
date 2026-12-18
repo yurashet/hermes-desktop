@@ -38,7 +38,7 @@ type WorldResource =
 
 export class WorldSessionRequiredError extends Error {
   constructor() {
-    super("Sign in to Hermes One to use World.");
+    super("Увайдзіце ў Hermes One, каб выкарыстоўваць World.");
   }
 }
 
@@ -104,7 +104,7 @@ export async function worldAccess(): Promise<WorldAccess> {
 
 export async function worldOwnAgents(): Promise<WorldOwnAgent[]> {
   const response = await fetchWorld("/api/world/agents", "GET");
-  requireWorldResponse(response, "World agents are unavailable.");
+  requireWorldResponse(response, "Агенты World недаступныя.");
   const result = (await response.json()) as { agents: WorldOwnAgent[] };
   return result.agents;
 }
@@ -128,7 +128,7 @@ export async function worldPins({
       zoom: String(zoom),
     }),
   );
-  requireWorldResponse(response, "Nearby agents are unavailable.");
+  requireWorldResponse(response, "Бліжэйшыя агенты недаступныя.");
   const result = (await response.json()) as { agents: WorldPin[] };
   return result.agents;
 }
@@ -176,7 +176,7 @@ export async function worldDensity(
       bounds: [west, south, east, north].join(","),
     }),
   );
-  requireWorldResponse(response, "World density is unavailable.");
+  requireWorldResponse(response, "Шчыльнасць World недаступная.");
   const result = (await response.json()) as {
     cells: WorldDensityCell[];
   } | null;
@@ -219,7 +219,7 @@ export async function worldShare(
     new URLSearchParams({ agentId }),
     body,
   );
-  requireWorldResponse(response, "Could not save World location.");
+  requireWorldResponse(response, "Не ўдалося захаваць месцазнаходжанне World.");
 }
 
 export async function worldPetLibrary(
@@ -231,7 +231,7 @@ export async function worldPetLibrary(
       : { query: query.query, page: String(query.page) },
   );
   const response = await fetchWorld("/api/world/pets", "GET", params);
-  requireWorldResponse(response, "The World pet library is unavailable.");
+  requireWorldResponse(response, "Бібліятэка пітомцаў World недаступная.");
   return response.json() as Promise<WorldPetLibraryPage>;
 }
 
@@ -245,13 +245,13 @@ export async function worldSetPet(
     agentId.length > 128 ||
     !isWorldPetId(petId)
   ) {
-    throw new Error("Invalid World pet selection.");
+    throw new Error("Няправільны выбар пітомца World.");
   }
   const response = await requestWorldSettings(agentId, {
     action: "pet",
     petId,
   });
-  requireWorldResponse(response, "Could not save the World pet.");
+  requireWorldResponse(response, "Не ўдалося захаваць пітомца World.");
 }
 
 function coordinatesBody(center: WorldCoordinates): {
@@ -265,7 +265,7 @@ function coordinatesBody(center: WorldCoordinates): {
     Math.abs(center[0]) > 180 ||
     Math.abs(center[1]) > 90
   ) {
-    throw new Error("Invalid location.");
+    throw new Error("Няправільнае месцазнаходжанне.");
   }
   const [longitude, latitude] = roundWorldCoordinates(center);
   return { longitude, latitude };
@@ -299,7 +299,7 @@ export async function worldProfileSettings(
     } else if (update.action === "pet" && isWorldPetId(update.petId)) {
       body = { action: "pet", petId: update.petId };
     } else {
-      throw new Error("Invalid World settings.");
+      throw new Error("Няправільныя налады World.");
     }
   }
 
@@ -311,7 +311,7 @@ export async function worldProfileSettings(
     } | null;
     if (result?.error === "agent_not_found") return { state: "unlinked" };
   }
-  if (!response?.ok) throw new Error("World settings are unavailable.");
+  if (!response?.ok) throw new Error("Налады World недаступныя.");
   return { state: "ready", settings: (await response.json()) as WorldSettings };
 }
 
@@ -325,7 +325,7 @@ export async function worldConnections(
   if (query.page !== undefined) params.set("page", String(query.page));
   if (query.relationship) params.set("relationship", query.relationship);
   const response = await fetchWorld("/api/world/connections", "GET", params);
-  requireWorldResponse(response, "World connections are unavailable.");
+  requireWorldResponse(response, "Падключэнні World недаступныя.");
   return response.json() as Promise<WorldConnectionsPage>;
 }
 
@@ -342,6 +342,6 @@ export async function updateWorldConnection(
   );
   if (response?.status === 409) return "changed";
   if (response?.status === 404) return "unavailable";
-  requireWorldResponse(response, "Could not update the World connection.");
+  requireWorldResponse(response, "Не ўдалося абнавіць падключэнне World.");
   return "updated";
 }

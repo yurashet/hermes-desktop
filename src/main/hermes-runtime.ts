@@ -71,8 +71,8 @@ export function resolveHermesRuntime(
       cliPrefix: [],
       available: false,
       error: commandFileOnly
-        ? "This managed Hermes installation only has a command-file launcher. Repair Hermes Agent to restore its native hermes.exe launcher."
-        : "The managed Hermes runtime could not be resolved. Repair Hermes Agent and retry.",
+        ? "Гэтая кіраваная ўстаноўка Hermes мае толькі каманднафайлавы лаўнчар. Аднавіце Hermes Agent, каб вярнуць яго родны лаўнчар hermes.exe."
+        : "Кіраванае асяроддзе выканання Hermes не можа быць вызначана. Аднавіце Hermes Agent і паўтарыце спробу.",
     };
     if (commandFileOnly) return unavailable;
     try {

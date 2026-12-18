@@ -260,7 +260,7 @@ async function remoteFetch(
     response.ok &&
     response.headers?.get("content-type")?.toLowerCase().includes("text/html")
   ) {
-    throw new Error("Remote cron returned HTML instead of an API response.");
+    throw new Error("Аддалены cron вярнуў HTML замест API-адказу.");
   }
   return response;
 }
@@ -624,7 +624,7 @@ export async function removeCronJob(
   jobId: string,
   profile?: string,
 ): Promise<{ success: boolean; error?: string }> {
-  if (!jobId) return { success: false, error: "Missing job ID" };
+  if (!jobId) return { success: false, error: "Адсутнічае ID задачы" };
   const conn = getConnectionConfig();
   const sshResult = await runNamedProfileSshCron(
     ["remove", jobId],
@@ -692,7 +692,7 @@ export async function pauseCronJob(
   jobId: string,
   profile?: string,
 ): Promise<{ success: boolean; error?: string }> {
-  if (!jobId) return { success: false, error: "Missing job ID" };
+  if (!jobId) return { success: false, error: "Адсутнічае ID задачы" };
   const conn = getConnectionConfig();
   if (isRemoteMode(conn)) return remoteJobAction(jobId, "pause", profile, conn);
   const result = await runCronCommand(["pause", jobId], profile);
@@ -703,7 +703,7 @@ export async function resumeCronJob(
   jobId: string,
   profile?: string,
 ): Promise<{ success: boolean; error?: string }> {
-  if (!jobId) return { success: false, error: "Missing job ID" };
+  if (!jobId) return { success: false, error: "Адсутнічае ID задачы" };
   const conn = getConnectionConfig();
   if (isRemoteMode(conn))
     return remoteJobAction(jobId, "resume", profile, conn);
@@ -715,7 +715,7 @@ export async function triggerCronJob(
   jobId: string,
   profile?: string,
 ): Promise<{ success: boolean; error?: string }> {
-  if (!jobId) return { success: false, error: "Missing job ID" };
+  if (!jobId) return { success: false, error: "Адсутнічае ID задачы" };
   const conn = getConnectionConfig();
   if (isRemoteMode(conn)) return remoteJobAction(jobId, "run", profile, conn);
   const result = await runCronCommand(["run", jobId], profile);
@@ -783,12 +783,12 @@ function remoteRunsUnsupported(err: unknown): boolean {
 async function readFilePreview(path: string, chars: number): Promise<string> {
   const { open, lstat } = await import("fs/promises");
   if (!(await lstat(path)).isFile())
-    throw new Error("Run output is not a file.");
+    throw new Error("Вынік запуску не з'яўляецца файлам.");
   const { constants } = await import("fs");
   const handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW);
   try {
     if (!(await handle.stat()).isFile())
-      throw new Error("Run output is not a file.");
+      throw new Error("Вынік запуску не з'яўляецца файлам.");
     const buf = Buffer.alloc(chars * 4);
     const { bytesRead } = await handle.read(buf, 0, buf.length, 0);
     return runTextPrefix(buf.toString("utf-8", 0, bytesRead), chars);
@@ -850,7 +850,7 @@ async function historyJson(
   const check = (): void => {
     assertCurrent();
     if (providerTargetRevision(conn) !== revision)
-      throw new Error("Remote authentication changed; reload history.");
+      throw new Error("Аўтэнтыфікацыя аддаленага сервера змянілася; перазагрузіце гісторыю.");
   };
   const mode =
     conn.remoteAuthMode === "auto"
@@ -906,7 +906,7 @@ async function dashboardRunList(
         !SAFE_SEGMENT.test(row.id),
     )
   )
-    throw new Error("Run history response was invalid.");
+    throw new Error("Адказ гісторыі запускаў быў няправільным.");
   return data.runs.slice(0, runLimit(limit)).map(normalizeRun);
 }
 
@@ -918,7 +918,7 @@ export async function listCronRuns(
   target?: ProfileEditorTarget,
 ): Promise<CronRunsResult> {
   try {
-    if (!SAFE_SEGMENT.test(jobId)) throw new Error("Invalid job ID");
+    if (!SAFE_SEGMENT.test(jobId)) throw new Error("Няправільны ID задачы");
     const resolved = resolveProfileEditorTarget(profile, target);
     const conn = resolved.connection;
     const assertCurrent = (): void => {
@@ -935,7 +935,7 @@ export async function listCronRuns(
         success: false,
         runs: [],
         unsupported: true,
-        error: "Connect to the SSH dashboard to view run history.",
+        error: "Падключыцеся да панэлі SSH, каб праглядзець гісторыю запускаў.",
       };
     }
     // A local file may be the output of a session, but it has no execution
@@ -1017,7 +1017,7 @@ export async function getCronRunOutput(
       !SAFE_SEGMENT.test(jobId) ||
       !SAFE_SEGMENT.test(runId.replace(/^file:/, ""))
     )
-      throw new Error("Invalid run ID");
+      throw new Error("Няправільны ID запуску");
     const resolved = resolveProfileEditorTarget(profile, target);
     const conn = resolved.connection;
     const assertCurrent = (): void => {
@@ -1030,12 +1030,12 @@ export async function getCronRunOutput(
           success: false,
           output: "",
           unsupported: true,
-          error: "Connect to the Agent dashboard to view run output.",
+          error: "Падключыцеся да панэлі агента, каб праглядзець вынік запуску.",
         };
       const runs = await dashboardRunList(jobId, 100, read);
       const run = runs.find((item) => item.id === runId);
       if (!run || (conn.mode === "local" && run.source !== "cron"))
-        throw new Error("Run not found in this job's history.");
+        throw new Error("Запуск не знойдзены ў гісторыі гэтай задачы.");
       if (run.source === "cron_output")
         return { success: true, output: run.preview, partial: true };
       const data = (await read(
@@ -1045,7 +1045,7 @@ export async function getCronRunOutput(
         !Array.isArray(data?.messages) ||
         data.messages.some((message) => !message || typeof message !== "object")
       )
-        throw new Error("Run output response was invalid.");
+        throw new Error("Адказ вынікаў запуску быў няправільным.");
       const text = data.messages
         .filter((m) => m.display_kind !== "hidden")
         .map((m) => {
@@ -1064,7 +1064,7 @@ export async function getCronRunOutput(
       };
     }
     const name = runId.startsWith("file:") ? runId.slice(5) : "";
-    if (!name.endsWith(".md")) throw new Error("Invalid run ID");
+    if (!name.endsWith(".md")) throw new Error("Няправільны ID запуску");
     const text = await readFilePreview(
       join(localRunDir(jobId, resolved.profile), name),
       // Two extra UTF-16 units preserve overflow after trimming a split pair.

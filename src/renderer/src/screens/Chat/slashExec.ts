@@ -72,7 +72,7 @@ export async function executeSlash(
   }
   // Guard against an alias cycle in config (a -> b -> a).
   if (depth > 8) {
-    return { kind: "error", message: `/${name}: alias chain too deep` };
+    return { kind: "error", message: `/${name}: ланцужок псеўданімаў занадта глыбокі` };
   }
 
   // Primary dispatcher: the registry-backed slash worker.
@@ -141,7 +141,7 @@ function handleCommandDispatch(
   switch (dispatched.type) {
     case "exec":
     case "plugin":
-      sys(dispatched.output ?? "(no output)");
+      sys(dispatched.output ?? "(няма вываду)");
       return { kind: "done" };
 
     case "alias":
@@ -163,12 +163,12 @@ function handleCommandDispatch(
           kind: "error",
           message:
             dispatched.type === "skill"
-              ? `/${name}: skill payload missing message`
-              : `/${name}: empty message`,
+              ? `/${name}: у навыку адсутнічае паведамленне`
+              : `/${name}: пустое паведамленне`,
         };
       }
       if (dispatched.type === "skill")
-        sys(`⚡ loading skill: ${dispatched.name}`);
+        sys(`⚡ загрузка навыку: ${dispatched.name}`);
       return { kind: "send", message: msg, source: dispatched.type };
     }
   }

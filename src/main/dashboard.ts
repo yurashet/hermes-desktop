@@ -103,7 +103,7 @@ function shutdownStatus(): DashboardStatus {
   return {
     supported: true,
     running: false,
-    error: "Hermes Desktop is shutting down.",
+    error: "Hermes Desktop завяршае працу",
   };
 }
 
@@ -113,7 +113,7 @@ function stoppedStartupStatus(): DashboardStatus {
     : {
         supported: true,
         running: false,
-        error: "Hermes dashboard startup was stopped.",
+        error: "Запуск панэлі кіравання Hermes спынены",
       };
 }
 
@@ -150,7 +150,7 @@ function inactiveSshDashboardStatus(
     supported: true,
     running: false,
     error:
-      "Select this SSH connection before starting its dashboard; Hermes Desktop uses one SSH tunnel at a time.",
+      "Абярыце гэта SSH-падключэнне перад запускам яго панэлі кіравання; Hermes Desktop выкарыстоўвае адзін SSH-тунэль адначасова",
   };
 }
 
@@ -249,11 +249,11 @@ async function sshDashboardConnectionFromConfig(
   // null when the remote can't run the dashboard (no Node / no web dist) —
   // the caller then falls back to legacy over the gateway /v1 tunnel.
   const dash = await sshEnsureDashboard(config.ssh, profile);
-  if (shutdownStarted) throw new Error("Hermes Desktop is shutting down.");
+  if (shutdownStarted) throw new Error("Hermes Desktop завяршае працу");
   if (!dash) return null;
 
   await ensureSshTunnel({ ...config.ssh, remotePort: dash.port });
-  if (shutdownStarted) throw new Error("Hermes Desktop is shutting down.");
+  if (shutdownStarted) throw new Error("Hermes Desktop завяршае працу");
   return sshDashboardConnectionFromTunnel(
     config,
     getSshTunnelUrl(),
@@ -273,10 +273,10 @@ function getManagedDashboard(profile?: string): ManagedDashboard | undefined {
 
 function unsupportedReasonForLocalSpawn(): string | undefined {
   if (!existsSync(HERMES_REPO)) {
-    return `Hermes repo not found at ${HERMES_REPO}.`;
+    return `Рэпазіторый Hermes не знойдзены ў ${HERMES_REPO}.`;
   }
   if (!existsSync(HERMES_PYTHON)) {
-    return `Hermes Python environment not found at ${HERMES_PYTHON}.`;
+    return `Асяроддзе Python для Hermes не знойдзена ў ${HERMES_PYTHON}.`;
   }
   return undefined;
 }
@@ -371,7 +371,7 @@ function requestJson(
             return;
           }
           if (responseIsHtml) {
-            reject(new Error(`Expected JSON from ${url} but received HTML.`));
+            reject(new Error(`Чакаўся JSON з ${url}, але атрыманы HTML.`));
             return;
           }
           if (!text) {
@@ -397,7 +397,7 @@ function requestJson(
     req.setTimeout(timeoutMs, () => {
       req.destroy(
         new Error(
-          `Timed out connecting to Hermes dashboard after ${timeoutMs}ms`,
+          `Тайм-аўт падключэння да панэлі Hermes праз ${timeoutMs}мс`,
         ),
       );
     });
@@ -469,8 +469,7 @@ export function probeDashboardWebSocket(
         const body = Buffer.concat(chunks).toString("utf8").trim();
         finish(
           new Error(
-            `Hermes dashboard chat WebSocket is unavailable (${res.statusCode}${
-              body ? `: ${body.slice(0, 160)}` : ""
+            `WebSocket чата панэлі Hermes недаступны (${res.statusCode}${body ? `: ${body.slice(0, 160)}` : ""
             })`,
           ),
         );
@@ -496,7 +495,7 @@ async function waitForDashboardReady(
   const deadline = Date.now() + timeoutMs;
   let lastError: unknown;
   while (Date.now() < deadline) {
-    if (shutdownStarted) throw new Error("Hermes Desktop is shutting down.");
+    if (shutdownStarted) throw new Error("Hermes Desktop завяршае працу");
     signal?.throwIfAborted();
     try {
       await requestJson(
@@ -517,7 +516,7 @@ async function waitForDashboardReady(
     lastError instanceof Error
       ? lastError.message
       : "dashboard did not respond";
-  throw new Error(`Timed out waiting for Hermes dashboard: ${message}`);
+  throw new Error(`Скончыўся час чакання панэлі Hermes: ${message}`);
 }
 
 function dashboardStatusRequiresOAuth(status: unknown): boolean {
@@ -575,7 +574,7 @@ export async function getRemoteDashboardStatusForConfig(
           running: false,
           connection,
           needsOAuthLogin: true,
-          error: "Sign in with your browser to connect to this remote gateway.",
+          error: "Увайдзіце праз браузер, каб падключыцца да гэтага аддаленага шлюза",
         };
       }
 
@@ -593,7 +592,7 @@ export async function getRemoteDashboardStatusForConfig(
         supported: true,
         running: false,
         error:
-          "Remote dashboard transport needs a session token for this gateway.",
+          "Аддалены транспарт панэлі кіравання патрабуе токен сесіі для гэтага шлюза",
       };
     }
 
@@ -623,7 +622,7 @@ async function getSshDashboardStatusForConfig(
     return {
       supported: false,
       running: false,
-      error: "SSH dashboard transport is disabled in Settings.",
+      error: "SSH-транспарт панэлі кіравання адключаны ў Наладах",
     };
   }
 
@@ -631,7 +630,7 @@ async function getSshDashboardStatusForConfig(
     return {
       supported: true,
       running: false,
-      error: "SSH dashboard transport needs a configured host and username.",
+      error: "SSH-транспарт панэлі кіравання патрабуе наладжаны хост і імя карыстальніка",
     };
   }
 
@@ -651,7 +650,7 @@ async function getSshDashboardStatusForConfig(
       supported: true,
       running: false,
       error:
-        "SSH dashboard transport needs an active tunnel and API_SERVER_KEY on the remote Hermes host.",
+        "SSH-транспарт панэлі кіравання патрабуе актыўны тунэль і API_SERVER_KEY на аддаленым хосце Hermes",
     };
   }
 
@@ -781,7 +780,7 @@ export function existingDashboardReader(
       active.token === connection.token
     )
       return;
-    throw new Error("Agent dashboard changed. Reload history.");
+    throw new Error("Панэль кіравання агента змянілася. Перазагрузіце гісторыю");
   };
   return async (path) => {
     check();
@@ -800,18 +799,18 @@ export async function freshDashboardWebSocketUrl(
   connectionId?: unknown,
   existingOnly = false,
 ): Promise<string> {
-  if (shutdownStarted) throw new Error("Hermes Desktop is shutting down.");
+  if (shutdownStarted) throw new Error("Hermes Desktop завяршае працу");
   const config = getConnectionConfig(connectionId);
   if (
     existingOnly &&
     ((config.mode === "remote" && config.remoteChatTransport === "legacy") ||
       (config.mode === "ssh" && config.sshChatTransport === "legacy"))
   ) {
-    throw new Error("Dashboard transport is disabled.");
+    throw new Error("Транспарт панэлі кіравання адключаны");
   }
   if (existingOnly && config.mode === "ssh") {
     const connection = existingSshDashboard(config, connectionId);
-    if (!connection) throw new Error("No active SSH dashboard.");
+    if (!connection) throw new Error("Няма актыўнай SSH-панэлі кіравання");
     const url = dashboardWsUrl(
       connection.baseUrl,
       connection.token,
@@ -821,7 +820,7 @@ export async function freshDashboardWebSocketUrl(
   }
   if (config.mode === "remote") {
     const baseUrl = normalizeRemoteDashboardBaseUrl(config.remoteUrl);
-    if (!baseUrl) throw new Error("Remote dashboard URL is invalid.");
+    if (!baseUrl) throw new Error("URL аддаленай панэлі кіравання няправільны");
     const detected = await probeRemoteAuthMode(baseUrl);
     if (detected.authMode === "oauth") {
       const ticket = await mintRemoteOAuthWsTicket(baseUrl);
@@ -834,14 +833,14 @@ export async function freshDashboardWebSocketUrl(
       profile,
     );
     if (!connection) {
-      throw new Error("Remote dashboard session token is missing.");
+      throw new Error("Токен сесіі аддаленай панэлі кіравання адсутнічае");
     }
     return dashboardWebSocketUrlForRenderer(connection.wsUrl);
   }
 
   const status = await getDashboardStatus(profile, connectionId);
   if (!status.running || !status.connection?.wsUrl) {
-    throw new Error(status.error || "Dashboard WebSocket is unavailable.");
+    throw new Error(status.error || "WebSocket панэлі кіравання недаступны");
   }
   return dashboardWebSocketUrlForRenderer(status.connection.wsUrl);
 }
@@ -981,7 +980,7 @@ async function startLocalDashboard(
   proc.once("exit", (code, signal) => {
     if (dashboards.get(key)?.proc === proc) dashboards.delete(key);
     controller.abort(
-      new Error(`Hermes dashboard exited during startup (${signal || code}).`),
+      new Error(`Панэль Hermes завяршылася падчас запуску (${signal || code}).`),
     );
   });
 
@@ -991,7 +990,7 @@ async function startLocalDashboard(
       hasPrebuiltWebDist ? 45_000 : 180_000,
       controller.signal,
     );
-    if (shutdownStarted) throw new Error("Hermes Desktop is shutting down.");
+    if (shutdownStarted) throw new Error("Hermes Desktop завяршае працу");
     await probeDashboardWebSocket(connection, 5_000, controller.signal);
     // Registration runs before serve starts. Older or isolated Agents leave
     // the marker absent and should never wait for a routing catalog.
@@ -1023,7 +1022,7 @@ async function startLocalDashboard(
       error:
         controller.signal.reason instanceof Error
           ? controller.signal.reason.message
-          : "Hermes dashboard exited during startup.",
+          : "Панэль кіравання Hermes завершылася падчас запуску",
     };
   return { supported: true, running: true, connection, logPath };
 }

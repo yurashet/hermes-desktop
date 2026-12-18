@@ -66,7 +66,7 @@ function fail(playback: Playback, error: unknown): void {
     error:
       error instanceof Error
         ? error.message
-        : "Speech playback failed; try again.",
+        : "Прайграванне маўлення не выканана; паспрабуйце яшчэ раз.",
   });
 }
 function createAudio(result: SynthesizedSpeech): {
@@ -74,7 +74,7 @@ function createAudio(result: SynthesizedSpeech): {
   url: string;
 } {
   if (!["audio/mpeg", "audio/wav", "audio/flac"].includes(result.mimeType))
-    throw new Error("Unsupported speech audio format.");
+    throw new Error("Непадтрымліваны фармат аўдыё маўлення.");
   const bytes = new Uint8Array(result.audio);
   const url = URL.createObjectURL(
     new Blob([bytes.buffer], { type: result.mimeType }),
@@ -108,7 +108,7 @@ export async function startSpeechPlayback(
     if (current !== playback) return;
     if (target.mode !== "local")
       throw new Error(
-        "Speech playback is available only on a Local connection.",
+        "Прайграванне маўлення даступна толькі пры лакальным падключэнні.",
       );
     playback.dispatched = true;
     const result = await window.hermesAPI.synthesizeSpeech({
@@ -127,7 +127,7 @@ export async function startSpeechPlayback(
       fail(
         playback,
         new Error(
-          "Could not play this audio; check your output device and speech format.",
+          "Не атрымалася прайграць гэта аўдыё; праверце вашу прыладу вываду і фармат маўлення.",
         ),
       );
     await audio.play();

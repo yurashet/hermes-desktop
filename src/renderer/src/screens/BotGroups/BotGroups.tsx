@@ -65,7 +65,7 @@ function useBotGroupConnection(connectionId: string): {
         .then((target) => {
           if (!alive || current !== generation) return;
           if (target.connectionId !== connectionId || !target.revision)
-            throw new Error("Group connection authority is unavailable.");
+            throw new Error("Аўтарызацыя падключэння групы недаступная.");
           record.revision = target.revision;
           setIdentity(target.revision);
           setReady(true);
@@ -101,11 +101,11 @@ function useBotGroupConnection(connectionId: string): {
           record.connectionId !== connectionId ||
           record.revision !== identity
         )
-          throw new Error("Group connection changed; refresh before retrying.");
+          throw new Error("Падключэнне групы змянілася; абнавіце перад паўторнай спробай.");
       };
       await confirm();
       if (!current())
-        throw new Error("Group connection changed; refresh before retrying.");
+        throw new Error("Падключэнне групы змянілася; абнавіце перад паўторнай спробай.");
       const result = await window.hermesAPI.botGroups(
         connectionId,
         operation,
@@ -113,7 +113,7 @@ function useBotGroupConnection(connectionId: string): {
       );
       await confirm();
       if (!current())
-        throw new Error("Group connection changed; refresh before retrying.");
+        throw new Error("Падключэнне групы змянілася; абнавіце перад паўторнай спробай.");
       return result;
     },
     [connectionId, identity],

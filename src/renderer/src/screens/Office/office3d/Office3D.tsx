@@ -340,7 +340,7 @@ export default function Office3D({
     const msg =
       devSel.kind === "landmark"
         ? `📍 MOVE ${devSel.label} → position={[${rx}, 0, ${rz}]}  (update ${devSel.hint}). Selection cleared — click another building.`
-        : `📍 MOVE ${devSel.label} → "${devSel.id}": [${rx}, ${rz}],  (paste into ${devSel.hint}). Selection cleared — click another building.`;
+        : `📍 ПЕРАМЯСЦІЦЬ ${devSel.label} → "${devSel.id}": [${rx}, ${rz}],  (устаўце ў ${devSel.hint}). Выбар ачышчаны — пстрыкніце іншую будову.`;
     setDevSel(null);
     console.log(msg);
     onDevLog?.(msg);

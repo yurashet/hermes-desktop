@@ -80,7 +80,7 @@ export function buildDockerLauncherScript(
   execUser: string,
 ): string {
   if (!isValidDockerContainerName(containerName)) {
-    throw new Error(`Invalid Docker container name: ${containerName}`);
+    throw new Error(`Няправільнае імя Docker-кантэйнера: ${containerName}`);
   }
   const userArgs = execUser ? `-u ${shellQuote(execUser)} ` : "";
   return [
@@ -254,9 +254,9 @@ export function parseSshHermesTargetInspection(
     dockerContainers,
     selectedDockerContainerName: selected,
     error: selectedContainerMissing
-      ? `Configured Hermes Docker container "${selected}" is not running or is not ${HERMES_DOCKER_IMAGE}`
+      ? `Наладжаны кантэйнер Docker Hermes "${selected}" не запушчаны або не з'яўляецца ${HERMES_DOCKER_IMAGE}`
       : missingDockerHome
-        ? `Hermes Docker container "${selected}" has no host mount for ${HERMES_CONTAINER_DATA_DIR}`
+        ? `Docker-кантэйнер Hermes "${selected}" не мае мантавання хаста для ${HERMES_CONTAINER_DATA_DIR}`
         : undefined,
   };
 }
@@ -299,7 +299,7 @@ export function buildProbeSshDockerTargetCommand(
   containerName: string,
 ): string {
   if (!isValidDockerContainerName(containerName)) {
-    throw new Error(`Invalid Docker container name: ${containerName}`);
+    throw new Error(`Няправільнае імя Docker-кантэйнера: ${containerName}`);
   }
   return `
 import json, re, subprocess, sys
@@ -377,7 +377,7 @@ export function buildApplySshDockerTargetCommand(
   dataHome: string,
 ): string {
   if (!isValidDockerContainerName(containerName)) {
-    throw new Error(`Invalid Docker container name: ${containerName}`);
+    throw new Error(`Няправільнае імя Docker-кантэйнера: ${containerName}`);
   }
   return `
 import json, os, re, secrets, subprocess, sys, tempfile
@@ -503,7 +503,7 @@ export async function sshProvisionDockerTarget(
     error,
   });
   if (!isValidDockerContainerName(name)) {
-    return failure(`Invalid Docker container name: ${name}`);
+    return failure(`Няправільнае імя Docker-кантэйнера: ${name}`);
   }
   try {
     const probeOut = await sshPython(
@@ -519,7 +519,7 @@ export async function sshProvisionDockerTarget(
       cliPath?: string;
     };
     if (!probe.ok || !probe.dataHome || !probe.cliPath) {
-      return failure(probe.error || "Could not probe the Docker container.");
+      return failure(probe.error || "Не ўдалося праверыць Docker-кантэйнер.");
     }
 
     const launcherScript = buildDockerLauncherScript(
@@ -540,7 +540,7 @@ export async function sshProvisionDockerTarget(
     };
     if (!applied.ok) {
       return {
-        ...failure(applied.error || "Could not set up the Docker target."),
+        ...failure(applied.error || "Не ўдалося наладзіць Docker-мэту."),
         dataHome: probe.dataHome,
         execUser: probe.execUser || "",
         cliPath: probe.cliPath,
@@ -558,7 +558,7 @@ export async function sshProvisionDockerTarget(
     );
     if (!version.trim()) {
       return failure(
-        "Launcher was written but the Hermes CLI probe still returned nothing.",
+        "Лаўнчар быў запісаны, але праверка Hermes CLI усё роўна нічога не вярнула.",
       );
     }
 
@@ -577,11 +577,11 @@ export async function sshProvisionDockerTarget(
       );
       if (await sshWaitGatewayApiReady(config, config.remotePort, 120000)) {
         warnings.push(
-          "Restarted the container so the gateway loads the API server settings.",
+          "Кантэйнер перазапушчаны, каб шлюз загрузіў налады API-сервера.",
         );
       } else {
         warnings.push(
-          `Gateway API did not answer on port ${config.remotePort} after a container restart — check the container logs before connecting.`,
+          `API шлюза не адказаў на порце ${config.remotePort} пасля перазапуску кантэйнера — праверце логі кантэйнера перад падключэннем.`,
         );
       }
     }

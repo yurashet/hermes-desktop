@@ -31,7 +31,7 @@ function commandErrorMessage(err: unknown): string {
   };
   const stdout = e.stdout?.toString().trim();
   const stderr = e.stderr?.toString().trim();
-  return stdout || stderr || e.message || "Command failed";
+  return stdout || stderr || e.message || "Каманда не выканалася";
 }
 
 export interface ProfileInfo {
@@ -280,7 +280,7 @@ export function createProfile(
 ): CreateProfileResult {
   const agentName = normalizeAgentName(name);
   if (!agentName) {
-    return { success: false, error: "Agent name is required" };
+    return { success: false, error: "Патрабуецца імя агента" };
   }
   const id = profileIdForAgentName(agentName);
   // `cloneFrom` may be "default" (not a "named" profile) or any valid named
@@ -325,7 +325,7 @@ export function createProfile(
     );
   } catch (err) {
     console.warn(
-      `Created profile "${id}" but failed to write profile metadata:`,
+      `Створаны профіль "${id}", але не ўдалося запісаць метададзеныя профілю:`,
       err,
     );
   }
@@ -338,7 +338,7 @@ export function deleteProfile(name: string): {
   error?: string;
 } {
   if (name === "default")
-    return { success: false, error: "Cannot delete the default profile" };
+    return { success: false, error: "Немагчыма выдаліць прадвызначаны профіль" };
   if (!isValidNamedProfileName(name)) {
     return { success: false, error: PROFILE_NAME_ERROR };
   }
@@ -364,7 +364,7 @@ export function deleteProfile(name: string): {
       return {
         success: false,
         error:
-          "The profile directory still exists after deletion. Stop processes using it and retry.",
+          "Каталог профілю усё яшчэ існуе пасля выдалення. Спыніце працэсы, якія яго выкарыстоўваюць, і паўтарыце спробу.",
       };
     }
     return { success: true };

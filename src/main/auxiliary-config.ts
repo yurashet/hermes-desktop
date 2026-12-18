@@ -74,7 +74,7 @@ export function setAuxiliaryField(
   const scalar = JSON.stringify(value);
   if (auxIdx === -1 && lines.some((line) => /^auxiliary[ \t]*:/.test(line))) {
     throw new Error(
-      "Cannot edit auxiliary settings: use a block mapping in config.yaml.",
+      "Немагчыма рэдагаваць дапаможныя налады: выкарыстоўвайце блокавае адлюстраванне ў config.yaml.",
     );
   }
   if (auxIdx === -1) {
@@ -104,7 +104,7 @@ export function setAuxiliaryField(
       !taskRe.test(lines[i].trimStart())
     ) {
       throw new Error(
-        "Cannot edit auxiliary task: use a block mapping in config.yaml.",
+        "Немагчыма рэдагаваць дапаможную задачу: выкарыстоўвайце блокавае адлюстраванне ў config.yaml.",
       );
     }
     if (indentOf(lines[i]) === taskDepth && taskRe.test(lines[i].trimStart())) {

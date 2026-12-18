@@ -339,7 +339,7 @@ export async function ensureDashboardRuntimeSession(
         },
       );
       if (!resumed.session_id) {
-        throw new Error("session.resume returned no session_id");
+        throw new Error("session.resume не вярнуў session_id");
       }
       return {
         created: false,
@@ -361,7 +361,7 @@ export async function ensureDashboardRuntimeSession(
     }
   }
 
-  if (params.resumeOnly) throw new Error("Missing saved session for reconnect");
+  if (params.resumeOnly) throw new Error("Адсутнічае захаваная сесія для перападключэння");
   const seedMessages = dashboardSeedMessagesFromTranscript(params.messages, {
     excludeUserId: params.excludeSeedUserId ?? null,
   });
@@ -520,7 +520,7 @@ export function dashboardPromptTextForAttachments(
   });
   if (!hasAttachableFiles) return null;
   if (text.trim()) return text;
-  return images.length > 0 ? "What do you see in this image?" : "";
+  return images.length > 0 ? "Што вы бачыце на гэтым выяве?" : "";
 }
 
 export function dashboardPromptTextWithAttachmentRefs(
@@ -561,7 +561,7 @@ export async function syncDashboardAttachmentsForSubmit(
         },
       );
       if (!result?.attached) {
-        throw new Error(result?.message || `Could not attach ${image.name}`);
+        throw new Error(result?.message || `Не ўдалося далучыць ${image.name}`);
       }
       attachedCount += 1;
     } catch (err) {
@@ -597,7 +597,7 @@ export async function syncDashboardAttachmentsForSubmit(
         params,
       );
       if (!result?.attached || !result.ref_text) {
-        throw new Error(result?.message || `Could not attach ${name}`);
+        throw new Error(result?.message || `Не ўдалося далучыць ${name}`);
       }
       refs.push(result.ref_text);
       attachedCount += 1;
@@ -1206,7 +1206,7 @@ export function useDashboardChatTransport({
         role: "agent",
         content: "",
         error:
-          "Could not confirm that Hermes received your message. Check the conversation before sending it again.",
+          "Не атрымалася пацвердзіць, што Hermes атрымаў ваша паведамленне. Праверце размову перад паўторнай адпраўкай.",
         localOnly: true,
         turnId: attempt.turnId,
       },
@@ -1895,7 +1895,7 @@ export function useDashboardChatTransport({
       // Already known unavailable on this remote/SSH connection — fail fast so the
       // caller falls back to legacy without re-running the slow status+probe.
       if (dashboardUnavailableRef.current) {
-        throw new Error("Hermes dashboard transport is unavailable");
+        throw new Error("Транспарт панэлі Hermes недаступны");
       }
       if (connectingRef.current) return connectingRef.current;
 
@@ -1917,7 +1917,7 @@ export function useDashboardChatTransport({
               (!authority || currentAuthority !== authority))
           ) {
             const error = new Error(
-              "Hermes dashboard connection authority changed. Retry on the current chat.",
+              "Змянілася ўладарнасць падключэння да панэлі Hermes. Паўтарыце ў бягучым чаце.",
             ) as Error & { dashboardWasReachable?: boolean };
             error.dashboardWasReachable = true;
             throw error;
@@ -1939,12 +1939,12 @@ export function useDashboardChatTransport({
             connectionId,
           );
           if (clientGenerationRef.current !== generation) {
-            throw new Error("Hermes dashboard connection was superseded");
+            throw new Error("Падключэнне да панэлі Hermes было замененае");
           }
           if (!status.running || !status.connection) {
             if (status.needsOAuthLogin) {
               const error = new Error(
-                status.error || "Remote gateway sign-in is required",
+                status.error || "Патрабуецца ўваход у аддалены шлюз",
               ) as Error & { dashboardWasReachable?: boolean };
               error.dashboardWasReachable = true;
               throw error;
@@ -1959,11 +1959,11 @@ export function useDashboardChatTransport({
             ) {
               dashboardUnavailableRef.current = true;
               onDashboardUnavailable?.(
-                status.error || "Hermes dashboard transport is unavailable",
+                status.error || "Транспарт панэлі Hermes недаступны",
               );
             }
             throw new Error(
-              status.error || "Hermes dashboard transport is unavailable",
+              status.error || "Транспарт панэлі Hermes недаступны",
             );
           }
           let clientClosed = false;
@@ -2028,7 +2028,7 @@ export function useDashboardChatTransport({
                 )
               : status.connection.wsUrl;
             if (!freshUrl) {
-              throw new Error("Hermes dashboard WebSocket URL is unavailable");
+              throw new Error("URL WebSocket панэлі Hermes недаступны");
             }
             if (getConnectionAuthority)
               await assertAuthority(() => clientClosed);
@@ -2048,7 +2048,7 @@ export function useDashboardChatTransport({
             lastConnectErr = err;
             client.close();
             if (clientGenerationRef.current !== generation) {
-              throw new Error("Hermes dashboard connection was superseded");
+              throw new Error("Падключэнне да панэлі Hermes было замененае");
             }
             if (recoveryRef.current) break; // Recovery owns the retry budget.
             // Transient connect failure while the dashboard IS up — back off and
@@ -2058,7 +2058,7 @@ export function useDashboardChatTransport({
           }
           if (clientGenerationRef.current !== generation) {
             client.close();
-            throw new Error("Hermes dashboard connection was superseded");
+            throw new Error("Падключэнне да панэлі Hermes было замененае");
           }
           clientRef.current = client;
           routingRef.current =
@@ -2073,8 +2073,8 @@ export function useDashboardChatTransport({
         // /v1 to the dashboard tunnel (which 405s).
         const err = new Error(
           lastConnectErr instanceof Error
-            ? `Hermes dashboard chat connection failed: ${lastConnectErr.message}`
-            : "Hermes dashboard chat connection failed",
+            ? `Не ўдалося падключыцца да чата Hermes dashboard: ${lastConnectErr.message}`
+            : "Не ўдалося падключыцца да чата панэлі Hermes",
         ) as Error & { dashboardWasReachable?: boolean };
         err.dashboardWasReachable = true;
         throw err;
@@ -2132,7 +2132,7 @@ export function useDashboardChatTransport({
           options.resumeOnly &&
           (response.storedSessionId !== stored || !response.snapshot)
         )
-          throw new Error("Could not resume the original Hermes session");
+          throw new Error("Не ўдалося аднавіць арыгінальную сесію Hermes");
         const recordRuntimeInfo = window.hermesAPI.recordAgentRuntimeInfo;
         if (typeof recordRuntimeInfo === "function") {
           void recordRuntimeInfo(response.info, profile, connectionId).catch(
@@ -2231,7 +2231,7 @@ export function useDashboardChatTransport({
       conversation === conversationGenerationRef.current &&
       stored === storedSessionIdRef.current;
     const assertCurrent = (): void => {
-      if (!current()) throw new Error("Hermes conversation changed");
+      if (!current()) throw new Error("Размова Hermes змянілася");
     };
     setIsLoading(true);
     const resume = async (): Promise<void> => {
@@ -2369,7 +2369,7 @@ export function useDashboardChatTransport({
       } else {
         const turn = activeTurnRef.current;
         const error =
-          "Lost connection to Hermes. Reopen this chat to recover the latest messages.";
+          "Страчана злучэнне з Hermes. Адкрыйце гэты чат зноў, каб аднавіць апошнія паведамленні.";
         setMessages((messages) =>
           turn
             ? markActiveTurnFailed(messages, error, turn)
@@ -2432,13 +2432,13 @@ export function useDashboardChatTransport({
               !window.confirm(result.confirm_message)
             )
               throw new Error(
-                "The selected model change needs approval before sending.",
+                "Змена выбранай мадэлі патрабуе зацвярджэння перад адпраўкай.",
               );
             assertCurrent?.();
             const confirmed = await selectModel(result.confirm);
             if (confirmed?.status === "confirmation_required")
               throw new Error(
-                "The model approval expired. Choose the model again to retry.",
+                "Зацвярджэнне мадэлі скончылася. Выберыце мадэль зноў, каб паўтарыць.",
               );
           }
         }
@@ -2548,10 +2548,10 @@ export function useDashboardChatTransport({
         if (!dashboardModelMatches(dashboardProvider, model, live)) {
           appliedModelRef.current = null;
           const warning = slashResponse?.warning
-            ? `; /model warning: ${slashResponse.warning}`
+            ? `; /model папярэджанне: ${slashResponse.warning}`
             : "";
           const output = slashResponse?.output
-            ? `; /model output: ${slashResponse.output}`
+            ? `; /model вывад: ${slashResponse.output}`
             : "";
           throw new Error(
             `Hermes dashboard did not switch to ${dashboardProvider}/${model}; live model is ${live.provider || "unknown"}/${live.model || "unknown"}${warning}${output}; custom inventory: ${modelOptionsSummary(before)}`,
@@ -2615,7 +2615,7 @@ export function useDashboardChatTransport({
         sessionId !== runtimeSessionIdRef.current
       )
         throw new Error(
-          "The Hermes conversation changed before queueing this message.",
+          "Размова Hermes змянілася перад дадаваннем гэтага паведамлення ў чаргу.",
         );
       await client.request("prompt.submit", {
         session_id: sessionId,
@@ -2755,7 +2755,7 @@ export function useDashboardChatTransport({
           setMessages((messages) =>
             markActiveTurnFailed(
               messages,
-              "Dashboard connection changed during this turn. Retry on the current chat.",
+              "Падключэнне да панэлі змянілася падчас гэтага хода. Паўтарыце ў бягучым чаце.",
               submittedTurn,
             ),
           );
@@ -2777,7 +2777,7 @@ export function useDashboardChatTransport({
       };
       const assertSubmission = (): void => {
         if (!ownsSubmission())
-          throw new Error("Hermes dashboard submission was superseded");
+          throw new Error("Адпраўка ў панэль Hermes была замененая");
       };
       const pendingClarify = pendingClarifyRef.current;
       if (pendingClarify) {
@@ -2787,7 +2787,7 @@ export function useDashboardChatTransport({
             !pendingClarify.settled
           ) {
             throw new Error(
-              "Could not deliver the clarification answer. Retry from the question card.",
+              "Не ўдалося даставіць адказ на ўдакладненне. Паўтарыце з карткі пытання.",
             );
           }
           return true;
@@ -2890,7 +2890,7 @@ export function useDashboardChatTransport({
       if (dashboardText === null) {
         if (fallbackOnUnavailable) return handoffToLegacy();
         return failActiveTurn(
-          "Dashboard chat supports image attachments only in this build. Use Auto or Legacy for mixed file attachments.",
+          "Чат панэлі падтрымлівае толькі выявы ў гэтай зборцы. Выкарыстоўвайце Аўта або Спадчына для змешаных файлавых укладанняў.",
         );
       }
 
@@ -3018,7 +3018,7 @@ export function useDashboardChatTransport({
           if (!ownsSubmission()) return retireSupersededSubmission();
           if (fallbackOnUnavailable) return handoffToLegacy();
           return failActiveTurn(
-            "Hermes dashboard could not attach the selected file. Use Auto or Legacy to fall back to the legacy attachment path.",
+            "Панэль Hermes не змагла далучыць выбраны файл. Выкарыстоўвайце Аўта або Спадчына, каб вярнуцца да спадчыннага шляху ўкладанняў.",
           );
         }
         const submitText = dashboardPromptTextWithAttachmentRefs(
@@ -3290,16 +3290,16 @@ export function useDashboardChatTransport({
           storedSessionId !== storedSessionIdRef.current
         )
           throw new Error(
-            "The conversation changed. Retry on the current chat.",
+            "Размова змянілася. Паўтарыце ў бягучым чаце.",
           );
       };
-      if (recoveryRef.current) throw new Error("The chat is reconnecting.");
+      if (recoveryRef.current) throw new Error("Чат перападключаецца.");
       const client = await ensureClient();
       assertCurrent();
       let runtimeSessionId = runtimeSessionIdRef.current;
       if (!runtimeSessionId && storedSessionId) {
         // A roster poll must not adopt the session before replay has run.
-        if (recoveryRef.current) throw new Error("The chat is reconnecting.");
+        if (recoveryRef.current) throw new Error("Чат перападключаецца.");
         let pending = subagentResumeRef.current;
         if (
           !pending ||
@@ -3321,7 +3321,7 @@ export function useDashboardChatTransport({
             assertCurrent();
             if (clientRef.current !== client)
               throw new Error(
-                "The dashboard connection changed. Retry on the current chat.",
+                "Падключэнне да панэлі змянілася. Паўтарыце ў бягучым чаце.",
               );
             if (!resumed?.session_id)
               throw new Error("session.resume returned no runtime session id");

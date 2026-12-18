@@ -10,7 +10,7 @@ import type { InstallResult } from "./registry";
 // browse-only, and "installed" reflects what the SERVER has.
 
 export const REMOTE_INSTALL_UNSUPPORTED_ERROR =
-  "Installing from Discover is not available in remote mode yet. Install on the server (e.g. `hermes skills install <id>`), or use the Skills / Tools screens.";
+  "Усталяванне з Discover пакуль недаступна ў аддаленым рэжыме. Усталюйце на серверы (напрыклад, `hermes skills install <id>`), або выкарыстоўвайце экраны Навыкі / Інструменты.";
 
 export async function remoteListInstalledRegistry(
   profile?: string,

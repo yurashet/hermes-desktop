@@ -1467,7 +1467,7 @@ function Chat({
   const handleInspectElement = useCallback(
     (payload: { selector: string; comment: string }) => {
       chatInputRef.current?.appendText(
-        `Element: \`${payload.selector}\`\nComment: ${payload.comment}`,
+        `Элемент: \\\`${payload.selector}\\\`\\nКаментар: ${payload.comment}`,
       );
     },
     [],
@@ -1630,7 +1630,7 @@ function Chat({
                 className={`btn-ghost chat-tool-btn ${webPreviewVisible ? "chat-tool-btn-active" : ""}`}
                 onClick={() => setWebPreviewVisible((v) => !v)}
                 title={
-                  webPreviewVisible ? "Hide web preview" : "Show web preview"
+                  webPreviewVisible ? "Схаваць вэб-прагляд" : "Паказаць вэб-прагляд"
                 }
                 style={{
                   display: "inline-flex",

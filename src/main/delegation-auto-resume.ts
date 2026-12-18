@@ -13,7 +13,7 @@ export async function delegationAutoResume(
   enabled?: boolean,
 ): Promise<boolean> {
   if (!target || (enabled !== undefined && typeof enabled !== "boolean")) {
-    throw new Error("Invalid delegation settings request.");
+    throw new Error("Няправільны запыт налад дэлегавання.");
   }
   const { connection, profile } = resolveProfileEditorTarget(
     target.profile,
@@ -23,7 +23,7 @@ export async function delegationAutoResume(
   resolveProfileEditorTarget(profile, target);
   const dashboard = status.connection;
   if (!status.running || !dashboard) {
-    throw new Error("The selected Agent dashboard is unavailable.");
+    throw new Error("Выбраная панэль кіравання агента недаступная.");
   }
 
   const path = `/api/config?profile=${encodeURIComponent(profile ?? "default")}`;
@@ -44,7 +44,7 @@ export async function delegationAutoResume(
       body: { config: { delegation: { auto_resume: enabled } } },
     });
     if (response?.ok !== true) {
-      throw new Error("The Agent did not confirm the delegation setting.");
+      throw new Error("Агент не пацвердзіў наладу дэлегавання.");
     }
   }
   const config = await request<{ delegation?: { auto_resume?: boolean } }>();
@@ -55,7 +55,7 @@ export async function delegationAutoResume(
     (enabled !== undefined && enabled !== value)
   ) {
     throw new Error(
-      "The Agent did not report the expected delegation setting.",
+      "Агент не паведаміў чаканую наладу дэлегавання.",
     );
   }
   return value;
