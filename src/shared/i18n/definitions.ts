@@ -302,7 +302,7 @@ export const DEFINITIONS_BE: Record<string, string> = {
   Help: "Даведка",
   "Toggle Developer Tools": "Інструменты распрацоўшчыка",
   "Hermes Agent on GitHub": "Hermes Agent на GitHub",
-  "Pool provider": "Провайдэр пула",
+  "Pool provider": "Правайдэр пула",
   "Pool API key": "API-ключ пула",
   "Pool label": "Пазнака пула",
   "Report an Issue": "Паведаміць пра праблему",

@@ -69,11 +69,11 @@ export default {
     successHint:
       "Уваход выкананы паспяхова. Цяпер вы можаце выбраць гэтага правайдэра.",
     failed: "Не ўдалося ўвайсці.",
-    codexDesc: "Выкарыстайце свой план ChatGPT Codex",
-    xaiDesc: "Выкарыстайце сваю падпіску xAI Grok",
-    qwenDesc: "Выкарыстайце сваю падпіску Qwen",
-    geminiDesc: "Выкарыстайце свой план Google AI Pro / Gemini",
-    minimaxDesc: "Выкарыстайце сваю падпіску MiniMax",
+    codexDesc: "Выкарыстоўвайце свой план ChatGPT Codex",
+    xaiDesc: "Выкарыстоўвайце сваю падпіску xAI Grok",
+    qwenDesc: "Выкарыстоўвайце сваю падпіску Qwen",
+    geminiDesc: "Выкарыстоўвайце свой план Google AI Pro / Gemini",
+    minimaxDesc: "Выкарыстоўвайце сваю падпіску MiniMax",
     nousDesc: "Увайдзіце праз сваю падпіску Nous Portal",
   },
   hermesAccount: {

@@ -106,7 +106,7 @@ export default {
   contextTokens: "Выкарыстана токенаў: {{used}} / {{total}}",
   contextEstimated: "Ацэнка па транскрыпце размовы",
   contextCache:
-    "Кэш: {{pct}}% трапленняў (чытана {{read}} / запісана {{write}})",
+    "Кэш: {{pct}}% трапленняў (прачытана {{read}} / запісана {{write}})",
   removeAttachment: "Прыбраць укладанне",
   reorderAttachment:
     "Змяніць парадак файла «{{name}}». Укладанне {{position}} з {{total}}. Карыстайцеся стрэлкамі ўлева і ўправа.",
@@ -137,7 +137,7 @@ export default {
   fastModeDisabled: "Выкл.",
   fastModeActive: "Падтрыманыя мадэлі адказваюць хутчэй.",
   fastModeInactive:
-    "Атрымлівайце адказы хутчэй ад мадэляў OpenAI і Anthropic, якія падтрымліваюць гэты рэжым.",
+    "Хутчэйшыя адказы на падтрыманых мадэлях OpenAI і Anthropic.",
   availableCommands: "Даступныя каманды",
   categoryChat: "Чат",
   categoryAgent: "Агент",
@@ -180,6 +180,7 @@ export default {
   queuedCount: "У чарзе: {{count}}",
   queuedAttachment: "Укладанняў: {{count}}",
   queuedCancel: "Прыбраць з чаргі",
+  queuedResume: "Аднавіць чаргу агента",
   copyMessage: "Капіяваць паведамленне",
   subagents: {
     title: "Працуюць субагенты: {{count}}",
